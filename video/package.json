@@ -1,0 +1,27 @@
+{
+  "name": "bnc-video",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Remotion videos for Bombay Networking Circle.",
+  "type": "module",
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "remotion render BrandIntro out/brand-intro.mp4",
+    "render:square": "remotion render BrandIntroSquare out/brand-intro-square.mp4",
+    "still": "remotion still BrandIntro out/brand-intro.png --frame=60",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource/archivo": "5.3.0",
+    "@fontsource/instrument-serif": "5.3.0",
+    "@remotion/cli": "4.0.548",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.548",
+    "zod": "3.25.76"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.0",
+    "typescript": "5.9.3"
+  }
+}

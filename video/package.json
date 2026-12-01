@@ -9,11 +9,16 @@
     "render": "remotion render BrandIntro out/brand-intro.mp4",
     "render:square": "remotion render BrandIntroSquare out/brand-intro-square.mp4",
     "still": "remotion still BrandIntro out/brand-intro.png --frame=60",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "render:jito": "remotion render JitoCoreTeam out/jito-core-team.mp4 --codec=h264 --crf=18",
+    "stills:jito": "for f in 40 100 200 400 600; do remotion still JitoCoreTeam out/stills/jito-$f.png --frame=$f; done",
+    "plates": "bash scripts/prep_plates.sh && python3 scripts/make_matte.py && python3 scripts/find_screen.py --debug && python3 scripts/beats.py"
   },
   "dependencies": {
     "@fontsource/archivo": "5.3.0",
     "@fontsource/instrument-serif": "5.3.0",
+    "@fontsource/inter": "5.2.8",
+    "@fontsource/montserrat": "5.2.8",
     "@remotion/cli": "4.0.548",
     "react": "19.3.1",
     "react-dom": "19.3.1",

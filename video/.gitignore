@@ -1,0 +1,7 @@
+.venv/
+# Media is kept out of git (the repo is public): team photos, music, plates and their derived files.
+public/team/
+public/audio/
+public/brand/logo.png
+public/plates/*
+!public/plates/PROMPTS.md

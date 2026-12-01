@@ -3,6 +3,8 @@ import "@fontsource/archivo/600.css";
 import "@fontsource/instrument-serif/400.css";
 import { Composition } from "remotion";
 import { BrandIntro, brandIntroSchema } from "./BrandIntro";
+import { calculateJitoMetadata, JitoCoreTeam, jitoDefaultProps } from "./jito/JitoCoreTeam";
+import { VIDEO } from "./jito/config";
 
 const defaultProps = {
   headline: "Bombay Networking Circle",
@@ -30,6 +32,16 @@ export const RemotionRoot: React.FC = () => (
       height={1080}
       schema={brandIntroSchema}
       defaultProps={defaultProps}
+    />
+    <Composition
+      id="JitoCoreTeam"
+      component={JitoCoreTeam}
+      durationInFrames={VIDEO.durationInFrames}
+      fps={VIDEO.fps}
+      width={VIDEO.width}
+      height={VIDEO.height}
+      defaultProps={jitoDefaultProps}
+      calculateMetadata={calculateJitoMetadata}
     />
   </>
 );

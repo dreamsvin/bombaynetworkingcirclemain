@@ -1,7 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { CURATION, EXPERIENCES_CTA, HERO, ROOM_STEPS, SECONDARY_CTA, SITE, STATS } from "@/content/site";
+import { CURATION, EXPERIENCES_CTA, HERO, LINKS, ROOM_STEPS, SECONDARY_CTA, SITE, STATS } from "@/content/site";
+import { isLumaEvent } from "@/lib/luma";
+import { TrackedLink } from "@/components/site/tracked-link";
 import { ALL_EVENT_PHOTOS, PLACED } from "@/content/photos";
 import { getChapters, getFeaturedMembers, getPastEvents, getStories, getUpcomingEvents, isPlaceholder } from "@/lib/data";
 import { fmtTime } from "@/lib/format";
@@ -447,9 +449,14 @@ export default async function HomePage() {
             <h2 id="xp-title" className="hr-d2">
               Find your next BNC experience.
             </h2>
-            <Link href="/rooms" className="hr-link">
-              All experiences
-            </Link>
+            <span style={{ display: "flex", flexWrap: "wrap", gap: 24 }}>
+              <Link href="/rooms" className="hr-link">
+                All experiences
+              </Link>
+              <TrackedLink href={LINKS.lumaCalendar} event="rsvp_click" props={{ source: "home-luma-calendar" }} newTab className="hr-link">
+                Our Luma calendar<span className="sr-only"> (opens in a new tab)</span>
+              </TrackedLink>
+            </span>
           </div>
           <div className="hr-xp-grid">
             {upcoming.length ? (
@@ -486,7 +493,7 @@ export default async function HomePage() {
                   </dl>
                   <div className="hr-xp-foot">
                     <span className="hr-caption">{r.capacity ? `${r.capacity} seats` : "Limited seats"}</span>
-                    <b>{r.price_inr != null ? `₹${r.price_inr.toLocaleString("en-IN")}` : "Price on invite"}</b>
+                    <b>{isLumaEvent(r) ? "RSVP on Luma" : r.price_inr != null ? `₹${r.price_inr.toLocaleString("en-IN")}` : "Price on invite"}</b>
                   </div>
                 </Link>
               ))

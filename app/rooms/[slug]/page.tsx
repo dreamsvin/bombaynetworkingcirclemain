@@ -10,7 +10,8 @@ import { Container, Section } from "@/components/ui/layout";
 import { Breadcrumbs } from "@/components/ui/misc";
 import { PlaceholderBadge } from "@/components/ui/placeholder-badge";
 import { ClosingBand, NumberedRows, priceLabel } from "@/components/ui/bnc";
-import { ButtonLink } from "@/components/ui/button";
+import { ButtonLink, buttonClass } from "@/components/ui/button";
+import { isLumaEvent } from "@/lib/luma";
 import { PrimaryCta } from "@/components/site/primary-cta";
 import { TrackedLink } from "@/components/site/tracked-link";
 import { JsonLd } from "@/components/site/json-ld";
@@ -48,14 +49,25 @@ export default async function RoomPage({ params }: PageProps<"/rooms/[slug]">) {
   const agenda = isAgenda(room.agenda) ? room.agenda : null;
   const requestHref = `${PRIMARY_CTA.href}?city=${encodeURIComponent(room.chapter.city)}`;
 
-  const facts: [string, string][] = [
-    ["Theme", room.theme ? clean(room.theme) : "To be announced"],
-    ["For", room.who_attends ?? "Founders, operators and creators matched to the theme."],
-    ["When", `${fmtDate(room.starts_at)} · ${fmtTime(room.starts_at)} IST`],
-    ["Where", `${room.venue ? clean(room.venue) : room.chapter.city} — address sent on confirmation`],
-    ["Price", priceLabel(room.price_inr)],
-    ["Host", chapter?.lead_name ? `${chapter.lead_name}, ${room.chapter.city} lead` : `The ${SITE.short} ${room.chapter.city} team`],
-  ];
+  const fromLuma = isLumaEvent(room);
+  const rsvpHref = room.luma_url ?? LINKS.lumaCalendar;
+  const facts: [string, string][] = fromLuma
+    ? // Events read from the Luma calendar: Luma holds the theme, price and tickets.
+      [
+        ["Format", FORMATS[room.format].label],
+        ["When", `${fmtDate(room.starts_at)} · ${fmtTime(room.starts_at)} IST`],
+        ["Where", room.venue ? `${clean(room.venue)}, ${room.chapter.city}` : room.chapter.city],
+        ["Tickets", "Details, price and RSVP on Luma"],
+        ["Host", chapter?.lead_name ? `${chapter.lead_name}, ${room.chapter.city} lead` : `The ${SITE.short} ${room.chapter.city} team`],
+      ]
+    : [
+        ["Theme", room.theme ? clean(room.theme) : "To be announced"],
+        ["For", room.who_attends ?? "Founders, operators and creators matched to the theme."],
+        ["When", `${fmtDate(room.starts_at)} · ${fmtTime(room.starts_at)} IST`],
+        ["Where", `${room.venue ? clean(room.venue) : room.chapter.city} — address sent on confirmation`],
+        ["Price", priceLabel(room.price_inr)],
+        ["Host", chapter?.lead_name ? `${chapter.lead_name}, ${room.chapter.city} lead` : `The ${SITE.short} ${room.chapter.city} team`],
+      ];
 
   return (
     <>
@@ -123,6 +135,20 @@ export default async function RoomPage({ params }: PageProps<"/rooms/[slug]">) {
                     <ButtonLink href={requestHref} size="lg" className="mt-6 w-full">
                       {PRIMARY_CTA.label}
                     </ButtonLink>
+                  </>
+                ) : fromLuma ? (
+                  <>
+                    <p className="font-display text-display-md text-fg">Seats open</p>
+                    <p className="mt-1 text-body-sm text-fg-muted">Tickets, price and the full address are on the event&apos;s Luma page.</p>
+                    <TrackedLink href={rsvpHref} event="rsvp_click" props={{ source: `room-${room.slug}` }} newTab className={buttonClass("primary", "lg", "mt-6 w-full")}>
+                      RSVP on Luma<span className="sr-only"> (opens in a new tab)</span>
+                    </TrackedLink>
+                    <p className="mt-4 text-center text-body-sm text-fg-muted">
+                      New to BNC?{" "}
+                      <Link href={requestHref} className="font-bold text-accent-text underline underline-offset-4">
+                        {PRIMARY_CTA.label}
+                      </Link>
+                    </p>
                   </>
                 ) : (
                   <>

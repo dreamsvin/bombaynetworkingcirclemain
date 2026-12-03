@@ -6,6 +6,7 @@ import { TrackedLink } from "./tracked-link";
 
 export function Footer() {
   const socials = [
+    { label: "Luma", href: LINKS.lumaCalendar },
     { label: "Instagram", href: LINKS.instagram },
     { label: "LinkedIn", href: LINKS.linkedin },
   ].filter((s): s is { label: string; href: string } => Boolean(s.href));

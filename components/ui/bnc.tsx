@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
-import { STATS } from "@/content/site";
+import { FORMATS, STATS } from "@/content/site";
 import type { EventWithChapter } from "@/lib/data";
 import { fmtDate } from "@/lib/format";
 import { clean, isPlaceholder } from "@/lib/is-placeholder";
@@ -96,7 +96,16 @@ export function RoomCard({ room, headingAs: H = "h3" }: { room: EventWithChapter
           <time dateTime={room.starts_at}>{fmtDate(room.starts_at)}</time>
         </p>
         <p className="mt-3 text-body-sm text-fg">
-          {room.theme ? clean(room.theme) : "Theme to be announced"} · <strong>{priceLabel(room.price_inr)}</strong>
+          {room.id.startsWith("luma-") ? (
+            // From the Luma calendar (lib/luma.ts): Luma holds the price and tickets.
+            <>
+              {FORMATS[room.format].label} · <strong>RSVP on Luma</strong>
+            </>
+          ) : (
+            <>
+              {room.theme ? clean(room.theme) : "Theme to be announced"} · <strong>{priceLabel(room.price_inr)}</strong>
+            </>
+          )}
         </p>
         <span className="mt-auto pt-5 text-body-sm font-semibold text-accent-text">
           Details <span className="nudge">→</span>

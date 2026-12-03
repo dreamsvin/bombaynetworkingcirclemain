@@ -1,8 +1,8 @@
 /* Bombay Networking Circle — globals.css
    Values mirror tokens/build_tokens.py (run it to re-check contrast). Components use semantic names only.
    "House Rules" direction: the Irani café table. Cream wall, Fraunces display over Instrument Sans, warm monochrome
-   photography. Palette (finalised 27 Nov 2026): Primary brown #7A2E22 = brand, leads. Buttons are Primary brown (white on brown
-   bands). Blush #F3E2D7 = tint, espresso #2E1D18 = the dark support band. No blue. Sand #EDE3D6 = soft base. White = base. Home-page components live in house.css. */
+   photography. Palette (finalised 27 Nov 2026): Primary brown #835A33 (the BNC logo brown) = brand, leads. Buttons are Primary brown (white on brown
+   bands). Latte #F3E7DA = tint, espresso #2E1D18 = the dark support band. No blue. Sand #EDE3D6 = soft base. White = base. Home-page components live in house.css. */
 
 @import "tailwindcss";
 @config "../tailwind.config.ts";
@@ -15,12 +15,12 @@
   --c-paper: #ffffff;
   --c-marble: #ffffff;
   --c-sand: #ede3d6;
-  --c-blush: #f3e2d7;
+  --c-blush: #f3e7da;
   --c-espresso: #2e1d18;
   --c-ochre: #9c6a2e;
-  --c-brown: #7a2e22;
-  --c-brown-dark: #5c2118;
-  --c-brown-deeper: #45180f;
+  --c-brown: #835a33;
+  --c-brown-dark: #6b4828;
+  --c-brown-deeper: #523720;
   --c-ink-muted: #4a4540;
   --c-ink-subtle: #6b645c;
   --c-on-brown-muted: #f3ede6;
@@ -28,7 +28,7 @@
   --c-on-dark-subtle: #b3b3b3;
   --c-line: #cfc4b6;
   --c-danger: #b3261e;
-  --c-danger-light: #f2a196;
+  --c-danger-light: #ffe2dd;
   --c-success: #2f6b45;
 
   /* ───────── 2. Semantic — white tone (default) ───────── */
@@ -112,7 +112,7 @@
   --brand-text: var(--c-sand);
   --line: rgb(255 255 255 / 0.3);
   --line-strong: var(--c-white);
-  --line-control: var(--c-on-dark-subtle);
+  --line-control: var(--c-sand);
   --focus: var(--c-white);
   --danger: var(--c-danger-light);
   color-scheme: dark;

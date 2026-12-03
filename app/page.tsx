@@ -4,7 +4,8 @@ import type { Metadata } from "next";
 import { CURATION, EXPERIENCES_CTA, HERO, LINKS, ROOM_STEPS, SECONDARY_CTA, SITE, STATS } from "@/content/site";
 import { isLumaEvent } from "@/lib/luma";
 import { TrackedLink } from "@/components/site/tracked-link";
-import { ALL_EVENT_PHOTOS, PLACED } from "@/content/photos";
+import { ALL_EVENT_PHOTOS, CASE_VIDEO, PLACED, WALL_VIDEOS, type Photo, type Video } from "@/content/photos";
+import { EventVideo } from "@/components/ui/event-video";
 import { getChapters, getPastEvents, getStories, getUpcomingEvents, isPlaceholder } from "@/lib/data";
 import { fmtTime } from "@/lib/format";
 import { pageMeta, orgJsonLd } from "@/lib/seo";
@@ -12,6 +13,9 @@ import { PrimaryCta } from "@/components/site/primary-cta";
 import { JsonLd } from "@/components/site/json-ld";
 import { SubscribeForm } from "@/components/forms/subscribe-form";
 import { CityLights, type CityPin } from "@/components/house/city-lights";
+
+/** One tile of the home photo wall. */
+type WallItem = { video: Video } | { photo: Photo };
 
 export const revalidate = 600; // ISR; must be a literal (matches REVALIDATE in lib/data.ts)
 
@@ -181,73 +185,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* ───── 3. What are curated rooms? ───── */}
-      <section id="curated-rooms" className="hr-section hr-curated" aria-labelledby="curated-title">
-        <div className="hr-wrap">
-          <div className="hr-curated-head">
-            <h2 id="curated-title" className="hr-d2">
-              Not every room is the right room.
-            </h2>
-            <div>
-              <p className="hr-lede">Every BNC room begins with an intention. A theme. A conversation. A group of people who can bring different perspectives to the same table.</p>
-              <p>
-                We think about who should be in the room, what the room should explore, and how people can connect beyond introductions. The result is an experience designed around meaningful interaction, not simply attendance.
-              </p>
-            </div>
-          </div>
-          <ol className="hr-steps">
-            {CURATION.map((c, i) => (
-              <li key={c.title}>
-                <span className="hr-num" aria-hidden="true">
-                  {i + 1}
-                </span>
-                <h3>{c.title}</h3>
-                <p>{c.body}</p>
-              </li>
-            ))}
-          </ol>
-          <article className="hr-case" aria-labelledby="case-title">
-            <div className="hr-case-photos">
-              <div className="hr-photo">
-                <Image src={PLACED.homeCaseMain.src} alt={PLACED.homeCaseMain.alt} fill sizes="(max-width: 900px) 60vw, 30vw" />
-              </div>
-              <div className="hr-photo">
-                <Image src={PLACED.homeCaseSide.src} alt={PLACED.homeCaseSide.alt} fill sizes="(max-width: 900px) 40vw, 18vw" />
-              </div>
-            </div>
-            <div className="hr-case-info">
-              <span className="hr-plate">{room ? `A real BNC room · ${room.chapter.city}` : "Anatomy of a BNC room"}</span>
-              <h3 id="case-title" className="hr-d3">
-                {room ? room.title : "How a room comes together"}
-              </h3>
-              <dl>
-                <div>
-                  <dt>The theme</dt>
-                  <dd>{room ? (room.theme ?? room.title) : "One theme per room, set before anyone is invited, so everyone arrives for the same conversation."}</dd>
-                </div>
-                <div>
-                  <dt>Who was in the room</dt>
-                  <dd>{room?.who_attends ?? "People whose work overlaps with the theme: someone who needs what you know, and someone who knows what you need."}</dd>
-                </div>
-                <div>
-                  <dt>Why these people</dt>
-                  <dd>{room?.summary ?? CURATION[1].detail}</dd>
-                </div>
-                <div>
-                  <dt>How it was structured</dt>
-                  <dd>{ROOM_STEPS.map((s) => s.title).join(" → ")}.</dd>
-                </div>
-                <div>
-                  <dt>What happened after</dt>
-                  <dd>{CURATION[3].detail}</dd>
-                </div>
-              </dl>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      {/* ───── 4. Who is BNC for? ───── */}
+      {/* ───── 3. Who is BNC for? ───── */}
       <section className="hr-section hr-for hr-dark" aria-labelledby="for-title">
         <div className="hr-wrap hr-for-grid">
           <div className="hr-for-head">
@@ -269,7 +207,103 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* ───── 5. The BNC ecosystem ───── */}
+      {/* ───── 4. Experiences: the next events, straight from Luma ───── */}
+      <section className="hr-section hr-people" aria-labelledby="xp-title">
+        <div className="hr-wrap">
+          <div className="hr-head-row">
+            <h2 id="xp-title" className="hr-d2">
+              Find your next BNC experience.
+            </h2>
+            <span style={{ display: "flex", flexWrap: "wrap", gap: 24 }}>
+              <Link href="/rooms" className="hr-link">
+                All experiences
+              </Link>
+              <TrackedLink href={LINKS.lumaCalendar} event="rsvp_click" props={{ source: "home-luma-calendar" }} newTab className="hr-link">
+                Our Luma calendar<span className="sr-only"> (opens in a new tab)</span>
+              </TrackedLink>
+            </span>
+          </div>
+          <div className="hr-xp-grid">
+            {upcoming.length ? (
+              upcoming.map((r) => (
+                <Link key={r.id} href={`/rooms/${r.slug}`} className="hr-xp">
+                  <div className="hr-xp-top">
+                    <span className="hr-xp-theme">{r.theme ?? r.chapter.city}</span>
+                    <h3>{r.title}</h3>
+                  </div>
+                  <dl>
+                    <div>
+                      <dt>City</dt>
+                      <dd>{r.chapter.city}</dd>
+                    </div>
+                    {r.who_attends && (
+                      <div>
+                        <dt>Designed for</dt>
+                        <dd>{r.who_attends}</dd>
+                      </div>
+                    )}
+                    {r.summary && (
+                      <div>
+                        <dt>Expect</dt>
+                        <dd>{r.summary}</dd>
+                      </div>
+                    )}
+                    <div>
+                      <dt>When</dt>
+                      <dd>
+                        {day(r.starts_at)}, {fmtTime(r.starts_at)}
+                        {r.venue ? ` · ${r.venue}` : ""}
+                      </dd>
+                    </div>
+                  </dl>
+                  <div className="hr-xp-foot">
+                    <span className="hr-caption">{r.capacity ? `${r.capacity} seats` : "Limited seats"}</span>
+                    <b>{isLumaEvent(r) ? "RSVP on Luma" : r.price_inr != null ? `₹${r.price_inr.toLocaleString("en-IN")}` : "Price on invite"}</b>
+                  </div>
+                </Link>
+              ))
+            ) : (
+              <div className="hr-xp-empty">
+                <b>The next experiences are being planned.</b>
+                <p className="hr-caption">New experiences go to members first. Request access, or leave your email below, and you&rsquo;ll hear when your city has one.</p>
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* ───── 5. Photo wall: from past rooms ───── */}
+      <section className="hr-section" aria-labelledby="wall-title">
+        <div className="hr-wrap">
+          <div className="hr-head-row" style={{ marginBottom: 32 }}>
+            <h2 id="wall-title" className="hr-d3">From past rooms.</h2>
+            <p className="hr-caption">
+              {eventsStat.value} experiences hosted as of {STATS.asOf}.
+            </p>
+          </div>
+          <div className="hr-wall-grid">
+            {/* Videos and photos alternate (clip, photo, clip, …) until both run out. */}
+            {Array.from({ length: Math.max(WALL_VIDEOS.length, ALL_EVENT_PHOTOS.length) }, (_, i): WallItem[] => [
+              ...(WALL_VIDEOS[i] ? [{ video: WALL_VIDEOS[i] }] : []),
+              ...(ALL_EVENT_PHOTOS[i] ? [{ photo: ALL_EVENT_PHOTOS[i] }] : []),
+            ])
+              .flat()
+              .map((item) =>
+              "video" in item ? (
+                <figure key={item.video.src} className="hr-photo">
+                  <EventVideo video={item.video} />
+                </figure>
+              ) : (
+                <figure key={item.photo.src} className="hr-photo">
+                  <Image src={item.photo.src} alt={item.photo.alt} width={item.photo.width} height={item.photo.height} sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 25vw" />
+                </figure>
+              ),
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* ───── 6. The BNC ecosystem ───── */}
       <section className="hr-section" aria-labelledby="eco-title">
         <div className="hr-wrap hr-eco-grid">
           <div className="hr-eco-head">
@@ -362,81 +396,69 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* ───── 9. Experiences ───── */}
-      <section className="hr-section hr-people" aria-labelledby="xp-title">
+      {/* ───── 9. What are curated rooms? ───── */}
+      <section id="curated-rooms" className="hr-section hr-curated" aria-labelledby="curated-title">
         <div className="hr-wrap">
-          <div className="hr-head-row">
-            <h2 id="xp-title" className="hr-d2">
-              Find your next BNC experience.
+          <div className="hr-curated-head">
+            <h2 id="curated-title" className="hr-d2">
+              Not every room is the right room.
             </h2>
-            <span style={{ display: "flex", flexWrap: "wrap", gap: 24 }}>
-              <Link href="/rooms" className="hr-link">
-                All experiences
-              </Link>
-              <TrackedLink href={LINKS.lumaCalendar} event="rsvp_click" props={{ source: "home-luma-calendar" }} newTab className="hr-link">
-                Our Luma calendar<span className="sr-only"> (opens in a new tab)</span>
-              </TrackedLink>
-            </span>
+            <div>
+              <p className="hr-lede">Every BNC room begins with an intention. A theme. A conversation. A group of people who can bring different perspectives to the same table.</p>
+              <p>
+                We think about who should be in the room, what the room should explore, and how people can connect beyond introductions. The result is an experience designed around meaningful interaction, not simply attendance.
+              </p>
+            </div>
           </div>
-          <div className="hr-xp-grid">
-            {upcoming.length ? (
-              upcoming.map((r) => (
-                <Link key={r.id} href={`/rooms/${r.slug}`} className="hr-xp">
-                  <div className="hr-xp-top">
-                    <span className="hr-xp-theme">{r.theme ?? r.chapter.city}</span>
-                    <h3>{r.title}</h3>
-                  </div>
-                  <dl>
-                    <div>
-                      <dt>City</dt>
-                      <dd>{r.chapter.city}</dd>
-                    </div>
-                    {r.who_attends && (
-                      <div>
-                        <dt>Designed for</dt>
-                        <dd>{r.who_attends}</dd>
-                      </div>
-                    )}
-                    {r.summary && (
-                      <div>
-                        <dt>Expect</dt>
-                        <dd>{r.summary}</dd>
-                      </div>
-                    )}
-                    <div>
-                      <dt>When</dt>
-                      <dd>
-                        {day(r.starts_at)}, {fmtTime(r.starts_at)}
-                        {r.venue ? ` · ${r.venue}` : ""}
-                      </dd>
-                    </div>
-                  </dl>
-                  <div className="hr-xp-foot">
-                    <span className="hr-caption">{r.capacity ? `${r.capacity} seats` : "Limited seats"}</span>
-                    <b>{isLumaEvent(r) ? "RSVP on Luma" : r.price_inr != null ? `₹${r.price_inr.toLocaleString("en-IN")}` : "Price on invite"}</b>
-                  </div>
-                </Link>
-              ))
-            ) : (
-              <div className="hr-xp-empty">
-                <b>The next experiences are being planned.</b>
-                <p className="hr-caption">New experiences go to members first. Request access, or leave your email below, and you&rsquo;ll hear when your city has one.</p>
-              </div>
-            )}
-          </div>
-          <div className="hr-head-row" style={{ marginTop: 96, marginBottom: 32 }}>
-            <h3 className="hr-d3">From past rooms.</h3>
-            <p className="hr-caption">
-              {eventsStat.value} experiences hosted as of {STATS.asOf}.
-            </p>
-          </div>
-          <div className="hr-wall-grid">
-            {ALL_EVENT_PHOTOS.map((p) => (
-              <figure key={p.src} className="hr-photo">
-                <Image src={p.src} alt={p.alt} width={p.width} height={p.height} sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 25vw" />
-              </figure>
+          <ol className="hr-steps">
+            {CURATION.map((c, i) => (
+              <li key={c.title}>
+                <span className="hr-num" aria-hidden="true">
+                  {i + 1}
+                </span>
+                <h3>{c.title}</h3>
+                <p>{c.body}</p>
+              </li>
             ))}
-          </div>
+          </ol>
+          <article className="hr-case" aria-labelledby="case-title">
+            <div className="hr-case-photos">
+              <div className="hr-photo">
+                <EventVideo video={CASE_VIDEO} />
+              </div>
+              <div className="hr-photo">
+                <Image src={PLACED.homeCaseSide.src} alt={PLACED.homeCaseSide.alt} fill sizes="(max-width: 900px) 40vw, 18vw" />
+              </div>
+            </div>
+            <div className="hr-case-info">
+              <span className="hr-plate">{room ? `A real BNC room · ${room.chapter.city}` : "Anatomy of a BNC room"}</span>
+              <h3 id="case-title" className="hr-d3">
+                {room ? room.title : "How a room comes together"}
+              </h3>
+              <dl>
+                <div>
+                  <dt>The theme</dt>
+                  <dd>{room ? (room.theme ?? room.title) : "One theme per room, set before anyone is invited, so everyone arrives for the same conversation."}</dd>
+                </div>
+                <div>
+                  <dt>Who was in the room</dt>
+                  <dd>{room?.who_attends ?? "People whose work overlaps with the theme: someone who needs what you know, and someone who knows what you need."}</dd>
+                </div>
+                <div>
+                  <dt>Why these people</dt>
+                  <dd>{room?.summary ?? CURATION[1].detail}</dd>
+                </div>
+                <div>
+                  <dt>How it was structured</dt>
+                  <dd>{ROOM_STEPS.map((s) => s.title).join(" → ")}.</dd>
+                </div>
+                <div>
+                  <dt>What happened after</dt>
+                  <dd>{CURATION[3].detail}</dd>
+                </div>
+              </dl>
+            </div>
+          </article>
         </div>
       </section>
 

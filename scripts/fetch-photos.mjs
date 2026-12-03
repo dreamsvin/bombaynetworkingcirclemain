@@ -37,14 +37,10 @@ const JOBS = [
   { out: "meetup-garden-room.webp", src: "commuintymeetup.jpeg", crop: { left: 0, top: 100, width: 1600, height: 1067 }, width: 1600, quality: 82 },
 ];
 
+// One photo per venue/backdrop (reviewed 3 Dec 2026). Dropped as repeats of the same backdrop: event1 (garden courtyard,
+// dark), event2, event3 and the Drive Delhi set (the office shown in the office-group video), event4/event5 (same hall as career-connect),
+// event6 (same garden as garden-talk), event7 (same bougainvillea as garden-bougainvillea).
 const LEGACY = [
-  ["event-garden-talk.webp", "gallery/event1.jpg", 800, "The host speaking to a seated room in a garden venue."],
-  ["event-office-group.webp", "gallery/event2.jpg", 1200, "Members standing together around a long table in an office space."],
-  ["event-office-audience.webp", "gallery/event3.jpg", 1200, "A seated audience with laptops listening to a session in an office."],
-  ["event-panel.webp", "gallery/event4.jpg", 1200, "A three-person panel on stage with speaker slides behind them."],
-  ["event-screen-group.webp", "gallery/event5.jpg", 1200, "A group photo in a meeting room in front of a presentation screen."],
-  ["event-garden-table.webp", "gallery/event6.jpg", 800, "Members in conversation around a table under a glass canopy."],
-  ["event-bougainvillea.webp", "gallery/event7.jpg", 1200, "A group of members outdoors in front of bougainvillea."],
   ["event-stage-night.webp", "gallery/main-photo.jpg", 800, "Members on a stage at an evening event."],
   ["room-a.webp", "mumbai.jpg", 1200, "A large group of members photographed together at a BNC evening."],
   ["room-b.webp", "bangalore.jpg", 1200, "Members standing together in an office event space."],
@@ -52,6 +48,11 @@ const LEGACY = [
   ["room-e.webp", "hyderabad.jpg", 1200, "Members standing together in a café with a slatted wooden ceiling."],
   ["room-g.webp", "nashik.jpg", 1200, "A full café room of members standing behind round tables."],
   ["room-h.webp", "surat.jpg", 1200, "An outdoor group photo of members, some seated in front."],
+  // Event photos supplied by BNC (3 Dec 2026).
+  ["real-estate-room-mumbai.webp", "events/real-estate-room-mumbai.jpg", 1800, "Real Estate Room, Mumbai."],
+  ["garden-bougainvillea.webp", "events/garden-bougainvillea.jpg", 1320, "Garden café."],
+  ["garden-talk.webp", "events/garden-talk.jpg", 1125, "Garden session."],
+  ["career-connect.webp", "events/career-connect.jpg", 1800, "Career Connect."],
 ].map(([out, file, width]) => ({ out, src: `local:${file}`, crop: null, width, quality: 84 }));
 
 const BRANDS = ["brand1.jpg", "brand2.png", "brand3.png", "brand4.png", "brand5.png", "brand6.jpg", "brand7.png", "brand8.jpg", "brand9.jpg", "brand10.jpg"];
@@ -98,41 +99,10 @@ console.log(made ? `fetch-photos: wrote ${made} file(s) to public/photos` : "fet
 // Files are shared "anyone with the link". Drive's thumbnail endpoint returns a JPEG for every type (including HEIC,
 // which sharp can't decode), sized to 2000px. Fetched at build time; failures are skipped, never fatal, and
 // content/drive-photos.json lists exactly what was written so the site never points at a missing file.
+// Drive: one photo per backdrop. The Surat café set is all one venue (kept: the group photo); the Delhi office set is
+// the office shown in the office-group video; the Masters' Union panel is the same hall as career-connect.
 const DRIVE = [
-  { key: "surat", label: "BNC Surat Edition", ids: [
-    "1htnxZROBkn2vP41DZ8ISYekLgYNVY6p6",
-    "1mfovfVVyxuEOjZWqnFffm7JfW6GOF2gY",
-    "1oiF3bb6au_DA8AWI-WLaGO0ahrOulhoz",
-    "1Dc7fLqm8B23mAIzo0ubJ_EEj90DrV8Ds",
-    "1P2ehldBegbJvaCtIqzxSvQx3C8rKw-U1",
-    "1YuA4S_M-ezCIaUbXElABiE46S0-yW6Xo",
-    "1uA0tUFT1HvsbjHxtL08W-X6xT3g6NWgx",
-    "14zbT4tsxHDEs1KIq-kx_tdd5i2Kix5EU",
-    "1qcv1ABDtYhNmpYqThuxHrbLlFFXw-IHF",
-    "1GiPix8hIhBn-DMEEPTbzqHH-uQwKPiin",
-  ] },
-  { key: "masters-union", label: "BNC at Masters' Union", ids: [
-    "1j9CYff0eD8vHlpDK3z6OV6D-lXMxruxO",
-    "1h9RIsk9Kfwralx1hO2OsKrh7V-VHMagx",
-    "1ZaW6xgQIrPVwmhHweTKOsdTcEvS7VxeS",
-  ] },
-  { key: "delhi", label: "BNC × Re-Defined, Delhi", ids: [
-    "1RBYmhTtct0V95dWvNymX0DS5x22XbPeG",
-    "1GkrwrRxUvExZu3k_WGt6_EheeT7UoaB2",
-    "1K5pOzjz6MXqRou4YjLuFdjBAxM0QIv9E",
-    "1nbl9YWJjw035cxEM9hrm-LATCLcDdDxD",
-    "1qNFeUlJXNk2lElrHmFkSA7s8D9YqDfAk",
-    "1yOuNPhIuuXbiMNsHPhyTCTkzyHnOAsY6",
-    "1zSlPiJV0q090hmv-Gj8xM5XQJCd-yYGY",
-    "1YNwiRu2AaRXA-Uty0geWhpkmMXsU7Cko",
-    "1z_ptprKjWKrYVenwW3IqmS9ndIRuAVwh",
-    "152FrZeDc05x_NohYYb7BGLhYGSgZLEb_",
-    "19Z4tClGletORx_5dNw9b4B7Qdpd_UoqX",
-    "1si4OmWMyZWOpS61tN1EIECCfD_sV28m7",
-    "1ioZalQZHFl4svDOz3UYU3_VmG1Re-_l9",
-    "1E0VBRc7w8UgI6qqNvjnqJityBSQi7MHB",
-    "1S5dLebZS4KZs7rMzdvhQXD8iW42Brqg1",
-  ] },
+  { key: "surat", label: "BNC Surat Edition", ids: ["14zbT4tsxHDEs1KIq-kx_tdd5i2Kix5EU"] },
 ];
 /** Drive files never shown: selfies, personal portraits, unusable shots and repeated frames (reviewed 3 Dec 2026). */
 const DRIVE_EXCLUDE = new Set([

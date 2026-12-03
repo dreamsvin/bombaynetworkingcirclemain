@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CONTACT } from "@/content/site";
+import { CONTACT, LINKS } from "@/content/site";
 import { getChapters } from "@/lib/data";
 import { pageMeta } from "@/lib/seo";
 import { Container, Section, PageHeader } from "@/components/ui/layout";
@@ -37,6 +37,25 @@ export default async function ContactPage() {
                   <Mail width={18} height={18} /> {CONTACT.email}
                 </a>
                 <p className="text-body-sm text-fg-muted">{CONTACT.city}</p>
+              </div>
+              <div>
+                <h2 className="text-heading-sm text-fg">Follow us</h2>
+                <ul className="mt-2 space-y-1 text-body-sm">
+                  {[
+                    { label: "LinkedIn", href: LINKS.linkedin },
+                    { label: "Instagram", href: LINKS.instagram },
+                    { label: "Luma calendar", href: LINKS.lumaCalendar },
+                  ]
+                    .filter((l): l is { label: string; href: string } => Boolean(l.href))
+                    .map((l) => (
+                      <li key={l.label}>
+                        <a href={l.href} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-accent-text underline underline-offset-4">
+                          {l.label}
+                          <span className="sr-only"> (opens in a new tab)</span>
+                        </a>
+                      </li>
+                    ))}
+                </ul>
               </div>
               <div>
                 <h2 className="text-heading-sm text-fg">By city</h2>

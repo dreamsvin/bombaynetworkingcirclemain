@@ -169,7 +169,72 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* ───── 2. What is BNC? ───── */}
+      {/* ───── 2. Experiences: the next events, straight from Luma ───── */}
+      <section className="hr-section hr-people" aria-labelledby="xp-title">
+        <div className="hr-wrap">
+          <div className="hr-head-row">
+            <h2 id="xp-title" className="hr-d2">
+              Find your next BNC experience.
+            </h2>
+            <span style={{ display: "flex", flexWrap: "wrap", gap: 24 }}>
+              <Link href="/rooms" className="hr-link">
+                All experiences
+              </Link>
+              <TrackedLink href={LINKS.lumaCalendar} event="rsvp_click" props={{ source: "home-luma-calendar" }} newTab className="hr-link">
+                Our Luma calendar<span className="sr-only"> (opens in a new tab)</span>
+              </TrackedLink>
+            </span>
+          </div>
+          <div className="hr-xp-grid">
+            {upcoming.length ? (
+              upcoming.map((r) => (
+                <Link key={r.id} href={`/rooms/${r.slug}`} className="hr-xp">
+                  <div className="hr-xp-top">
+                    <span className="hr-xp-theme">{r.theme ?? r.chapter.city}</span>
+                    <h3>{r.title}</h3>
+                  </div>
+                  <dl>
+                    <div>
+                      <dt>City</dt>
+                      <dd>{r.chapter.city}</dd>
+                    </div>
+                    {r.who_attends && (
+                      <div>
+                        <dt>Designed for</dt>
+                        <dd>{r.who_attends}</dd>
+                      </div>
+                    )}
+                    {r.summary && (
+                      <div>
+                        <dt>Expect</dt>
+                        <dd>{r.summary}</dd>
+                      </div>
+                    )}
+                    <div>
+                      <dt>When</dt>
+                      <dd>
+                        {day(r.starts_at)}, {fmtTime(r.starts_at)}
+                        {r.venue ? ` · ${r.venue}` : ""}
+                      </dd>
+                    </div>
+                  </dl>
+                  <div className="hr-xp-foot">
+                    <span className="hr-caption">{r.capacity ? `${r.capacity} seats` : "Limited seats"}</span>
+                    <b>{isLumaEvent(r) ? "RSVP on Luma" : r.price_inr != null ? `₹${r.price_inr.toLocaleString("en-IN")}` : "Price on invite"}</b>
+                  </div>
+                </Link>
+              ))
+            ) : (
+              <div className="hr-xp-empty">
+                <b>The next experiences are being planned.</b>
+                <p className="hr-caption">New experiences go to members first. Request access, or leave your email below, and you&rsquo;ll hear when your city has one.</p>
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* ───── 3. What is BNC? ───── */}
       <section className="hr-section-tight" aria-labelledby="what-title">
         <div className="hr-wrap hr-what-grid">
           <h2 id="what-title" className="hr-d2">
@@ -185,7 +250,122 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* ───── 3. What are curated rooms? ───── */}
+      {/* ───── 4. Who is BNC for? ───── */}
+      <section className="hr-section hr-for hr-dark" aria-labelledby="for-title">
+        <div className="hr-wrap hr-for-grid">
+          <div className="hr-for-head">
+            <h2 id="for-title" className="hr-d2">
+              For people building what&rsquo;s next.
+            </h2>
+            <p className="hr-lede" style={{ color: "inherit" }}>
+              You&rsquo;re welcome here because you have something meaningful to contribute, and you&rsquo;re interested in building relationships that last.
+            </p>
+          </div>
+          <ul className="hr-for-list">
+            {AUDIENCES.map((a) => (
+              <li key={a.title}>
+                <h3>{a.title}</h3>
+                <p>{a.body}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* ───── 5. The BNC ecosystem ───── */}
+      <section className="hr-section" aria-labelledby="eco-title">
+        <div className="hr-wrap hr-eco-grid">
+          <div className="hr-eco-head">
+            <span className="hr-plate">The BNC ecosystem</span>
+            <h2 id="eco-title" className="hr-d2">
+              One network. Many ways to experience it.
+            </h2>
+          </div>
+          <ol className="hr-eco-list">
+            {ECOSYSTEM.map((e) => (
+              <li key={e.title}>
+                <div>
+                  <h3>{e.title}</h3>
+                  <p>{e.body}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* ───── 6. What happens when people connect? ───── */}
+      <section className="hr-section" aria-labelledby="stories-title">
+        <div className="hr-wrap">
+          <div className="hr-head-row">
+            <h2 id="stories-title" className="hr-d2" style={{ maxWidth: "18ch" }}>
+              The value of a connection is what happens next.
+            </h2>
+            <Link href="/stories" className="hr-link">
+              All stories
+            </Link>
+          </div>
+          <div className="hr-stories">
+            {realStories.length
+              ? realStories.map((s) => (
+                  <article key={s.id} className="hr-story-card">
+                    <span className="hr-plate">Member story</span>
+                    <h3 className="hr-d4">
+                      <Link href={`/stories/${s.slug}`}>{s.headline}</Link>
+                    </h3>
+                    <dl>
+                      <div>
+                        <dt>The people</dt>
+                        <dd>{s.problem}</dd>
+                      </div>
+                      <div>
+                        <dt>The connection</dt>
+                        <dd>{s.connection}</dd>
+                      </div>
+                      <div>
+                        <dt>What happened next</dt>
+                        <dd>{s.outcome}</dd>
+                      </div>
+                    </dl>
+                  </article>
+                ))
+              : STORY_FORMATS.map((s) => (
+                  <article key={s.kind} className="hr-story-card">
+                    <span className="hr-plate">Story format</span>
+                    <h3 className="hr-d4">{s.kind}</h3>
+                    <dl>
+                      <div>
+                        <dt>The people</dt>
+                        <dd>{s.people}</dd>
+                      </div>
+                      <div>
+                        <dt>The connection</dt>
+                        <dd>{s.connection}</dd>
+                      </div>
+                      <div>
+                        <dt>What happens next</dt>
+                        <dd>{s.next}</dd>
+                      </div>
+                    </dl>
+                  </article>
+                ))}
+          </div>
+          {!realStories.length && (
+            <p className="hr-caption" style={{ marginTop: 32 }}>
+              We&rsquo;re collecting verified member stories in these three shapes. Have one? <Link href="/contact" className="hr-link">Tell us</Link>.
+            </p>
+          )}
+        </div>
+      </section>
+
+      {/* ───── 7. Chapters ───── */}
+      <section className="hr-cities" aria-labelledby="cities-title" style={{ paddingTop: 0 }}>
+        <div className="hr-wrap hr-cities-grid">
+          <CityLights cities={pins} />
+        </div>
+      </section>
+
+      {/* ───── 8. What are curated rooms? ───── */}
       <section id="curated-rooms" className="hr-section hr-curated" aria-labelledby="curated-title">
         <div className="hr-wrap">
           <div className="hr-curated-head">
@@ -251,185 +431,11 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* ───── 4. Who is BNC for? ───── */}
-      <section className="hr-section hr-for hr-dark" aria-labelledby="for-title">
-        <div className="hr-wrap hr-for-grid">
-          <div className="hr-for-head">
-            <h2 id="for-title" className="hr-d2">
-              For people building what&rsquo;s next.
-            </h2>
-            <p className="hr-lede" style={{ color: "inherit" }}>
-              You&rsquo;re welcome here because you have something meaningful to contribute, and you&rsquo;re interested in building relationships that last.
-            </p>
-          </div>
-          <ul className="hr-for-list">
-            {AUDIENCES.map((a) => (
-              <li key={a.title}>
-                <h3>{a.title}</h3>
-                <p>{a.body}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* ───── 5. The BNC ecosystem ───── */}
-      <section className="hr-section" aria-labelledby="eco-title">
-        <div className="hr-wrap hr-eco-grid">
-          <div className="hr-eco-head">
-            <span className="hr-plate">The BNC ecosystem</span>
-            <h2 id="eco-title" className="hr-d2">
-              One network. Many ways to experience it.
-            </h2>
-          </div>
-          <ol className="hr-eco-list">
-            {ECOSYSTEM.map((e) => (
-              <li key={e.title}>
-                <div>
-                  <h3>{e.title}</h3>
-                  <p>{e.body}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      {/* ───── 7. What happens when people connect? ───── */}
-      <section className="hr-section" aria-labelledby="stories-title">
+      {/* ───── 9. Photo wall: from past rooms ───── */}
+      <section className="hr-section" aria-labelledby="wall-title">
         <div className="hr-wrap">
-          <div className="hr-head-row">
-            <h2 id="stories-title" className="hr-d2" style={{ maxWidth: "18ch" }}>
-              The value of a connection is what happens next.
-            </h2>
-            <Link href="/stories" className="hr-link">
-              All stories
-            </Link>
-          </div>
-          <div className="hr-stories">
-            {realStories.length
-              ? realStories.map((s) => (
-                  <article key={s.id} className="hr-story-card">
-                    <span className="hr-plate">Member story</span>
-                    <h3 className="hr-d4">
-                      <Link href={`/stories/${s.slug}`}>{s.headline}</Link>
-                    </h3>
-                    <dl>
-                      <div>
-                        <dt>The people</dt>
-                        <dd>{s.problem}</dd>
-                      </div>
-                      <div>
-                        <dt>The connection</dt>
-                        <dd>{s.connection}</dd>
-                      </div>
-                      <div>
-                        <dt>What happened next</dt>
-                        <dd>{s.outcome}</dd>
-                      </div>
-                    </dl>
-                  </article>
-                ))
-              : STORY_FORMATS.map((s) => (
-                  <article key={s.kind} className="hr-story-card">
-                    <span className="hr-plate">Story format</span>
-                    <h3 className="hr-d4">{s.kind}</h3>
-                    <dl>
-                      <div>
-                        <dt>The people</dt>
-                        <dd>{s.people}</dd>
-                      </div>
-                      <div>
-                        <dt>The connection</dt>
-                        <dd>{s.connection}</dd>
-                      </div>
-                      <div>
-                        <dt>What happens next</dt>
-                        <dd>{s.next}</dd>
-                      </div>
-                    </dl>
-                  </article>
-                ))}
-          </div>
-          {!realStories.length && (
-            <p className="hr-caption" style={{ marginTop: 32 }}>
-              We&rsquo;re collecting verified member stories in these three shapes. Have one? <Link href="/contact" className="hr-link">Tell us</Link>.
-            </p>
-          )}
-        </div>
-      </section>
-
-      {/* ───── 8. Chapters ───── */}
-      <section className="hr-cities" aria-labelledby="cities-title" style={{ paddingTop: 0 }}>
-        <div className="hr-wrap hr-cities-grid">
-          <CityLights cities={pins} />
-        </div>
-      </section>
-
-      {/* ───── 9. Experiences ───── */}
-      <section className="hr-section hr-people" aria-labelledby="xp-title">
-        <div className="hr-wrap">
-          <div className="hr-head-row">
-            <h2 id="xp-title" className="hr-d2">
-              Find your next BNC experience.
-            </h2>
-            <span style={{ display: "flex", flexWrap: "wrap", gap: 24 }}>
-              <Link href="/rooms" className="hr-link">
-                All experiences
-              </Link>
-              <TrackedLink href={LINKS.lumaCalendar} event="rsvp_click" props={{ source: "home-luma-calendar" }} newTab className="hr-link">
-                Our Luma calendar<span className="sr-only"> (opens in a new tab)</span>
-              </TrackedLink>
-            </span>
-          </div>
-          <div className="hr-xp-grid">
-            {upcoming.length ? (
-              upcoming.map((r) => (
-                <Link key={r.id} href={`/rooms/${r.slug}`} className="hr-xp">
-                  <div className="hr-xp-top">
-                    <span className="hr-xp-theme">{r.theme ?? r.chapter.city}</span>
-                    <h3>{r.title}</h3>
-                  </div>
-                  <dl>
-                    <div>
-                      <dt>City</dt>
-                      <dd>{r.chapter.city}</dd>
-                    </div>
-                    {r.who_attends && (
-                      <div>
-                        <dt>Designed for</dt>
-                        <dd>{r.who_attends}</dd>
-                      </div>
-                    )}
-                    {r.summary && (
-                      <div>
-                        <dt>Expect</dt>
-                        <dd>{r.summary}</dd>
-                      </div>
-                    )}
-                    <div>
-                      <dt>When</dt>
-                      <dd>
-                        {day(r.starts_at)}, {fmtTime(r.starts_at)}
-                        {r.venue ? ` · ${r.venue}` : ""}
-                      </dd>
-                    </div>
-                  </dl>
-                  <div className="hr-xp-foot">
-                    <span className="hr-caption">{r.capacity ? `${r.capacity} seats` : "Limited seats"}</span>
-                    <b>{isLumaEvent(r) ? "RSVP on Luma" : r.price_inr != null ? `₹${r.price_inr.toLocaleString("en-IN")}` : "Price on invite"}</b>
-                  </div>
-                </Link>
-              ))
-            ) : (
-              <div className="hr-xp-empty">
-                <b>The next experiences are being planned.</b>
-                <p className="hr-caption">New experiences go to members first. Request access, or leave your email below, and you&rsquo;ll hear when your city has one.</p>
-              </div>
-            )}
-          </div>
-          <div className="hr-head-row" style={{ marginTop: 96, marginBottom: 32 }}>
-            <h3 className="hr-d3">From past rooms.</h3>
+          <div className="hr-head-row" style={{ marginBottom: 32 }}>
+            <h2 id="wall-title" className="hr-d3">From past rooms.</h2>
             <p className="hr-caption">
               {eventsStat.value} experiences hosted as of {STATS.asOf}.
             </p>

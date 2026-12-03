@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { CONTACT, SITE } from "@/content/site";
+import { CONTACT, LINKS, SITE } from "@/content/site";
 
 /**
  * Per-route metadata. `title` is the <title> (template adds the brand); `ogTitle`/`description` are written
@@ -43,4 +43,5 @@ export const orgJsonLd = () => ({
   founder: { "@type": "Person", name: SITE.founder },
   areaServed: { "@type": "Country", name: "India" },
   email: CONTACT.email,
+  sameAs: [LINKS.instagram, LINKS.linkedin, LINKS.lumaCalendar].filter(Boolean),
 });

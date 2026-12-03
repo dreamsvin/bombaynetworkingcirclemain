@@ -83,7 +83,7 @@ The database **rejects** publishing any testimonial, story or member profile wit
 | 6.4 | Luma calendar | `cal-vDOs5j3wARFnY6V` (embed works). Click-outs use the embed URL. | Supply the public calendar URL (`lu.ma/<handle>`) for nicer click-outs → `content/site.ts LINKS.lumaCalendar` 🟠 |
 | 6.5 | Per-event Luma URLs | none (no real event rows yet) | Add real events to the `events` table with `luma_url` 🔴 |
 | 6.6 | LinkedIn | https://www.linkedin.com/company/bombay-networking-circle (from old site footer) | Confirm the page exists 🟠 |
-| 6.7 | Instagram | none | Supply handle → `LINKS.instagram` 🟠 |
+| 6.7 | Instagram | @bombaynetworkingcircle (from the BNC Luma calendar) → `LINKS.instagram` | Done ✅ |
 | 6.8 | Twitter/X | old site linked `twitter.com/bnc_hq` — **not used** (unverified) | Supply if real 🟢 |
 | 6.9 | LinkedIn Insight tag | Old site had one; not carried over (needs cookie-consent decision) | Decide 🟢 |
 | 6.10 | Email delivery (double opt-in) | Code ready (Resend). Without `RESEND_API_KEY`, sign-ups stay unconfirmed. | Create Resend account + verify sending domain 🟠 |

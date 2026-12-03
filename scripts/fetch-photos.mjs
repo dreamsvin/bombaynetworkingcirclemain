@@ -134,9 +134,19 @@ const DRIVE = [
     "1S5dLebZS4KZs7rMzdvhQXD8iW42Brqg1",
   ] },
 ];
-/** Drive files never shown: selfies and personal portraits (event photos only). */
+/** Drive files never shown: selfies, personal portraits, unusable shots and repeated frames (reviewed 3 Dec 2026). */
 const DRIVE_EXCLUDE = new Set([
   "1mfovfVVyxuEOjZWqnFffm7JfW6GOF2gY", // two-person selfie
+  "1ZaW6xgQIrPVwmhHweTKOsdTcEvS7VxeS", // founder's mirror selfie
+  "152FrZeDc05x_NohYYb7BGLhYGSgZLEb_", // two-person close-up
+  "19Z4tClGletORx_5dNw9b4B7Qdpd_UoqX", // single-person portrait
+  "1ioZalQZHFl4svDOz3UYU3_VmG1Re-_l9", // single-person close-up
+  "1S5dLebZS4KZs7rMzdvhQXD8iW42Brqg1", // single-person close-up
+  "1j9CYff0eD8vHlpDK3z6OV6D-lXMxruxO", // accidental blurry shot
+  "1GiPix8hIhBn-DMEEPTbzqHH-uQwKPiin", // same frame as 1qcv1ABD…
+  "1GkrwrRxUvExZu3k_WGt6_EheeT7UoaB2", // same frame as 1RBYmhTt…
+  "1E0VBRc7w8UgI6qqNvjnqJityBSQi7MHB", // same frame as 1RBYmhTt…
+  "1yOuNPhIuuXbiMNsHPhyTCTkzyHnOAsY6", // same frame as 1nbl9YWJ…
 ]);
 const MANIFEST = path.join(ROOT, "content", "drive-photos.json");
 const driveUrls = (id) => [

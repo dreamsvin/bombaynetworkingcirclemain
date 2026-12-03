@@ -4,7 +4,7 @@
  * to public/photos/*.webp (and partner logos to public/partners/*.webp):
  *   1. assets/  — the previous site's own photos and brand logos, kept in this repo as source files.
  *                 (The old AI-generated avatar images and the pharmacy-template logo were removed.)
- *   2. AkshatRathod7/ishawebsite at a pinned commit — founder photos and the BNC event collage.
+ *   2. AkshatRathod7/ishawebsite at a pinned commit — the garden-café meetup photo.
  *
  * Runs automatically before `next build` (npm "prebuild"). Skips files that already exist unless --force.
  * Why a script instead of committing the JPEGs: the outputs are reproducible from the source, and the
@@ -31,10 +31,10 @@ const grade = (img) => img.modulate({ saturation: 0.84, brightness: 1.02 }).line
  * The 3×3 BNC collage (bnc.jpeg) used to be cut into ~300px tiles. At that size every tile looked blurred once a page
  * showed it at 300–400 CSS px on a 2× screen, so the tiles are no longer produced; pages use full-size photos instead.
  */
+// No personal portraits of the founder or anyone else: event photos only (owner's request, 3 Dec 2026).
+// room-d (pune.jpg) and room-f (ahmedabad.jpg) were the same frames as event-office-group and event-bougainvillea.
 const JOBS = [
   { out: "meetup-garden-room.webp", src: "commuintymeetup.jpeg", crop: { left: 0, top: 100, width: 1600, height: 1067 }, width: 1600, quality: 82 },
-  { out: "founder-isha-ostwal.webp", src: "isha.jpeg", crop: { left: 0, top: 380, width: 900, height: 1125 }, width: 720 },
-  { out: "founder-isha-keynote.webp", src: "keynote.jpeg", crop: { left: 0, top: 260, width: 816, height: 1020 }, width: 720 },
 ];
 
 const LEGACY = [
@@ -49,9 +49,7 @@ const LEGACY = [
   ["room-a.webp", "mumbai.jpg", 1200, "A large group of members photographed together at a BNC evening."],
   ["room-b.webp", "bangalore.jpg", 1200, "Members standing together in an office event space."],
   ["room-c.webp", "delhi.jpg", 1200, "A large crowd at an evening event under string lights."],
-  ["room-d.webp", "pune.jpg", 1200, "Members gathered around a long meeting table."],
   ["room-e.webp", "hyderabad.jpg", 1200, "Members standing together in a café with a slatted wooden ceiling."],
-  ["room-f.webp", "ahmedabad.jpg", 1200, "A group outdoors beside bougainvillea and café tables."],
   ["room-g.webp", "nashik.jpg", 1200, "A full café room of members standing behind round tables."],
   ["room-h.webp", "surat.jpg", 1200, "An outdoor group photo of members, some seated in front."],
 ].map(([out, file, width]) => ({ out, src: `local:${file}`, crop: null, width, quality: 84 }));
@@ -136,6 +134,20 @@ const DRIVE = [
     "1S5dLebZS4KZs7rMzdvhQXD8iW42Brqg1",
   ] },
 ];
+/** Drive files never shown: selfies, personal portraits, unusable shots and repeated frames (reviewed 3 Dec 2026). */
+const DRIVE_EXCLUDE = new Set([
+  "1mfovfVVyxuEOjZWqnFffm7JfW6GOF2gY", // two-person selfie
+  "1ZaW6xgQIrPVwmhHweTKOsdTcEvS7VxeS", // founder's mirror selfie
+  "152FrZeDc05x_NohYYb7BGLhYGSgZLEb_", // two-person close-up
+  "19Z4tClGletORx_5dNw9b4B7Qdpd_UoqX", // single-person portrait
+  "1ioZalQZHFl4svDOz3UYU3_VmG1Re-_l9", // single-person close-up
+  "1S5dLebZS4KZs7rMzdvhQXD8iW42Brqg1", // single-person close-up
+  "1j9CYff0eD8vHlpDK3z6OV6D-lXMxruxO", // accidental blurry shot
+  "1GiPix8hIhBn-DMEEPTbzqHH-uQwKPiin", // same frame as 1qcv1ABD…
+  "1GkrwrRxUvExZu3k_WGt6_EheeT7UoaB2", // same frame as 1RBYmhTt…
+  "1E0VBRc7w8UgI6qqNvjnqJityBSQi7MHB", // same frame as 1RBYmhTt…
+  "1yOuNPhIuuXbiMNsHPhyTCTkzyHnOAsY6", // same frame as 1nbl9YWJ…
+]);
 const MANIFEST = path.join(ROOT, "content", "drive-photos.json");
 const driveUrls = (id) => [
   `https://drive.google.com/thumbnail?id=${id}&sz=w2000`,
@@ -154,7 +166,7 @@ async function fetchDrive(id) {
   return null;
 }
 const manifest = [];
-const driveJobs = DRIVE.flatMap((g) => g.ids.map((id, n) => ({ id, out: `drive-${g.key}-${String(n + 1).padStart(2, "0")}.webp`, label: g.label })));
+const driveJobs = DRIVE.flatMap((g) => g.ids.map((id, n) => ({ id, out: `drive-${g.key}-${String(n + 1).padStart(2, "0")}.webp`, label: g.label }))).filter((j) => !DRIVE_EXCLUDE.has(j.id));
 let driveMade = 0;
 let driveFailed = 0;
 await Promise.all(
@@ -183,5 +195,23 @@ await Promise.all(
   }),
 );
 manifest.sort((a, b) => a.src.localeCompare(b.src));
+// Never show the same frame twice: drop any Drive photo that is a near-duplicate (difference hash within 6 of 64 bits)
+// of a local photo or of an earlier Drive photo.
+async function dhash(file) {
+  const px = await sharp(file).greyscale().resize(9, 8, { fit: "fill" }).raw().toBuffer();
+  let h = 0n;
+  for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) h = (h << 1n) | (px[y * 9 + x] > px[y * 9 + x + 1] ? 1n : 0n);
+  return h;
+}
+const bits = (n) => n.toString(2).split("").filter((c) => c === "1").length;
+const seen = [];
+for (const job of [...JOBS, ...LEGACY]) seen.push(await dhash(path.join(OUT, job.out)));
+for (let i = 0; i < manifest.length; i++) {
+  const h = await dhash(path.join(ROOT, "public", manifest[i].src));
+  if (seen.some((o) => bits(o ^ h) <= 6)) {
+    console.log(`  skipped near-duplicate ${manifest[i].src}`);
+    manifest.splice(i--, 1);
+  } else seen.push(h);
+}
 await writeFile(MANIFEST, JSON.stringify(manifest, null, 2) + "\n");
 console.log(`fetch-photos: Drive — ${manifest.length} photo(s) ready, ${driveMade} new, ${driveFailed} unavailable`);

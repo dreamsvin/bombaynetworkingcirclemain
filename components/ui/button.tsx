@@ -3,7 +3,7 @@ import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
 /**
- * One primary style across the site: the navy enamel pill ("Request access").
+ * One primary style across the site: the Primary brown pill (white on brown bands) ("Request access").
  * Secondary is a 1px ink outline pill ("Explore BNC"); ghost is a text link. Never put two primaries side by side.
  */
 export type ButtonVariant = "primary" | "secondary" | "ghost";

@@ -1,8 +1,8 @@
 /* Bombay Networking Circle — globals.css
    Values mirror tokens/build_tokens.py (run it to re-check contrast). Components use semantic names only.
    "House Rules" direction: the Irani café table. Cream wall, Fraunces display over Instrument Sans, warm monochrome
-   photography. Palette (finalised 27 Nov 2026): Primary brown #7A2E22 = brand, leads. Navy #1B3A5C = the one CTA
-   colour. Sky #CDE4F5 = accent. Sand #EDE3D6 = soft base. White = base. Home-page components live in house.css. */
+   photography. Palette (finalised 27 Nov 2026): Primary brown #7A2E22 = brand, leads. Buttons are Primary brown (white on brown
+   bands). Blush #F3E2D7 = tint, espresso #2E1D18 = the dark support band. No blue. Sand #EDE3D6 = soft base. White = base. Home-page components live in house.css. */
 
 @import "tailwindcss";
 @config "../tailwind.config.ts";
@@ -15,12 +15,12 @@
   --c-paper: #ffffff;
   --c-marble: #ffffff;
   --c-sand: #ede3d6;
-  --c-sky: #cde4f5;
+  --c-blush: #f3e2d7;
+  --c-espresso: #2e1d18;
+  --c-ochre: #9c6a2e;
   --c-brown: #7a2e22;
   --c-brown-dark: #5c2118;
   --c-brown-deeper: #45180f;
-  --c-navy: #1b3a5c;
-  --c-navy-hover: #132b45;
   --c-ink-muted: #4a4540;
   --c-ink-subtle: #6b645c;
   --c-on-brown-muted: #f3ede6;
@@ -39,20 +39,20 @@
   --fg: var(--c-ink);
   --fg-muted: var(--c-ink-muted);
   --fg-subtle: var(--c-ink-subtle);
-  --accent: var(--c-navy);
-  --accent-hover: var(--c-navy-hover);
-  --accent-press: var(--c-navy-hover);
+  --accent: var(--c-brown);
+  --accent-hover: var(--c-brown-dark);
+  --accent-press: var(--c-brown-dark);
   --on-accent: var(--c-white);
-  --accent-text: var(--c-navy);
+  --accent-text: var(--c-brown);
   --brand: var(--c-brown);
   --brand-text: var(--c-brown);
   --support: var(--c-brown);
-  --support-tint: var(--c-sky);
-  --on-support-tint: var(--c-navy);
+  --support-tint: var(--c-blush);
+  --on-support-tint: var(--c-brown);
   --line: var(--c-line);
   --line-strong: var(--c-ink);
   --line-control: var(--c-ink);
-  --focus: var(--c-navy);
+  --focus: var(--c-brown);
   --danger: var(--c-danger);
   --success: var(--c-success);
   --scrim: rgb(31 31 31 / 0.55);
@@ -72,6 +72,12 @@
 
 /* Brown tone: brand bands (Charter, closing CTA, success screen). */
 [data-tone="brown"] {
+  --accent: var(--c-white);
+  --accent-hover: var(--c-sand);
+  --accent-press: var(--c-sand);
+  --on-accent: var(--c-brown);
+  --support-tint: rgb(255 255 255 / 0.14);
+  --on-support-tint: var(--c-white);
   --bg: var(--c-brown);
   --bg-raised: var(--c-brown-dark);
   --fg: var(--c-white);
@@ -90,6 +96,12 @@
 /* Ink tone: footer and the join band. With the finalised palette it is a deep shade of the Primary brown, not
    near-black, so it still separates from the brown bands that sit above the footer. */
 [data-tone="ink"] {
+  --accent: var(--c-white);
+  --accent-hover: var(--c-sand);
+  --accent-press: var(--c-sand);
+  --on-accent: var(--c-brown);
+  --support-tint: rgb(255 255 255 / 0.14);
+  --on-support-tint: var(--c-white);
   --bg: var(--c-brown-dark);
   --bg-raised: var(--c-brown-deeper);
   --bg-card: var(--c-brown-deeper);
@@ -172,7 +184,7 @@
     text-wrap: pretty;
   }
   ::selection {
-    background: var(--c-sky);
+    background: var(--c-blush);
     color: var(--c-ink);
   }
   /* Visible focus everywhere. 2px ring, offset, high contrast against both tones. */

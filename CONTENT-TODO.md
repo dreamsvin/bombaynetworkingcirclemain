@@ -71,7 +71,7 @@ The database **rejects** publishing any testimonial, story or member profile wit
 | 5.4 | Which city each photo is from | Old site labelled 8 photos by city (mumbai.jpg … surat.jpg) but at least `hyderabad.jpg` and `nashik.jpg` appear to be the same venues as the Mumbai collage, so they are used as **general** photos. Only Mumbai shows a city gallery. | Tell us the true city of each photo; then set `chapters.cover_image` and city galleries 🟠 |
 | 5.5 | Sponsor / partner logos | 10 logos from the old site (Eureka Forbes, Willstar Media, an unidentified green mark, Yog Sadhak, K's Charcoal, Prustlr, BHIVE, Culture, Analogy, Pickle Pakoza Open) stored **unpublished**. Several are also DreamSVin clients. | For each: is it a BNC sponsor, partner, or neither? Permission to show the logo? Name of the green-mark brand? 🔴 before showing any |
 | 5.6 | OG image | Generated (`app/opengraph-image.tsx`) from the logo + positioning line | Optional: a designed 1200×630 with a real photo 🟢 |
-| 5.7 | Isha headshot | `founder-isha-ostwal.webp` (WEF office photo) | Optional: a dedicated portrait 🟢 |
+| 5.7 | Isha headshot | Removed (3 Dec 2026): no personal portraits on the site, event photos only | — |
 
 ## 6. Links, contact and accounts
 

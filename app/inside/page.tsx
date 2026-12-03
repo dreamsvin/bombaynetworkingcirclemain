@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { CURATION, PILLARS, ROOM_STEPS } from "@/content/site";
-import { PHOTOS } from "@/content/photos";
+import { PLACED } from "@/content/photos";
 import { pageMeta } from "@/lib/seo";
 import { Container, Section, SectionHeader, PageHeader, Eyebrow } from "@/components/ui/layout";
 import { Accordion, Breadcrumbs } from "@/components/ui/misc";
@@ -67,7 +67,7 @@ export default function InsidePage() {
                 </div>
               </dl>
             </div>
-            <Photo photo={PHOTOS.roomD} sizes="(min-width: 1024px) 480px, 100vw" ratio="photo" className="border-2 border-line-strong lg:col-span-5" />
+            <Photo photo={PLACED.inside} sizes="(min-width: 1024px) 480px, 100vw" ratio="photo" className="border-2 border-line-strong lg:col-span-5" />
           </div>
         </Container>
       </Section>

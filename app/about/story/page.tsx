@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { MISSION, SITE } from "@/content/site";
-import { PHOTOS } from "@/content/photos";
+import { PLACED } from "@/content/photos";
 import { pageMeta } from "@/lib/seo";
 import { Container, Section } from "@/components/ui/layout";
 import { Breadcrumbs } from "@/components/ui/misc";
@@ -58,7 +58,7 @@ export default function StoryPage() {
         </article>
 
         <figure className="my-12">
-          <Photo photo={PHOTOS.hero} sizes="(min-width: 768px) 680px, 100vw" ratio="photo" className="rounded-lg" />
+          <Photo photo={PLACED.story} sizes="(min-width: 768px) 680px, 100vw" ratio="photo" className="rounded-lg" />
           <figcaption className="mt-3 text-caption text-fg-subtle">A BNC evening in Mumbai.</figcaption>
         </figure>
 

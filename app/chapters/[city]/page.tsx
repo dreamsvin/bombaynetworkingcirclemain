@@ -221,7 +221,7 @@ export default async function ChapterPage({ params }: PageProps<"/chapters/[city
         <Container>
           <SectionHeader id="past-title" eyebrow="Past rooms" title={`What ${chapter.city} rooms look like`} />
           {hasPhotos ? (
-            <ul className="mt-10 grid grid-cols-2 gap-3 md:grid-cols-4">
+            <ul className="mt-10 grid grid-cols-2 gap-3 md:grid-cols-3">
               {GALLERY.map((p) => (
                 <li key={p.src}>
                   <Photo photo={p} sizes="(min-width: 768px) 25vw, 50vw" ratio="square" className="border-2 border-line-strong" />

@@ -5,7 +5,7 @@ import { CURATION, EXPERIENCES_CTA, HERO, LINKS, ROOM_STEPS, SECONDARY_CTA, SITE
 import { isLumaEvent } from "@/lib/luma";
 import { TrackedLink } from "@/components/site/tracked-link";
 import { ALL_EVENT_PHOTOS, PLACED } from "@/content/photos";
-import { getChapters, getFeaturedMembers, getPastEvents, getStories, getUpcomingEvents, isPlaceholder } from "@/lib/data";
+import { getChapters, getPastEvents, getStories, getUpcomingEvents, isPlaceholder } from "@/lib/data";
 import { fmtTime } from "@/lib/format";
 import { pageMeta, orgJsonLd } from "@/lib/seo";
 import { PrimaryCta } from "@/components/site/primary-cta";
@@ -40,14 +40,6 @@ const ECOSYSTEM = [
   { title: "Collaborations", body: "Creating space for partnerships, shared projects and new possibilities." },
   { title: "City Chapters", body: "A network that connects people across cities and local ecosystems." },
   { title: "Experiences & IPs", body: "Distinct BNC experiences built around specific interests, industries and themes." },
-];
-
-/** §6 fallback until members consent to be featured: the kinds of people in the circle, not individuals. */
-const ARCHETYPES = [
-  { initials: "DF", title: "The D2C founder", meta: "Consumer brand · Mumbai", tag: "Retail & distribution" },
-  { initials: "RO", title: "The RevOps lead", meta: "B2B SaaS · Bangalore", tag: "Scaling sales" },
-  { initials: "BD", title: "The brand designer", meta: "Independent studio · Pune", tag: "Brand & identity" },
-  { initials: "AN", title: "The angel investor", meta: "Early-stage · Delhi NCR", tag: "First cheques" },
 ];
 
 /** §7 fallback: the three kinds of story BNC is collecting, shown as the format, never as invented outcomes. */
@@ -109,23 +101,14 @@ const FAQS = [
 ];
 
 const day = (iso: string) => new Intl.DateTimeFormat("en-IN", { timeZone: "Asia/Kolkata", weekday: "short", day: "numeric", month: "short" }).format(new Date(iso));
-const initials = (name: string) =>
-  name
-    .split(/\s+/)
-    .map((w) => w[0])
-    .join("")
-    .slice(0, 2)
-    .toUpperCase();
 
 export default async function HomePage() {
-  const [chapters, upcoming, past, members, stories] = await Promise.all([
+  const [chapters, upcoming, past, stories] = await Promise.all([
     getChapters(),
     getUpcomingEvents({ limit: 3 }),
     getPastEvents({ limit: 1 }),
-    getFeaturedMembers(),
     getStories(),
   ]);
-  const featured = members.filter((m) => m.is_published && !isPlaceholder(m)).slice(0, 12);
   const realStories = stories.filter((s) => s.is_published && !isPlaceholder(s)).slice(0, 3);
   const room = past.find((e) => e.is_published && !isPlaceholder(e));
   const pins: CityPin[] = chapters.map((c) => ({
@@ -305,69 +288,6 @@ export default async function HomePage() {
               </li>
             ))}
           </ol>
-        </div>
-      </section>
-
-      {/* ───── 6. Meet the people ───── */}
-      <section className="hr-section hr-people" aria-labelledby="people-title">
-        <div className="hr-wrap">
-          <div className="hr-head-row">
-            <h2 id="people-title" className="hr-d2">
-              Meet the people who make the circle.
-            </h2>
-            <Link href="/members" className="hr-link">
-              See all people
-            </Link>
-          </div>
-          <ul className="hr-people-grid">
-            {featured.length
-              ? featured.map((m) => (
-                  <li key={m.id} className="hr-person-card">
-                    {m.photo ? (
-                      <div className="hr-photo">
-                        <Image src={m.photo} alt={m.name} fill sizes="(max-width: 520px) 100vw, (max-width: 1020px) 50vw, 25vw" />
-                      </div>
-                    ) : (
-                      <div className="hr-initials" aria-hidden="true">
-                        {initials(m.name)}
-                      </div>
-                    )}
-                    <div className="hr-person-body">
-                      <h3>{m.name}</h3>
-                      <p className="hr-meta">{[m.role, m.company].filter(Boolean).join(", ")}</p>
-                      <p className="hr-meta">{[m.industry, m.city].filter(Boolean).join(" · ")}</p>
-                      {m.building && <span className="hr-tag">{m.building.length > 40 ? `${m.building.slice(0, 40)}…` : m.building}</span>}
-                      {m.linkedin && (
-                        <a href={m.linkedin} target="_blank" rel="noopener noreferrer" className="hr-link">
-                          LinkedIn<span className="sr-only"> profile of {m.name} (opens in a new tab)</span>
-                        </a>
-                      )}
-                    </div>
-                  </li>
-                ))
-              : ARCHETYPES.map((a) => (
-                  <li key={a.title} className="hr-person-card">
-                    <div className="hr-initials" aria-hidden="true">
-                      {a.initials}
-                    </div>
-                    <div className="hr-person-body">
-                      <h3>{a.title}</h3>
-                      <p className="hr-meta">{a.meta}</p>
-                      <span className="hr-tag">{a.tag}</span>
-                    </div>
-                  </li>
-                ))}
-          </ul>
-          <div className="hr-people-note">
-            <p className="hr-caption">
-              {featured.length
-                ? "Members featured here have agreed to be shown."
-                : "The kinds of people in the circle. Member profiles appear here as members agree to be featured."}
-            </p>
-            <Link href="/members" className="hr-link">
-              Browse the People page
-            </Link>
-          </div>
         </div>
       </section>
 

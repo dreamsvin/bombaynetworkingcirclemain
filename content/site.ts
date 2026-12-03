@@ -150,8 +150,8 @@ export const LINKS = {
   lumaEmbed: "https://luma.com/embed/calendar/cal-vDOs5j3wARFnY6V/events",
   /** Public calendar page (Bombay Networking Circle Events) for click-outs. */
   lumaCalendar: "https://luma.com/bnc",
-  /** Rendered only when set. LinkedIn is from the previous site's footer — confirm it (CONTENT-TODO). */
-  instagram: null as string | null,
+  /** Rendered only when set. Instagram is the handle on the BNC Luma calendar; LinkedIn is from the previous site's footer — confirm it (CONTENT-TODO). */
+  instagram: "https://www.instagram.com/bombaynetworkingcircle/" as string | null,
   linkedin: "https://www.linkedin.com/company/bombay-networking-circle" as string | null,
 } as const;
 

@@ -8,7 +8,7 @@ import { clean, isPlaceholder } from "@/lib/is-placeholder";
 import { PlaceholderBadge } from "./placeholder-badge";
 import { SplitWords } from "@/components/motion/split-words";
 
-/* ───────── Chip: sky/navy (default), outline, or active (navy fill) ───────── */
+/* ───────── Chip: blush/brown (default), outline, or active (brown fill) ───────── */
 export function Chip({ children, variant = "sky", className }: { children: ReactNode; variant?: "sky" | "outline" | "active"; className?: string }) {
   return (
     <span

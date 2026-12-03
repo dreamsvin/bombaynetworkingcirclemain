@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CHARTER, FORMATS, MISSION, SITE, STATS, TAGLINE, type FormatKey } from "@/content/site";
-import { PHOTOS } from "@/content/photos";
+import { PLACED } from "@/content/photos";
 import { pageMeta } from "@/lib/seo";
 import { getChapters, getTeam } from "@/lib/data";
 import { ClosingBand } from "@/components/ui/bnc";
@@ -53,7 +53,7 @@ export default async function AboutPage() {
               </Link>
             </div>
             <div className="lg:col-span-4 lg:col-start-9">
-              <Photo photo={PHOTOS.founderSpeaking} sizes="(min-width: 1024px) 360px, 80vw" ratio="portrait" className="max-w-sm border-2 border-line-strong" />
+              <Photo photo={PLACED.about} sizes="(min-width: 1024px) 360px, 80vw" ratio="portrait" className="max-w-sm border-2 border-line-strong" />
             </div>
           </div>
         </Container>

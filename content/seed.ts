@@ -241,10 +241,10 @@ export const MEMBERS: Member[] = [
       role: "Founder",
       company: "Bombay Networking Circle · DreamSVin",
       city: "Mumbai",
-      photo: "/photos/founder-isha-ostwal.webp",
+      photo: null, // no personal portraits on the site (owner's request); the card shows initials
       team_role: "Founder",
       team_order: 1,
-      // Founder's own photo and bio, from her public site. Confirm in CONTENT-TODO.
+      // Founder's bio, from her public site. Confirm in CONTENT-TODO.
       consented_on: "2026-11-20",
       is_published: true,
     },

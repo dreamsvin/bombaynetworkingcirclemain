@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { CURATION, EXPERIENCES_CTA, HERO, ROOM_STEPS, SECONDARY_CTA, SITE, STATS } from "@/content/site";
-import { ALL_EVENT_PHOTOS, PHOTOS } from "@/content/photos";
+import { ALL_EVENT_PHOTOS, PLACED } from "@/content/photos";
 import { getChapters, getFeaturedMembers, getPastEvents, getStories, getUpcomingEvents, isPlaceholder } from "@/lib/data";
 import { fmtTime } from "@/lib/format";
 import { pageMeta, orgJsonLd } from "@/lib/seo";
@@ -167,10 +167,10 @@ export default async function HomePage() {
           </div>
           <div className="hr-hero2-visual">
             <div className="hr-photo hr-hp-main">
-              <Image src={PHOTOS.hero.src} alt={PHOTOS.hero.alt} fill priority sizes="(max-width: 900px) 90vw, 46vw" />
+              <Image src={PLACED.homeHero.src} alt={PLACED.homeHero.alt} fill priority sizes="(max-width: 900px) 90vw, 46vw" />
             </div>
             <div className="hr-photo hr-hp-side">
-              <Image src={PHOTOS.gardenTable.src} alt={PHOTOS.gardenTable.alt} fill sizes="(max-width: 900px) 40vw, 20vw" />
+              <Image src={PLACED.homeHeroSide.src} alt={PLACED.homeHeroSide.alt} fill sizes="(max-width: 900px) 40vw, 20vw" />
             </div>
             <p className="hr-hp-note">
               <b>Inside a BNC room</b>
@@ -224,10 +224,10 @@ export default async function HomePage() {
           <article className="hr-case" aria-labelledby="case-title">
             <div className="hr-case-photos">
               <div className="hr-photo">
-                <Image src={PHOTOS.gardenTalk.src} alt={PHOTOS.gardenTalk.alt} fill sizes="(max-width: 900px) 60vw, 30vw" />
+                <Image src={PLACED.homeCaseMain.src} alt={PLACED.homeCaseMain.alt} fill sizes="(max-width: 900px) 60vw, 30vw" />
               </div>
               <div className="hr-photo">
-                <Image src={PHOTOS.roomE.src} alt={PHOTOS.roomE.alt} fill sizes="(max-width: 900px) 40vw, 18vw" />
+                <Image src={PLACED.homeCaseSide.src} alt={PLACED.homeCaseSide.alt} fill sizes="(max-width: 900px) 40vw, 18vw" />
               </div>
             </div>
             <div className="hr-case-info">
@@ -559,7 +559,7 @@ export default async function HomePage() {
       <section className="hr-founder" aria-labelledby="why-title">
         <div className="hr-wrap hr-founder-grid">
           <div className="hr-photo">
-            <Image src={PHOTOS.roomG.src} alt={PHOTOS.roomG.alt} fill sizes="(max-width: 900px) 70vw, 30vw" />
+            <Image src={PLACED.homeWhy.src} alt={PLACED.homeWhy.alt} fill sizes="(max-width: 900px) 70vw, 30vw" />
           </div>
           <div className="hr-founder-text">
             <h2 id="why-title" className="hr-d2">

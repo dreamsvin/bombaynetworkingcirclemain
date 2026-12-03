@@ -8,8 +8,9 @@ Change a value here, re-run, then mirror it in app/globals.css (the only other p
 Components never use hex — only the semantic Tailwind names wired in tailwind.config.ts.
 
 Palette (finalised 27 Nov 2026): Primary #7A2E22 (warm brown) is the brand colour and leads (logo, bands, kickers,
-numerals); Action navy #1B3A5C is the one CTA colour ("Request access"); Accent sky #CDE4F5 for chips, tints and the
-closing band; Soft base sand #EDE3D6; Base white #FFFFFF is the page. Brown leads, navy and sky support.
+numerals) and is the CTA colour ("Request access"; white with brown text on brown bands); blush #F3E2D7 for chips,
+tints and the closing band; espresso #2E1D18 for the dark support band; Soft base sand #EDE3D6; Base white #FFFFFF.
+Updated 3 Dec 2026: no blue anywhere.
 Modernist structure: square corners, 2px ink rules.
 """
 import json
@@ -23,12 +24,12 @@ PRIMITIVES = {
     "ink-2": "#2A2A2A",
     "white": "#FFFFFF",
     "sand": "#EDE3D6",
-    "sky": "#CDE4F5",
+    "blush": "#F3E2D7",
+    "espresso": "#2E1D18",
+    "ochre": "#9C6A2E",
     "brown": "#7A2E22",
     "brown-dark": "#5C2118",
     "brown-deeper": "#45180F",
-    "navy": "#1B3A5C",
-    "navy-hover": "#132B45",
     "ink-muted": "#444444",
     "ink-subtle": "#595959",
     "on-brown-muted": "#F3EDE6",
@@ -49,14 +50,16 @@ PAIRS = [
     ("ink-muted", "sand", 4.5, "muted text on sand"),
     ("ink-subtle", "white", 4.5, "captions"),
     ("ink-subtle", "sand", 4.5, "captions on sand"),
-    ("white", "navy", 4.5, "CTA label"),
-    ("white", "navy-hover", 4.5, "CTA hover"),
-    ("navy", "white", 4.5, "link / outline button"),
-    ("navy", "sand", 4.5, "link on sand"),
-    ("navy", "sky", 4.5, "chip text on sky"),
-    ("sky", "navy", 4.5, "sky text on navy band"),
-    ("white", "navy", 4.5, "text on navy band"),
-    ("white", "brown-dark", 4.5, "text on deep brown"),
+    ("white", "brown", 4.5, "CTA label"),
+    ("white", "brown-dark", 4.5, "CTA hover"),
+    ("brown", "white", 4.5, "link / outline button"),
+    ("brown", "sand", 4.5, "link on sand"),
+    ("brown", "blush", 4.5, "chip text on blush"),
+    ("brown", "sand", 4.5, "CTA label on brown band (hover)"),
+    ("blush", "espresso", 4.5, "tint text on espresso band"),
+    ("white", "espresso", 4.5, "text on espresso band"),
+    ("ink", "blush", 4.5, "body text on blush band"),
+    ("ochre", "white", 3.0, "ochre accent rule vs white"),
     ("white", "brown", 4.5, "text on brown band"),
     ("on-brown-muted", "brown", 4.5, "muted text on brown"),
     ("sand", "brown", 4.5, "kicker on brown"),
@@ -70,7 +73,7 @@ PAIRS = [
     ("danger-light", "brown-dark", 4.5, "error in footer"),
     ("muted-dark", "brown", 4.5, "join band body text"),
     ("ink", "white", 3.0, "2px rules / control borders"),
-    ("navy", "white", 3.0, "focus ring"),
+    ("brown", "white", 3.0, "focus ring"),
     ("white", "brown", 3.0, "focus ring on brown"),
     ("danger", "white", 4.5, "error text"),
     ("danger", "sand", 4.5, "error text on sand"),

@@ -10,14 +10,16 @@ Every text/background pair the site uses, checked against WCAG 2.1 AA.
 | ink-muted `#444444` | sand `#EDE3D6` | 7.68:1 | 4.5:1 | PASS | muted text on sand |
 | ink-subtle `#595959` | white `#FFFFFF` | 7.00:1 | 4.5:1 | PASS | captions |
 | ink-subtle `#595959` | sand `#EDE3D6` | 5.52:1 | 4.5:1 | PASS | captions on sand |
-| white `#FFFFFF` | navy `#1B3A5C` | 11.63:1 | 4.5:1 | PASS | CTA label |
-| white `#FFFFFF` | navy-hover `#132B45` | 14.39:1 | 4.5:1 | PASS | CTA hover |
-| navy `#1B3A5C` | white `#FFFFFF` | 11.63:1 | 4.5:1 | PASS | link / outline button |
-| navy `#1B3A5C` | sand `#EDE3D6` | 9.17:1 | 4.5:1 | PASS | link on sand |
-| navy `#1B3A5C` | sky `#CDE4F5` | 8.86:1 | 4.5:1 | PASS | chip text on sky |
-| sky `#CDE4F5` | navy `#1B3A5C` | 8.86:1 | 4.5:1 | PASS | sky text on navy band |
-| white `#FFFFFF` | navy `#1B3A5C` | 11.63:1 | 4.5:1 | PASS | text on navy band |
-| white `#FFFFFF` | brown-dark `#5C2118` | 12.46:1 | 4.5:1 | PASS | text on deep brown |
+| white `#FFFFFF` | brown `#7A2E22` | 9.37:1 | 4.5:1 | PASS | CTA label |
+| white `#FFFFFF` | brown-dark `#5C2118` | 12.46:1 | 4.5:1 | PASS | CTA hover |
+| brown `#7A2E22` | white `#FFFFFF` | 9.37:1 | 4.5:1 | PASS | link / outline button |
+| brown `#7A2E22` | sand `#EDE3D6` | 7.39:1 | 4.5:1 | PASS | link on sand |
+| brown `#7A2E22` | blush `#F3E2D7` | 7.44:1 | 4.5:1 | PASS | chip text on blush |
+| brown `#7A2E22` | sand `#EDE3D6` | 7.39:1 | 4.5:1 | PASS | CTA label on brown band (hover) |
+| blush `#F3E2D7` | espresso `#2E1D18` | 12.77:1 | 4.5:1 | PASS | tint text on espresso band |
+| white `#FFFFFF` | espresso `#2E1D18` | 16.09:1 | 4.5:1 | PASS | text on espresso band |
+| ink `#1F1F1F` | blush `#F3E2D7` | 13.08:1 | 4.5:1 | PASS | body text on blush band |
+| ochre `#9C6A2E` | white `#FFFFFF` | 4.65:1 | 3.0:1 | PASS | ochre accent rule vs white |
 | white `#FFFFFF` | brown `#7A2E22` | 9.37:1 | 4.5:1 | PASS | text on brown band |
 | on-brown-muted `#F3EDE6` | brown `#7A2E22` | 8.06:1 | 4.5:1 | PASS | muted text on brown |
 | sand `#EDE3D6` | brown `#7A2E22` | 7.39:1 | 4.5:1 | PASS | kicker on brown |
@@ -31,7 +33,7 @@ Every text/background pair the site uses, checked against WCAG 2.1 AA.
 | danger-light `#F2A196` | brown-dark `#5C2118` | 6.12:1 | 4.5:1 | PASS | error in footer |
 | muted-dark `#CFC6BA` | brown `#7A2E22` | 5.55:1 | 4.5:1 | PASS | join band body text |
 | ink `#1F1F1F` | white `#FFFFFF` | 16.48:1 | 3.0:1 | PASS | 2px rules / control borders |
-| navy `#1B3A5C` | white `#FFFFFF` | 11.63:1 | 3.0:1 | PASS | focus ring |
+| brown `#7A2E22` | white `#FFFFFF` | 9.37:1 | 3.0:1 | PASS | focus ring |
 | white `#FFFFFF` | brown `#7A2E22` | 9.37:1 | 3.0:1 | PASS | focus ring on brown |
 | danger `#B3261E` | white `#FFFFFF` | 6.54:1 | 4.5:1 | PASS | error text |
 | danger `#B3261E` | sand `#EDE3D6` | 5.15:1 | 4.5:1 | PASS | error text on sand |

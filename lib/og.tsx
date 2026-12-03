@@ -3,7 +3,7 @@ import path from "node:path";
 import { ImageResponse } from "next/og";
 import { BNC_LOGO } from "@/components/site/logo-paths";
 
-/** Shared OG renderer: 1200×630, logo + one line of positioning. Colours mirror tokens (ink/white/brown/navy). */
+/** Shared OG renderer: 1200×630, logo + one line of positioning. Colours mirror tokens (ink/white/brown). */
 export const OG_SIZE = { width: 1200, height: 630 };
 
 const font = (w: 400 | 800) => readFile(path.join(process.cwd(), `node_modules/@fontsource/archivo/files/archivo-latin-${w}-normal.woff`));

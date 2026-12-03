@@ -169,7 +169,45 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* ───── 2. Experiences: the next events, straight from Luma ───── */}
+      {/* ───── 2. What is BNC? ───── */}
+      <section className="hr-section-tight" aria-labelledby="what-title">
+        <div className="hr-wrap hr-what-grid">
+          <h2 id="what-title" className="hr-d2">
+            More than being in the room.
+          </h2>
+          <div className="hr-what-body">
+            <p>{HERO.lede.replace("meaningful relationships", "the right relationships")}</p>
+            <p>Across cities, industries and experiences, BNC brings people together through curated rooms, meaningful conversations and opportunities to connect beyond the obvious.</p>
+            <p className="hr-pull">
+              Your network should not be limited to who you already know. It should introduce you to perspectives, people and possibilities you haven&rsquo;t encountered yet.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* ───── 3. Who is BNC for? ───── */}
+      <section className="hr-section hr-for hr-dark" aria-labelledby="for-title">
+        <div className="hr-wrap hr-for-grid">
+          <div className="hr-for-head">
+            <h2 id="for-title" className="hr-d2">
+              For people building what&rsquo;s next.
+            </h2>
+            <p className="hr-lede" style={{ color: "inherit" }}>
+              You&rsquo;re welcome here because you have something meaningful to contribute, and you&rsquo;re interested in building relationships that last.
+            </p>
+          </div>
+          <ul className="hr-for-list">
+            {AUDIENCES.map((a) => (
+              <li key={a.title}>
+                <h3>{a.title}</h3>
+                <p>{a.body}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* ───── 4. Experiences: the next events, straight from Luma ───── */}
       <section className="hr-section hr-people" aria-labelledby="xp-title">
         <div className="hr-wrap">
           <div className="hr-head-row">
@@ -234,45 +272,38 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* ───── 3. What is BNC? ───── */}
-      <section className="hr-section-tight" aria-labelledby="what-title">
-        <div className="hr-wrap hr-what-grid">
-          <h2 id="what-title" className="hr-d2">
-            More than being in the room.
-          </h2>
-          <div className="hr-what-body">
-            <p>{HERO.lede.replace("meaningful relationships", "the right relationships")}</p>
-            <p>Across cities, industries and experiences, BNC brings people together through curated rooms, meaningful conversations and opportunities to connect beyond the obvious.</p>
-            <p className="hr-pull">
-              Your network should not be limited to who you already know. It should introduce you to perspectives, people and possibilities you haven&rsquo;t encountered yet.
+      {/* ───── 5. Photo wall: from past rooms ───── */}
+      <section className="hr-section" aria-labelledby="wall-title">
+        <div className="hr-wrap">
+          <div className="hr-head-row" style={{ marginBottom: 32 }}>
+            <h2 id="wall-title" className="hr-d3">From past rooms.</h2>
+            <p className="hr-caption">
+              {eventsStat.value} experiences hosted as of {STATS.asOf}.
             </p>
+          </div>
+          <div className="hr-wall-grid">
+            {/* Videos and photos alternate (clip, photo, clip, …) until both run out. */}
+            {Array.from({ length: Math.max(WALL_VIDEOS.length, ALL_EVENT_PHOTOS.length) }, (_, i): WallItem[] => [
+              ...(WALL_VIDEOS[i] ? [{ video: WALL_VIDEOS[i] }] : []),
+              ...(ALL_EVENT_PHOTOS[i] ? [{ photo: ALL_EVENT_PHOTOS[i] }] : []),
+            ])
+              .flat()
+              .map((item) =>
+              "video" in item ? (
+                <figure key={item.video.src} className="hr-photo">
+                  <EventVideo video={item.video} />
+                </figure>
+              ) : (
+                <figure key={item.photo.src} className="hr-photo">
+                  <Image src={item.photo.src} alt={item.photo.alt} width={item.photo.width} height={item.photo.height} sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 25vw" />
+                </figure>
+              ),
+            )}
           </div>
         </div>
       </section>
 
-      {/* ───── 4. Who is BNC for? ───── */}
-      <section className="hr-section hr-for hr-dark" aria-labelledby="for-title">
-        <div className="hr-wrap hr-for-grid">
-          <div className="hr-for-head">
-            <h2 id="for-title" className="hr-d2">
-              For people building what&rsquo;s next.
-            </h2>
-            <p className="hr-lede" style={{ color: "inherit" }}>
-              You&rsquo;re welcome here because you have something meaningful to contribute, and you&rsquo;re interested in building relationships that last.
-            </p>
-          </div>
-          <ul className="hr-for-list">
-            {AUDIENCES.map((a) => (
-              <li key={a.title}>
-                <h3>{a.title}</h3>
-                <p>{a.body}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* ───── 5. The BNC ecosystem ───── */}
+      {/* ───── 6. The BNC ecosystem ───── */}
       <section className="hr-section" aria-labelledby="eco-title">
         <div className="hr-wrap hr-eco-grid">
           <div className="hr-eco-head">
@@ -294,7 +325,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* ───── 6. What happens when people connect? ───── */}
+      {/* ───── 7. What happens when people connect? ───── */}
       <section className="hr-section" aria-labelledby="stories-title">
         <div className="hr-wrap">
           <div className="hr-head-row">
@@ -358,14 +389,14 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* ───── 7. Chapters ───── */}
+      {/* ───── 8. Chapters ───── */}
       <section className="hr-cities" aria-labelledby="cities-title" style={{ paddingTop: 0 }}>
         <div className="hr-wrap hr-cities-grid">
           <CityLights cities={pins} />
         </div>
       </section>
 
-      {/* ───── 8. What are curated rooms? ───── */}
+      {/* ───── 9. What are curated rooms? ───── */}
       <section id="curated-rooms" className="hr-section hr-curated" aria-labelledby="curated-title">
         <div className="hr-wrap">
           <div className="hr-curated-head">
@@ -428,37 +459,6 @@ export default async function HomePage() {
               </dl>
             </div>
           </article>
-        </div>
-      </section>
-
-      {/* ───── 9. Photo wall: from past rooms ───── */}
-      <section className="hr-section" aria-labelledby="wall-title">
-        <div className="hr-wrap">
-          <div className="hr-head-row" style={{ marginBottom: 32 }}>
-            <h2 id="wall-title" className="hr-d3">From past rooms.</h2>
-            <p className="hr-caption">
-              {eventsStat.value} experiences hosted as of {STATS.asOf}.
-            </p>
-          </div>
-          <div className="hr-wall-grid">
-            {/* Videos and photos alternate (clip, photo, clip, …) until both run out. */}
-            {Array.from({ length: Math.max(WALL_VIDEOS.length, ALL_EVENT_PHOTOS.length) }, (_, i): WallItem[] => [
-              ...(WALL_VIDEOS[i] ? [{ video: WALL_VIDEOS[i] }] : []),
-              ...(ALL_EVENT_PHOTOS[i] ? [{ photo: ALL_EVENT_PHOTOS[i] }] : []),
-            ])
-              .flat()
-              .map((item) =>
-              "video" in item ? (
-                <figure key={item.video.src} className="hr-photo">
-                  <EventVideo video={item.video} />
-                </figure>
-              ) : (
-                <figure key={item.photo.src} className="hr-photo">
-                  <Image src={item.photo.src} alt={item.photo.alt} width={item.photo.width} height={item.photo.height} sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 25vw" />
-                </figure>
-              ),
-            )}
-          </div>
         </div>
       </section>
 

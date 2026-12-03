@@ -10,32 +10,32 @@ Every text/background pair the site uses, checked against WCAG 2.1 AA.
 | ink-muted `#444444` | sand `#EDE3D6` | 7.68:1 | 4.5:1 | PASS | muted text on sand |
 | ink-subtle `#595959` | white `#FFFFFF` | 7.00:1 | 4.5:1 | PASS | captions |
 | ink-subtle `#595959` | sand `#EDE3D6` | 5.52:1 | 4.5:1 | PASS | captions on sand |
-| white `#FFFFFF` | brown `#7A2E22` | 9.37:1 | 4.5:1 | PASS | CTA label |
-| white `#FFFFFF` | brown-dark `#5C2118` | 12.46:1 | 4.5:1 | PASS | CTA hover |
-| brown `#7A2E22` | white `#FFFFFF` | 9.37:1 | 4.5:1 | PASS | link / outline button |
-| brown `#7A2E22` | sand `#EDE3D6` | 7.39:1 | 4.5:1 | PASS | link on sand |
-| brown `#7A2E22` | blush `#F3E2D7` | 7.44:1 | 4.5:1 | PASS | chip text on blush |
-| brown `#7A2E22` | sand `#EDE3D6` | 7.39:1 | 4.5:1 | PASS | CTA label on brown band (hover) |
-| blush `#F3E2D7` | espresso `#2E1D18` | 12.77:1 | 4.5:1 | PASS | tint text on espresso band |
+| white `#FFFFFF` | brown `#835A33` | 6.04:1 | 4.5:1 | PASS | CTA label |
+| white `#FFFFFF` | brown-dark `#6B4828` | 8.13:1 | 4.5:1 | PASS | CTA hover |
+| brown `#835A33` | white `#FFFFFF` | 6.04:1 | 4.5:1 | PASS | link / outline button |
+| brown `#835A33` | sand `#EDE3D6` | 4.76:1 | 4.5:1 | PASS | link on sand |
+| brown `#835A33` | blush `#F3E7DA` | 4.96:1 | 4.5:1 | PASS | chip text on blush |
+| brown `#835A33` | sand `#EDE3D6` | 4.76:1 | 4.5:1 | PASS | CTA label on brown band (hover) |
+| blush `#F3E7DA` | espresso `#2E1D18` | 13.22:1 | 4.5:1 | PASS | tint text on espresso band |
 | white `#FFFFFF` | espresso `#2E1D18` | 16.09:1 | 4.5:1 | PASS | text on espresso band |
-| ink `#1F1F1F` | blush `#F3E2D7` | 13.08:1 | 4.5:1 | PASS | body text on blush band |
+| ink `#1F1F1F` | blush `#F3E7DA` | 13.54:1 | 4.5:1 | PASS | body text on blush band |
 | ochre `#9C6A2E` | white `#FFFFFF` | 4.65:1 | 3.0:1 | PASS | ochre accent rule vs white |
-| white `#FFFFFF` | brown `#7A2E22` | 9.37:1 | 4.5:1 | PASS | text on brown band |
-| on-brown-muted `#F3EDE6` | brown `#7A2E22` | 8.06:1 | 4.5:1 | PASS | muted text on brown |
-| sand `#EDE3D6` | brown `#7A2E22` | 7.39:1 | 4.5:1 | PASS | kicker on brown |
-| brown `#7A2E22` | white `#FFFFFF` | 9.37:1 | 4.5:1 | PASS | kicker / numerals on white |
-| brown `#7A2E22` | sand `#EDE3D6` | 7.39:1 | 4.5:1 | PASS | kicker on sand |
-| on-dark-subtle `#B3B3B3` | brown `#7A2E22` | 4.47:1 | 3.0:1 | PASS | control border in join band |
-| on-dark-subtle `#B3B3B3` | brown-dark `#5C2118` | 5.94:1 | 3.0:1 | PASS | control border in footer |
-| on-brown-muted `#F3EDE6` | brown-dark `#5C2118` | 10.72:1 | 4.5:1 | PASS | footer muted text |
-| sand `#EDE3D6` | brown-dark `#5C2118` | 9.82:1 | 4.5:1 | PASS | footer subtle text |
-| white `#FFFFFF` | brown-deeper `#45180F` | 15.10:1 | 4.5:1 | PASS | footer input text |
-| danger-light `#F2A196` | brown-dark `#5C2118` | 6.12:1 | 4.5:1 | PASS | error in footer |
-| muted-dark `#CFC6BA` | brown `#7A2E22` | 5.55:1 | 4.5:1 | PASS | join band body text |
+| white `#FFFFFF` | brown `#835A33` | 6.04:1 | 4.5:1 | PASS | text on brown band |
+| on-brown-muted `#F3EDE6` | brown `#835A33` | 5.20:1 | 4.5:1 | PASS | muted text on brown |
+| sand `#EDE3D6` | brown `#835A33` | 4.76:1 | 4.5:1 | PASS | kicker on brown |
+| brown `#835A33` | white `#FFFFFF` | 6.04:1 | 4.5:1 | PASS | kicker / numerals on white |
+| brown `#835A33` | sand `#EDE3D6` | 4.76:1 | 4.5:1 | PASS | kicker on sand |
+| sand `#EDE3D6` | brown `#835A33` | 4.76:1 | 3.0:1 | PASS | control border in join band |
+| sand `#EDE3D6` | brown-dark `#6B4828` | 6.41:1 | 3.0:1 | PASS | control border in footer |
+| on-brown-muted `#F3EDE6` | brown-dark `#6B4828` | 7.00:1 | 4.5:1 | PASS | footer muted text |
+| sand `#EDE3D6` | brown-dark `#6B4828` | 6.41:1 | 4.5:1 | PASS | footer subtle text |
+| white `#FFFFFF` | brown-deeper `#523720` | 10.90:1 | 4.5:1 | PASS | footer input text |
+| danger-light `#FFE2DD` | brown-dark `#6B4828` | 6.65:1 | 4.5:1 | PASS | error in footer |
+| muted-dark `#F3EDE6` | brown `#835A33` | 5.20:1 | 4.5:1 | PASS | join band body text |
 | ink `#1F1F1F` | white `#FFFFFF` | 16.48:1 | 3.0:1 | PASS | 2px rules / control borders |
-| brown `#7A2E22` | white `#FFFFFF` | 9.37:1 | 3.0:1 | PASS | focus ring |
-| white `#FFFFFF` | brown `#7A2E22` | 9.37:1 | 3.0:1 | PASS | focus ring on brown |
+| brown `#835A33` | white `#FFFFFF` | 6.04:1 | 3.0:1 | PASS | focus ring |
+| white `#FFFFFF` | brown `#835A33` | 6.04:1 | 3.0:1 | PASS | focus ring on brown |
 | danger `#B3261E` | white `#FFFFFF` | 6.54:1 | 4.5:1 | PASS | error text |
 | danger `#B3261E` | sand `#EDE3D6` | 5.15:1 | 4.5:1 | PASS | error text on sand |
-| danger-light `#F2A196` | brown `#7A2E22` | 4.60:1 | 4.5:1 | PASS | error in footer / join band |
+| danger-light `#FFE2DD` | brown `#835A33` | 4.94:1 | 4.5:1 | PASS | error in footer / join band |
 | success `#2F6B45` | white `#FFFFFF` | 6.34:1 | 4.5:1 | PASS | success text |

@@ -7,8 +7,8 @@ text pair the site uses drops below WCAG AA (4.5:1 body text, 3:1 large text / U
 Change a value here, re-run, then mirror it in app/globals.css (the only other place hex values live).
 Components never use hex — only the semantic Tailwind names wired in tailwind.config.ts.
 
-Palette (finalised 27 Nov 2026): Primary #7A2E22 (warm brown) is the brand colour and leads (logo, bands, kickers,
-numerals) and is the CTA colour ("Request access"; white with brown text on brown bands); blush #F3E2D7 for chips,
+Palette (updated 3 Dec 2026): Primary #835A33, sampled from the BNC logo (coffee brown), is the brand colour and leads (logo, bands, kickers,
+numerals) and is the CTA colour ("Request access"; white with brown text on brown bands); latte #F3E7DA for chips,
 tints and the closing band; espresso #2E1D18 for the dark support band; Soft base sand #EDE3D6; Base white #FFFFFF.
 Updated 3 Dec 2026: no blue anywhere.
 Modernist structure: square corners, 2px ink rules.
@@ -24,21 +24,21 @@ PRIMITIVES = {
     "ink-2": "#2A2A2A",
     "white": "#FFFFFF",
     "sand": "#EDE3D6",
-    "blush": "#F3E2D7",
+    "blush": "#F3E7DA",
     "espresso": "#2E1D18",
     "ochre": "#9C6A2E",
-    "brown": "#7A2E22",
-    "brown-dark": "#5C2118",
-    "brown-deeper": "#45180F",
+    "brown": "#835A33",
+    "brown-dark": "#6B4828",
+    "brown-deeper": "#523720",
     "ink-muted": "#444444",
     "ink-subtle": "#595959",
     "on-brown-muted": "#F3EDE6",
     "on-dark-muted": "#D6D6D6",
     "on-dark-subtle": "#B3B3B3",
-    "muted-dark": "#CFC6BA",
+    "muted-dark": "#F3EDE6",
     "line": "#D8D4CF",
     "danger": "#B3261E",
-    "danger-light": "#F2A196",
+    "danger-light": "#FFE2DD",
     "success": "#2F6B45",
 }
 
@@ -65,8 +65,8 @@ PAIRS = [
     ("sand", "brown", 4.5, "kicker on brown"),
     ("brown", "white", 4.5, "kicker / numerals on white"),
     ("brown", "sand", 4.5, "kicker on sand"),
-    ("on-dark-subtle", "brown", 3.0, "control border in join band"),
-    ("on-dark-subtle", "brown-dark", 3.0, "control border in footer"),
+    ("sand", "brown", 3.0, "control border in join band"),
+    ("sand", "brown-dark", 3.0, "control border in footer"),
     ("on-brown-muted", "brown-dark", 4.5, "footer muted text"),
     ("sand", "brown-dark", 4.5, "footer subtle text"),
     ("white", "brown-deeper", 4.5, "footer input text"),

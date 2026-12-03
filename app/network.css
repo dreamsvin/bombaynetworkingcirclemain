@@ -3,7 +3,7 @@
    experiences → how to join → why BNC exists → FAQ → final CTA. --hr-green is the support colour slot
    (growth, the people BNC is for, the chapters). It is deep espresso with a blush tint: warm, no blue. */
 :root {
-  /* Support colour (3 Dec 2026): espresso #2E1D18 with blush #F3E2D7 as its tint; ochre #9C6A2E as a third accent.
+  /* Support colour (3 Dec 2026): espresso #2E1D18 with latte #F3E7DA as its tint; ochre #9C6A2E as a third accent.
      White on espresso 16:1; blush on espresso 13:1; brown on blush 8.6:1. Variable names kept so the CSS below is unchanged. */
   --c-green: var(--c-espresso);
   --c-green-deep: var(--c-brown);

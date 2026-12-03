@@ -57,10 +57,13 @@ export const VIDEOS = {
   realEstateRoom: v("real-estate-room", 720, 1280, "A walk through the Real Estate Room, Mumbai Edition, as the session gets going."),
   cafeRoom: v("cafe-room", 720, 1280, "A full café room of members in conversation at a BNC session."),
   officeGroup: v("office-group", 1280, 720, "Members gathered around a long table for a group photo at a BNC session."),
+  // From BNC's Google Drive (3 Dec 2026): one clip per venue.
+  suratCafe: v("surat-cafe-circle", 720, 1280, "Members in a circle discussion at BNC Surat Edition, in a café under wicker lamps."),
+  gardenNetworking: v("garden-cafe-networking", 1280, 720, "A full room of members networking under hanging greenery and red lanterns at a garden café."),
 } as const;
 /** The home page's "How a room comes together" frame. The other videos sit in the home photo wall. */
 export const CASE_VIDEO = VIDEOS.realEstateRoom;
-export const WALL_VIDEOS: Video[] = [VIDEOS.cafeRoom, VIDEOS.officeGroup];
+export const WALL_VIDEOS: Video[] = [VIDEOS.gardenNetworking, VIDEOS.cafeRoom, VIDEOS.suratCafe, VIDEOS.officeGroup];
 
 /**
  * Photos pulled from BNC's Google Drive event folders (Surat Edition, Masters Union, BNC × Re-Defined Delhi) by

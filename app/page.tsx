@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import { CURATION, EXPERIENCES_CTA, HERO, LINKS, ROOM_STEPS, SECONDARY_CTA, SITE, STATS } from "@/content/site";
 import { isLumaEvent } from "@/lib/luma";
 import { TrackedLink } from "@/components/site/tracked-link";
-import { ALL_EVENT_PHOTOS, CASE_VIDEO, PLACED, WALL_VIDEOS } from "@/content/photos";
+import { ALL_EVENT_PHOTOS, CASE_VIDEO, PLACED, WALL_VIDEOS, type Photo, type Video } from "@/content/photos";
 import { EventVideo } from "@/components/ui/event-video";
 import { getChapters, getPastEvents, getStories, getUpcomingEvents, isPlaceholder } from "@/lib/data";
 import { fmtTime } from "@/lib/format";
@@ -13,6 +13,9 @@ import { PrimaryCta } from "@/components/site/primary-cta";
 import { JsonLd } from "@/components/site/json-ld";
 import { SubscribeForm } from "@/components/forms/subscribe-form";
 import { CityLights, type CityPin } from "@/components/house/city-lights";
+
+/** One tile of the home photo wall. */
+type WallItem = { video: Video } | { photo: Photo };
 
 export const revalidate = 600; // ISR; must be a literal (matches REVALIDATE in lib/data.ts)
 
@@ -432,18 +435,17 @@ export default async function HomePage() {
             </p>
           </div>
           <div className="hr-wall-grid">
-            {[
-              { video: WALL_VIDEOS[0] },
-              ...ALL_EVENT_PHOTOS.slice(0, 2).map((photo) => ({ photo })),
-              { video: WALL_VIDEOS[1] },
-              ...ALL_EVENT_PHOTOS.slice(2).map((photo) => ({ photo })),
-            ].map((item) =>
+            {/* Videos and photos alternate (clip, photo, clip, …) until both run out. */}
+            {Array.from({ length: Math.max(WALL_VIDEOS.length, ALL_EVENT_PHOTOS.length) }, (_, i): WallItem[] => [
+              ...(WALL_VIDEOS[i] ? [{ video: WALL_VIDEOS[i] }] : []),
+              ...(ALL_EVENT_PHOTOS[i] ? [{ photo: ALL_EVENT_PHOTOS[i] }] : []),
+            ])
+              .flat()
+              .map((item) =>
               "video" in item ? (
-                item.video && (
-                  <figure key={item.video.src} className="hr-photo">
-                    <EventVideo video={item.video} />
-                  </figure>
-                )
+                <figure key={item.video.src} className="hr-photo">
+                  <EventVideo video={item.video} />
+                </figure>
               ) : (
                 <figure key={item.photo.src} className="hr-photo">
                   <Image src={item.photo.src} alt={item.photo.alt} width={item.photo.width} height={item.photo.height} sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 25vw" />

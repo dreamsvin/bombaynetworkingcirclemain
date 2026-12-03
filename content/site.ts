@@ -148,8 +148,8 @@ export const LINKS = {
   whatsapp: "https://chat.whatsapp.com/CNi2Xu2pTWe5SAyMkgVuTU",
   lumaCalendarId: "cal-vDOs5j3wARFnY6V",
   lumaEmbed: "https://luma.com/embed/calendar/cal-vDOs5j3wARFnY6V/events",
-  /** Public calendar page for click-outs. Replace with the lu.ma/<handle> URL once confirmed (CONTENT-TODO). */
-  lumaCalendar: "https://luma.com/embed/calendar/cal-vDOs5j3wARFnY6V/events",
+  /** Public calendar page (Bombay Networking Circle Events) for click-outs. */
+  lumaCalendar: "https://luma.com/bnc",
   /** Rendered only when set. LinkedIn is from the previous site's footer — confirm it (CONTENT-TODO). */
   instagram: null as string | null,
   linkedin: "https://www.linkedin.com/company/bombay-networking-circle" as string | null,

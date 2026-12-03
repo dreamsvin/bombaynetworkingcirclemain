@@ -4,6 +4,7 @@ import type { Tables } from "@/lib/supabase/database.types";
 import { readClient } from "@/lib/supabase/server";
 import { HAS_SUPABASE, SHOW_PLACEHOLDERS } from "@/lib/env";
 import { CHAPTERS, EVENTS, MEMBERS, SPONSORS, STORIES, TESTIMONIALS } from "@/content/seed";
+import { getLumaEvents } from "@/lib/luma";
 
 export type Chapter = Tables<"chapters">;
 export type Event = Tables<"events">;
@@ -42,12 +43,19 @@ export async function getChapter(slug: string) {
 }
 
 // ───────── events ─────────
-const allEvents = cached("events", async (): Promise<Event[]> => {
+const siteEvents = async (): Promise<Event[]> => {
   const db = readClient();
   if (!db) return visible(EVENTS);
   const { data, error } = await db.from("events").select("*").order("starts_at");
   if (error) throw error;
   return data;
+};
+
+/** Site events (Supabase or seed) plus the public Luma calendar; a Luma event already in the site's data is not repeated. */
+const allEvents = cached("events", async (): Promise<Event[]> => {
+  const [own, luma] = await Promise.all([siteEvents(), getChapters().then(getLumaEvents)]);
+  const known = new Set(own.map((e) => e.luma_url).filter(Boolean));
+  return [...own, ...luma.filter((e) => !known.has(e.luma_url))].sort((a, b) => a.starts_at.localeCompare(b.starts_at));
 });
 
 async function withChapters(events: Event[]): Promise<EventWithChapter[]> {

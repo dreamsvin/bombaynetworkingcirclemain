@@ -6,6 +6,8 @@ import { Breadcrumbs } from "@/components/ui/misc";
 import { ClosingBand } from "@/components/ui/bnc";
 import { RoomsFilter } from "@/components/rooms/rooms-filter";
 import { PrimaryCta } from "@/components/site/primary-cta";
+import { TrackedLink } from "@/components/site/tracked-link";
+import { LINKS } from "@/content/site";
 
 export const revalidate = 600;
 
@@ -32,6 +34,13 @@ export default async function RoomsPage() {
           <h2 id="rooms-list-title" className="sr-only">
             All rooms
           </h2>
+          <p className="mb-8 text-body-sm text-fg-muted">
+            Listed live from our{" "}
+            <TrackedLink href={LINKS.lumaCalendar} event="rsvp_click" props={{ source: "rooms-luma-calendar" }} newTab className="font-bold text-accent-text underline underline-offset-4">
+              Luma calendar<span className="sr-only"> (opens in a new tab)</span>
+            </TrackedLink>
+            , where you RSVP.
+          </p>
           <RoomsFilter upcoming={upcoming} past={past} cities={chapters.map((c) => ({ slug: c.slug, city: c.city }))} />
         </Container>
       </Section>

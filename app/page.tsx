@@ -4,7 +4,8 @@ import type { Metadata } from "next";
 import { CURATION, EXPERIENCES_CTA, HERO, LINKS, ROOM_STEPS, SECONDARY_CTA, SITE, STATS } from "@/content/site";
 import { isLumaEvent } from "@/lib/luma";
 import { TrackedLink } from "@/components/site/tracked-link";
-import { ALL_EVENT_PHOTOS, PLACED } from "@/content/photos";
+import { ALL_EVENT_PHOTOS, CASE_VIDEO, PLACED, WALL_VIDEOS } from "@/content/photos";
+import { EventVideo } from "@/components/ui/event-video";
 import { getChapters, getPastEvents, getStories, getUpcomingEvents, isPlaceholder } from "@/lib/data";
 import { fmtTime } from "@/lib/format";
 import { pageMeta, orgJsonLd } from "@/lib/seo";
@@ -209,7 +210,7 @@ export default async function HomePage() {
           <article className="hr-case" aria-labelledby="case-title">
             <div className="hr-case-photos">
               <div className="hr-photo">
-                <Image src={PLACED.homeCaseMain.src} alt={PLACED.homeCaseMain.alt} fill sizes="(max-width: 900px) 60vw, 30vw" />
+                <EventVideo video={CASE_VIDEO} />
               </div>
               <div className="hr-photo">
                 <Image src={PLACED.homeCaseSide.src} alt={PLACED.homeCaseSide.alt} fill sizes="(max-width: 900px) 40vw, 18vw" />
@@ -431,11 +432,24 @@ export default async function HomePage() {
             </p>
           </div>
           <div className="hr-wall-grid">
-            {ALL_EVENT_PHOTOS.map((p) => (
-              <figure key={p.src} className="hr-photo">
-                <Image src={p.src} alt={p.alt} width={p.width} height={p.height} sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 25vw" />
-              </figure>
-            ))}
+            {[
+              { video: WALL_VIDEOS[0] },
+              ...ALL_EVENT_PHOTOS.slice(0, 2).map((photo) => ({ photo })),
+              { video: WALL_VIDEOS[1] },
+              ...ALL_EVENT_PHOTOS.slice(2).map((photo) => ({ photo })),
+            ].map((item) =>
+              "video" in item ? (
+                item.video && (
+                  <figure key={item.video.src} className="hr-photo">
+                    <EventVideo video={item.video} />
+                  </figure>
+                )
+              ) : (
+                <figure key={item.photo.src} className="hr-photo">
+                  <Image src={item.photo.src} alt={item.photo.alt} width={item.photo.width} height={item.photo.height} sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 25vw" />
+                </figure>
+              ),
+            )}
           </div>
         </div>
       </section>

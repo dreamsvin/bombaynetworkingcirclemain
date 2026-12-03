@@ -16,15 +16,8 @@ export const PHOTOS = {
     1067,
     "A BNC meetup in a garden café: members seated on sofas listen as the host speaks under hanging greenery.",
   ),
-  // From the previous site (assets/). It labelled the room-* photos by city; those labels are unconfirmed
-  // (two show the same venues as the Mumbai collage), so they are used as general BNC photos. See CONTENT-TODO.
-  panel: p("event-panel.webp", 1024, 768, "A three-person panel on stage with speaker slides behind them."),
-  officeAudience: p("event-office-audience.webp", 1024, 768, "A seated audience with laptops listening to a session in an office."),
-  officeGroup: p("event-office-group.webp", 1024, 768, "Members standing together around a long table in an office space."),
-  screenGroup: p("event-screen-group.webp", 1024, 768, "A group photo in a meeting room in front of a presentation screen."),
-  gardenTalk: p("event-garden-talk.webp", 768, 1024, "The host speaking to a seated room in a garden venue."),
-  gardenTable: p("event-garden-table.webp", 576, 1024, "Members in conversation around a table under a glass canopy."),
-  bougainvillea: p("event-bougainvillea.webp", 1024, 548, "A group of members outdoors in front of bougainvillea."),
+  // From the previous site (assets/). It labelled the room-* photos by city; those labels are unconfirmed, so they are used
+  // as general BNC photos. One photo per venue: photos sharing a backdrop were removed (3 Dec 2026).
   stageNight: p("event-stage-night.webp", 768, 1024, "Members on a stage at an evening event."),
   roomA: p("room-a.webp", 1024, 768, "A large group of members photographed together at a BNC evening."),
   roomB: p("room-b.webp", 1024, 576, "Members standing together in an office event space."),
@@ -32,6 +25,11 @@ export const PHOTOS = {
   roomE: p("room-e.webp", 1024, 768, "Members standing together in a café with a slatted wooden ceiling."),
   roomG: p("room-g.webp", 1024, 768, "A full café room of members standing behind round tables."),
   roomH: p("room-h.webp", 1024, 768, "An outdoor group photo of members, some seated in front."),
+  // Supplied by BNC (3 Dec 2026).
+  realEstateMumbai: p("real-estate-room-mumbai.webp", 1800, 1201, "The Real Estate Room, Mumbai Edition: members and speakers around the boardroom table."),
+  bougainvillea: p("garden-bougainvillea.webp", 1320, 707, "Members gathered outdoors in front of bougainvillea at a garden café."),
+  gardenTalk: p("garden-talk.webp", 1125, 2000, "The host speaking to a seated room under the trees at a garden café."),
+  careerConnect: p("career-connect.webp", 1800, 1350, "Members and speakers together after a BNC Career Connect session."),
 } as const;
 
 /**
@@ -41,17 +39,28 @@ export const PHOTOS = {
  */
 export const PLACED = {
   homeHero: PHOTOS.hero,
-  homeHeroSide: PHOTOS.gardenTable,
-  homeCaseMain: PHOTOS.gardenTalk,
+  homeHeroSide: PHOTOS.gardenTalk,
   homeCaseSide: PHOTOS.roomE,
   homeWhy: PHOTOS.roomG,
-  about: PHOTOS.screenGroup,
+  about: PHOTOS.careerConnect,
   story: PHOTOS.roomA,
-  inside: PHOTOS.officeGroup,
+  inside: PHOTOS.roomB,
 } as const;
 
 /** Mumbai chapter gallery (the local photo set is from Mumbai events). */
-export const GALLERY: Photo[] = [PHOTOS.panel, PHOTOS.officeAudience, PHOTOS.stageNight, PHOTOS.roomB, PHOTOS.roomC, PHOTOS.roomH];
+export const GALLERY: Photo[] = [PHOTOS.realEstateMumbai, PHOTOS.bougainvillea, PHOTOS.roomC];
+
+/** Event videos (public/videos, encoded from BNC's clips: H.264, no sound, with a poster frame). One per venue. */
+export type Video = { src: string; poster: string; width: number; height: number; label: string };
+const v = (name: string, width: number, height: number, label: string): Video => ({ src: `/videos/${name}.mp4`, poster: `/videos/${name}.webp`, width, height, label });
+export const VIDEOS = {
+  realEstateRoom: v("real-estate-room", 720, 1280, "A walk through the Real Estate Room, Mumbai Edition, as the session gets going."),
+  cafeRoom: v("cafe-room", 720, 1280, "A full café room of members in conversation at a BNC session."),
+  officeGroup: v("office-group", 1280, 720, "Members gathered around a long table for a group photo at a BNC session."),
+} as const;
+/** The home page's "How a room comes together" frame. The other videos sit in the home photo wall. */
+export const CASE_VIDEO = VIDEOS.realEstateRoom;
+export const WALL_VIDEOS: Video[] = [VIDEOS.cafeRoom, VIDEOS.officeGroup];
 
 /**
  * Photos pulled from BNC's Google Drive event folders (Surat Edition, Masters Union, BNC × Re-Defined Delhi) by

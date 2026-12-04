@@ -1,5 +1,6 @@
 /**
- * Photo manifest. Files are produced by scripts/fetch-photos.mjs (real BNC photography from the previous site's
+ * Photo manifest. Group photos only: no personal portraits and no two-person photos (owner's request, 4 Dec 2026).
+ * Files are produced by scripts/fetch-photos.mjs (real BNC photography from the previous site's
  * assets/ folder and the BNC meetup photo, one consistent grade). Sizes are the real output dimensions — next/image needs them.
  * Alt text describes what is in the frame; it does not name people who haven't been identified.
  */
@@ -39,16 +40,14 @@ export const REAL_ESTATE_ROOM = {
   roomSeated: re("room-seated", 1600, 1067, "The Real Estate Room in session: members seated around the boardroom table, the screen at the far end."),
   speakers: re("speakers-at-screen", 1600, 1067, "Speakers and hosts in front of the Real Estate Room title screen."),
   groupSeven: re("group-seven", 1600, 1067, "Seven guests together against the green shelving at the Real Estate Room."),
-  thumbsUp: re("thumbs-up", 1067, 1600, "Two guests giving a thumbs up at the Real Estate Room."),
   conversation: re("conversation", 1600, 1067, "Three guests in conversation at the Real Estate Room."),
   guestsFour: re("guests-four", 1067, 1600, "Four guests together at the Real Estate Room."),
-  guestsPair: re("guests-pair", 1067, 1600, "Two guests at the Real Estate Room."),
   guestsFourB: re("guests-four-b", 1600, 1067, "Four guests and hosts together at the Real Estate Room."),
 } as const;
 /** The five frames of the home page's Real Estate Room story, in layout order (big, tall, then three across). */
 export const REAL_ESTATE_HOME: Photo[] = [
   REAL_ESTATE_ROOM.roomSeated,
-  REAL_ESTATE_ROOM.thumbsUp,
+  REAL_ESTATE_ROOM.guestsFour,
   REAL_ESTATE_ROOM.speakers,
   REAL_ESTATE_ROOM.groupSeven,
   REAL_ESTATE_ROOM.conversation,
@@ -70,7 +69,7 @@ export const PLACED = {
   homeWhy: PHOTOS.roomG,
   about: PHOTOS.careerConnect,
   story: PHOTOS.roomA,
-  inside: REAL_ESTATE_ROOM.guestsFour,
+  inside: PHOTOS.roomB,
   homeEcosystem: REAL_ESTATE_ROOM.guestsFourB,
 } as const;
 

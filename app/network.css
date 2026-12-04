@@ -208,4 +208,4 @@
   .hr-re-mosaic .hr-photo:nth-child(1) { grid-column: 1 / -1; }
   .hr-re-mosaic .hr-photo:nth-child(2) { grid-row: auto; }
 }
-.hr-eco-photo { margin-top: var(--hr-s6); aspect-ratio: 4 / 5; max-width: 340px; }
+.hr-eco-photo { margin-top: var(--hr-s6); aspect-ratio: 3 / 2; max-width: 440px; }

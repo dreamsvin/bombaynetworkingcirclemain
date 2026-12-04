@@ -41,12 +41,9 @@ export const REAL_ESTATE_ROOM = {
   groupSeven: re("group-seven", 1600, 1067, "Seven guests together against the green shelving at the Real Estate Room."),
   thumbsUp: re("thumbs-up", 1067, 1600, "Two guests giving a thumbs up at the Real Estate Room."),
   conversation: re("conversation", 1600, 1067, "Three guests in conversation at the Real Estate Room."),
-  networking: re("networking", 1600, 1067, "Two guests talking during the networking at the Real Estate Room."),
-  exchangingCards: re("exchanging-cards", 1067, 1600, "A guest exchanging contact details after the Real Estate Room panel."),
   guestsFour: re("guests-four", 1067, 1600, "Four guests together at the Real Estate Room."),
   guestsPair: re("guests-pair", 1067, 1600, "Two guests at the Real Estate Room."),
   guestsFourB: re("guests-four-b", 1600, 1067, "Four guests and hosts together at the Real Estate Room."),
-  laughing: re("laughing", 1067, 1600, "Guests laughing during the networking at the Real Estate Room."),
 } as const;
 /** The five frames of the home page's Real Estate Room story, in layout order (big, tall, then three across). */
 export const REAL_ESTATE_HOME: Photo[] = [
@@ -74,7 +71,7 @@ export const PLACED = {
   about: PHOTOS.careerConnect,
   story: PHOTOS.roomA,
   inside: REAL_ESTATE_ROOM.guestsFour,
-  homeEcosystem: REAL_ESTATE_ROOM.exchangingCards,
+  homeEcosystem: REAL_ESTATE_ROOM.guestsFourB,
 } as const;
 
 /** Mumbai chapter gallery (the local photo set is from Mumbai events). */

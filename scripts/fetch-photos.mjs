@@ -53,6 +53,18 @@ const LEGACY = [
   ["garden-bougainvillea.webp", "events/garden-bougainvillea.jpg", 1320, "Garden café."],
   ["garden-talk.webp", "events/garden-talk.jpg", 1125, "Garden session."],
   ["career-connect.webp", "events/career-connect.jpg", 1800, "Career Connect."],
+  // Real Estate Room, Mumbai Edition (6 Oct 2026): the event photographer's set from BNC's Drive, 11 distinct moments.
+  ["re-speakers-at-screen.webp", "events/real-estate-room/speakers-at-screen.jpg", 1600, "Real Estate Room."],
+  ["re-room-seated.webp", "events/real-estate-room/room-seated.jpg", 1600, "Real Estate Room."],
+  ["re-guests-four.webp", "events/real-estate-room/guests-four.jpg", 1067, "Real Estate Room."],
+  ["re-conversation.webp", "events/real-estate-room/conversation.jpg", 1600, "Real Estate Room."],
+  ["re-guests-pair.webp", "events/real-estate-room/guests-pair.jpg", 1067, "Real Estate Room."],
+  ["re-group-seven.webp", "events/real-estate-room/group-seven.jpg", 1600, "Real Estate Room."],
+  ["re-thumbs-up.webp", "events/real-estate-room/thumbs-up.jpg", 1067, "Real Estate Room."],
+  ["re-guests-four-b.webp", "events/real-estate-room/guests-four-b.jpg", 1600, "Real Estate Room."],
+  ["re-networking.webp", "events/real-estate-room/networking.jpg", 1600, "Real Estate Room."],
+  ["re-exchanging-cards.webp", "events/real-estate-room/exchanging-cards.jpg", 1067, "Real Estate Room."],
+  ["re-laughing.webp", "events/real-estate-room/laughing.jpg", 1067, "Real Estate Room."],
 ].map(([out, file, width]) => ({ out, src: `local:${file}`, crop: null, width, quality: 84 }));
 
 const BRANDS = ["brand1.jpg", "brand2.png", "brand3.png", "brand4.png", "brand5.png", "brand6.jpg", "brand7.png", "brand8.jpg", "brand9.jpg", "brand10.jpg"];

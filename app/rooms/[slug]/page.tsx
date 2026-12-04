@@ -12,6 +12,8 @@ import { PlaceholderBadge } from "@/components/ui/placeholder-badge";
 import { ClosingBand, NumberedRows, priceLabel } from "@/components/ui/bnc";
 import { ButtonLink, buttonClass } from "@/components/ui/button";
 import { isLumaEvent } from "@/lib/luma";
+import Image from "next/image";
+import { EVENT_ALBUMS } from "@/content/photos";
 import { PrimaryCta } from "@/components/site/primary-cta";
 import { TrackedLink } from "@/components/site/tracked-link";
 import { JsonLd } from "@/components/site/json-ld";
@@ -50,6 +52,7 @@ export default async function RoomPage({ params }: PageProps<"/rooms/[slug]">) {
   const requestHref = `${PRIMARY_CTA.href}?city=${encodeURIComponent(room.chapter.city)}`;
 
   const fromLuma = isLumaEvent(room);
+  const album = room.luma_url ? EVENT_ALBUMS[room.luma_url] : undefined;
   const rsvpHref = room.luma_url ?? LINKS.lumaCalendar;
   const facts: [string, string][] = fromLuma
     ? // Events read from the Luma calendar: Luma holds the theme, price and tickets.
@@ -170,6 +173,23 @@ export default async function RoomPage({ params }: PageProps<"/rooms/[slug]">) {
           </div>
         </Container>
       </header>
+
+      {album && (
+        <Section labelledBy="album-title">
+          <Container>
+            <h2 id="album-title" className="font-display text-display-md text-fg">
+              In the room
+            </h2>
+            <ul className="mt-8 columns-1 gap-3 sm:columns-2 lg:columns-3">
+              {album.map((p) => (
+                <li key={p.src} className="mb-3 break-inside-avoid">
+                  <Image src={p.src} alt={p.alt} width={p.width} height={p.height} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="h-auto w-full border-2 border-line-strong" />
+                </li>
+              ))}
+            </ul>
+          </Container>
+        </Section>
+      )}
 
       <Section labelledBy="format-title">
         <Container>

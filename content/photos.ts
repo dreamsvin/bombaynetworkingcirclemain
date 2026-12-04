@@ -32,6 +32,35 @@ export const PHOTOS = {
   careerConnect: p("career-connect.webp", 1800, 1350, "Members and speakers together after a BNC Career Connect session."),
 } as const;
 
+/** Real Estate Room, Mumbai Edition (6 Oct 2026, Dextrus, Lower Parel): the event photographer's set. Its own album,
+ *  kept apart from PHOTOS so the home photo wall does not repeat it. */
+const re = (name: string, w: number, h: number, alt: string) => p(`re-${name}.webp`, w, h, alt);
+export const REAL_ESTATE_ROOM = {
+  roomSeated: re("room-seated", 1600, 1067, "The Real Estate Room in session: members seated around the boardroom table, the screen at the far end."),
+  speakers: re("speakers-at-screen", 1600, 1067, "Speakers and hosts in front of the Real Estate Room title screen."),
+  groupSeven: re("group-seven", 1600, 1067, "Seven guests together against the green shelving at the Real Estate Room."),
+  thumbsUp: re("thumbs-up", 1067, 1600, "Two guests giving a thumbs up at the Real Estate Room."),
+  conversation: re("conversation", 1600, 1067, "Three guests in conversation at the Real Estate Room."),
+  networking: re("networking", 1600, 1067, "Two guests talking during the networking at the Real Estate Room."),
+  exchangingCards: re("exchanging-cards", 1067, 1600, "A guest exchanging contact details after the Real Estate Room panel."),
+  guestsFour: re("guests-four", 1067, 1600, "Four guests together at the Real Estate Room."),
+  guestsPair: re("guests-pair", 1067, 1600, "Two guests at the Real Estate Room."),
+  guestsFourB: re("guests-four-b", 1600, 1067, "Four guests and hosts together at the Real Estate Room."),
+  laughing: re("laughing", 1067, 1600, "Guests laughing during the networking at the Real Estate Room."),
+} as const;
+/** The five frames of the home page's Real Estate Room story, in layout order (big, tall, then three across). */
+export const REAL_ESTATE_HOME: Photo[] = [
+  REAL_ESTATE_ROOM.roomSeated,
+  REAL_ESTATE_ROOM.thumbsUp,
+  REAL_ESTATE_ROOM.speakers,
+  REAL_ESTATE_ROOM.groupSeven,
+  REAL_ESTATE_ROOM.conversation,
+];
+/** Full albums for event pages, keyed by the event's Luma URL. */
+export const EVENT_ALBUMS: Record<string, Photo[]> = {
+  "https://luma.com/2ltwf46h": [...Object.values(REAL_ESTATE_ROOM), PHOTOS.realEstateMumbai],
+};
+
 /**
  * Where each photo appears. Every photo is placed once across the whole site, so nothing repeats:
  * the home page's featured frames, one photo each on About, Our story and Inside a room, the Mumbai chapter gallery,
@@ -44,7 +73,8 @@ export const PLACED = {
   homeWhy: PHOTOS.roomG,
   about: PHOTOS.careerConnect,
   story: PHOTOS.roomA,
-  inside: PHOTOS.roomB,
+  inside: REAL_ESTATE_ROOM.guestsFour,
+  homeEcosystem: REAL_ESTATE_ROOM.exchangingCards,
 } as const;
 
 /** Mumbai chapter gallery (the local photo set is from Mumbai events). */

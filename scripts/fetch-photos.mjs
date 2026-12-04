@@ -53,15 +53,13 @@ const LEGACY = [
   ["garden-bougainvillea.webp", "events/garden-bougainvillea.jpg", 1320, "Garden café."],
   ["garden-talk.webp", "events/garden-talk.jpg", 1125, "Garden session."],
   ["career-connect.webp", "events/career-connect.jpg", 1800, "Career Connect."],
-  // Real Estate Room, Mumbai Edition (6 Oct 2026): the event photographer's set from BNC's Drive: group and
-  // small-group moments only, no solo portraits (owner's request, 4 Dec 2026).
+  // Real Estate Room, Mumbai Edition (6 Oct 2026): the event photographer's set from BNC's Drive: group moments only:
+  // no solo portraits and no two-person photos anywhere on the site (owner's request, 4 Dec 2026).
   ["re-speakers-at-screen.webp", "events/real-estate-room/speakers-at-screen.jpg", 1600, "Real Estate Room."],
   ["re-room-seated.webp", "events/real-estate-room/room-seated.jpg", 1600, "Real Estate Room."],
   ["re-guests-four.webp", "events/real-estate-room/guests-four.jpg", 1067, "Real Estate Room."],
   ["re-conversation.webp", "events/real-estate-room/conversation.jpg", 1600, "Real Estate Room."],
-  ["re-guests-pair.webp", "events/real-estate-room/guests-pair.jpg", 1067, "Real Estate Room."],
   ["re-group-seven.webp", "events/real-estate-room/group-seven.jpg", 1600, "Real Estate Room."],
-  ["re-thumbs-up.webp", "events/real-estate-room/thumbs-up.jpg", 1067, "Real Estate Room."],
   ["re-guests-four-b.webp", "events/real-estate-room/guests-four-b.jpg", 1600, "Real Estate Room."],
 ].map(([out, file, width]) => ({ out, src: `local:${file}`, crop: null, width, quality: 84 }));
 

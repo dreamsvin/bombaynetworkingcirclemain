@@ -41,16 +41,15 @@ export const REAL_ESTATE_ROOM = {
   speakers: re("speakers-at-screen", 1600, 1067, "Speakers and hosts in front of the Real Estate Room title screen."),
   groupSeven: re("group-seven", 1600, 1067, "Seven guests together against the green shelving at the Real Estate Room."),
   conversation: re("conversation", 1600, 1067, "Three guests in conversation at the Real Estate Room."),
-  guestsFour: re("guests-four", 1067, 1600, "Four guests together at the Real Estate Room."),
   guestsFourB: re("guests-four-b", 1600, 1067, "Four guests and hosts together at the Real Estate Room."),
 } as const;
-/** The five frames of the home page's Real Estate Room story, in layout order (big, tall, then three across). */
+/** The five frames of the home page's Real Estate Room story, in layout order (big, two stacked, two across). */
 export const REAL_ESTATE_HOME: Photo[] = [
   REAL_ESTATE_ROOM.roomSeated,
-  REAL_ESTATE_ROOM.guestsFour,
   REAL_ESTATE_ROOM.speakers,
   REAL_ESTATE_ROOM.groupSeven,
   REAL_ESTATE_ROOM.conversation,
+  REAL_ESTATE_ROOM.guestsFourB,
 ];
 /** Full albums for event pages, keyed by the event's Luma URL. */
 export const EVENT_ALBUMS: Record<string, Photo[]> = {
@@ -70,7 +69,7 @@ export const PLACED = {
   about: PHOTOS.careerConnect,
   story: PHOTOS.roomA,
   inside: PHOTOS.roomB,
-  homeEcosystem: REAL_ESTATE_ROOM.guestsFourB,
+  homeEcosystem: PHOTOS.roomH,
 } as const;
 
 /** Mumbai chapter gallery (the local photo set is from Mumbai events). */

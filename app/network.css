@@ -198,14 +198,16 @@
 .hr-final .hr-lede { margin: 0 auto var(--hr-s6); }
 .hr-final .hr-ctas { justify-content: center; }
 
-/* Real Estate Room photo story: one big frame, one tall, three across. */
-.hr-re-mosaic { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: clamp(150px, 16vw, 230px); gap: 10px; }
-.hr-re-mosaic .hr-photo { margin: 0; }
-.hr-re-mosaic .hr-photo:nth-child(1) { grid-column: 1 / span 2; grid-row: span 2; }
-.hr-re-mosaic .hr-photo:nth-child(2) { grid-row: span 2; }
+/* Real Estate Room photo story: one big frame with two stacked beside it, then two across. */
+.hr-re-mosaic { display: grid; grid-template-columns: repeat(6, 1fr); grid-auto-rows: clamp(150px, 16vw, 230px); gap: 10px; }
+.hr-re-mosaic .hr-photo { margin: 0; grid-column: span 3; }
+.hr-re-mosaic .hr-photo img { object-position: 50% 28%; }
+.hr-re-mosaic .hr-photo:nth-child(1) { grid-column: span 4; grid-row: span 2; }
+.hr-re-mosaic .hr-photo:nth-child(2), .hr-re-mosaic .hr-photo:nth-child(3) { grid-column: span 2; }
 @media (max-width: 640px) {
   .hr-re-mosaic { grid-template-columns: 1fr 1fr; grid-auto-rows: 160px; }
-  .hr-re-mosaic .hr-photo:nth-child(1) { grid-column: 1 / -1; }
-  .hr-re-mosaic .hr-photo:nth-child(2) { grid-row: auto; }
+  .hr-re-mosaic .hr-photo { grid-column: span 1; }
+  .hr-re-mosaic .hr-photo:nth-child(1) { grid-column: 1 / -1; grid-row: auto; }
+  .hr-re-mosaic .hr-photo:nth-child(5) { grid-column: 1 / -1; }
 }
 .hr-eco-photo { margin-top: var(--hr-s6); aspect-ratio: 3 / 2; max-width: 440px; }

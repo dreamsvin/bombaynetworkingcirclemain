@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import { CURATION, EXPERIENCES_CTA, HERO, LINKS, ROOM_STEPS, SECONDARY_CTA, SITE, STATS } from "@/content/site";
 import { isLumaEvent } from "@/lib/luma";
 import { TrackedLink } from "@/components/site/tracked-link";
-import { ALL_EVENT_PHOTOS, CASE_VIDEO, PLACED, WALL_VIDEOS, type Photo, type Video } from "@/content/photos";
+import { ALL_EVENT_PHOTOS, CASE_VIDEO, EVENT_ALBUMS, PLACED, REAL_ESTATE_HOME, WALL_VIDEOS, type Photo, type Video } from "@/content/photos";
 import { EventVideo } from "@/components/ui/event-video";
 import { getChapters, getPastEvents, getStories, getUpcomingEvents, isPlaceholder } from "@/lib/data";
 import { fmtTime } from "@/lib/format";
@@ -110,11 +110,14 @@ export default async function HomePage() {
   const [chapters, upcoming, past, stories] = await Promise.all([
     getChapters(),
     getUpcomingEvents({ limit: 3 }),
-    getPastEvents({ limit: 1 }),
+    getPastEvents(),
     getStories(),
   ]);
   const realStories = stories.filter((s) => s.is_published && !isPlaceholder(s)).slice(0, 3);
   const room = past.find((e) => e.is_published && !isPlaceholder(e));
+  /** The Real Estate Room's page on this site (from Luma), or its Luma page if the feed is unavailable. */
+  const reRoom = past.find((e) => e.luma_url && EVENT_ALBUMS[e.luma_url]);
+  const reHref = reRoom ? `/rooms/${reRoom.slug}` : "https://luma.com/2ltwf46h";
   const pins: CityPin[] = chapters.map((c) => ({
     slug: c.slug,
     city: c.city,
@@ -177,7 +180,6 @@ export default async function HomePage() {
           </h2>
           <div className="hr-what-body">
             <p>{HERO.lede.replace("meaningful relationships", "the right relationships")}</p>
-            <p>Across cities, industries and experiences, BNC brings people together through curated rooms, meaningful conversations and opportunities to connect beyond the obvious.</p>
             <p className="hr-pull">
               Your network should not be limited to who you already know. It should introduce you to perspectives, people and possibilities you haven&rsquo;t encountered yet.
             </p>
@@ -200,7 +202,6 @@ export default async function HomePage() {
             {AUDIENCES.map((a) => (
               <li key={a.title}>
                 <h3>{a.title}</h3>
-                <p>{a.body}</p>
               </li>
             ))}
           </ul>
@@ -272,6 +273,35 @@ export default async function HomePage() {
         </div>
       </section>
 
+      {/* ───── Real Estate Room, Mumbai Edition: a photo story ───── */}
+      <section className="hr-section-tight" aria-labelledby="re-title">
+        <div className="hr-wrap">
+          <div className="hr-head-row" style={{ marginBottom: 32 }}>
+            <div>
+              <span className="hr-plate" style={{ color: "var(--hr-chai)", display: "block", marginBottom: 12 }}>
+                Real Estate Room · Mumbai Edition
+              </span>
+              <h2 id="re-title" className="hr-d2">
+                Inside the room.
+              </h2>
+            </div>
+            <Link href={reHref} className="hr-link">
+              See the full album
+            </Link>
+          </div>
+          <div className="hr-re-mosaic">
+            {REAL_ESTATE_HOME.map((p, i) => (
+              <figure key={p.src} className="hr-photo">
+                <Image src={p.src} alt={p.alt} fill sizes={i === 0 ? "(max-width: 900px) 100vw, 60vw" : "(max-width: 900px) 50vw, 25vw"} />
+              </figure>
+            ))}
+          </div>
+          <p className="hr-caption" style={{ marginTop: 16 }}>
+            6 Oct 2026 · Lower Parel, Mumbai · 40 developers, investors and founders around one table.
+          </p>
+        </div>
+      </section>
+
       {/* ───── 5. Photo wall: from past rooms ───── */}
       <section className="hr-section" aria-labelledby="wall-title">
         <div className="hr-wrap">
@@ -311,13 +341,15 @@ export default async function HomePage() {
             <h2 id="eco-title" className="hr-d2">
               One network. Many ways to experience it.
             </h2>
+            <div className="hr-photo hr-eco-photo">
+              <Image src={PLACED.homeEcosystem.src} alt={PLACED.homeEcosystem.alt} fill sizes="(max-width: 900px) 70vw, 30vw" />
+            </div>
           </div>
           <ol className="hr-eco-list">
             {ECOSYSTEM.map((e) => (
               <li key={e.title}>
                 <div>
                   <h3>{e.title}</h3>
-                  <p>{e.body}</p>
                 </div>
               </li>
             ))}
@@ -364,20 +396,7 @@ export default async function HomePage() {
                   <article key={s.kind} className="hr-story-card">
                     <span className="hr-plate">Story format</span>
                     <h3 className="hr-d4">{s.kind}</h3>
-                    <dl>
-                      <div>
-                        <dt>The people</dt>
-                        <dd>{s.people}</dd>
-                      </div>
-                      <div>
-                        <dt>The connection</dt>
-                        <dd>{s.connection}</dd>
-                      </div>
-                      <div>
-                        <dt>What happens next</dt>
-                        <dd>{s.next}</dd>
-                      </div>
-                    </dl>
+                    <p className="hr-caption" style={{ marginTop: 12 }}>{s.next}</p>
                   </article>
                 ))}
           </div>
@@ -405,9 +424,6 @@ export default async function HomePage() {
             </h2>
             <div>
               <p className="hr-lede">Every BNC room begins with an intention. A theme. A conversation. A group of people who can bring different perspectives to the same table.</p>
-              <p>
-                We think about who should be in the room, what the room should explore, and how people can connect beyond introductions. The result is an experience designed around meaningful interaction, not simply attendance.
-              </p>
             </div>
           </div>
           <ol className="hr-steps">
@@ -441,14 +457,6 @@ export default async function HomePage() {
                   <dd>{room ? (room.theme ?? room.title) : "One theme per room, set before anyone is invited, so everyone arrives for the same conversation."}</dd>
                 </div>
                 <div>
-                  <dt>Who was in the room</dt>
-                  <dd>{room?.who_attends ?? "People whose work overlaps with the theme: someone who needs what you know, and someone who knows what you need."}</dd>
-                </div>
-                <div>
-                  <dt>Why these people</dt>
-                  <dd>{room?.summary ?? CURATION[1].detail}</dd>
-                </div>
-                <div>
                   <dt>How it was structured</dt>
                   <dd>{ROOM_STEPS.map((s) => s.title).join(" → ")}.</dd>
                 </div>
@@ -469,8 +477,7 @@ export default async function HomePage() {
             <h2 id="join-title" className="hr-d2">
               Find your place in the circle.
             </h2>
-            <p>BNC is built around the people who make the network meaningful.</p>
-            <p>Tell us a little about yourself, what you&rsquo;re building, and what you&rsquo;re looking to explore through BNC. We&rsquo;ll help you understand the experiences and opportunities that may be relevant to you.</p>
+            <p>Tell us what you&rsquo;re building. We&rsquo;ll match you to the rooms that fit.</p>
             <div className="hr-ctas">
               <PrimaryCta size="lg" placement="home-join" className="hr-btn hr-btn-primary" />
               <Link href={EXPERIENCES_CTA.href} className="hr-btn hr-btn-quiet">

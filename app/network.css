@@ -197,3 +197,15 @@
 .hr-final h2 { max-width: 16ch; margin: 0 auto var(--hr-s5); }
 .hr-final .hr-lede { margin: 0 auto var(--hr-s6); }
 .hr-final .hr-ctas { justify-content: center; }
+
+/* Real Estate Room photo story: one big frame, one tall, three across. */
+.hr-re-mosaic { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: clamp(150px, 16vw, 230px); gap: 10px; }
+.hr-re-mosaic .hr-photo { margin: 0; }
+.hr-re-mosaic .hr-photo:nth-child(1) { grid-column: 1 / span 2; grid-row: span 2; }
+.hr-re-mosaic .hr-photo:nth-child(2) { grid-row: span 2; }
+@media (max-width: 640px) {
+  .hr-re-mosaic { grid-template-columns: 1fr 1fr; grid-auto-rows: 160px; }
+  .hr-re-mosaic .hr-photo:nth-child(1) { grid-column: 1 / -1; }
+  .hr-re-mosaic .hr-photo:nth-child(2) { grid-row: auto; }
+}
+.hr-eco-photo { margin-top: var(--hr-s6); aspect-ratio: 3 / 2; max-width: 440px; }

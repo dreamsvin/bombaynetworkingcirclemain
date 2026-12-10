@@ -57,7 +57,6 @@ const LEGACY = [
   // no solo portraits and no two-person photos anywhere on the site (owner's request, 4 Dec 2026).
   ["re-speakers-at-screen.webp", "events/real-estate-room/speakers-at-screen.jpg", 1600, "Real Estate Room."],
   ["re-room-seated.webp", "events/real-estate-room/room-seated.jpg", 1600, "Real Estate Room."],
-  ["re-guests-four.webp", "events/real-estate-room/guests-four.jpg", 1067, "Real Estate Room."],
   ["re-conversation.webp", "events/real-estate-room/conversation.jpg", 1600, "Real Estate Room."],
   ["re-group-seven.webp", "events/real-estate-room/group-seven.jpg", 1600, "Real Estate Room."],
   ["re-guests-four-b.webp", "events/real-estate-room/guests-four-b.jpg", 1600, "Real Estate Room."],

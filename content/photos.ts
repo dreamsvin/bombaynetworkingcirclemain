@@ -11,7 +11,7 @@ export type Photo = { src: string; width: number; height: number; alt: string };
 const p = (file: string, width: number, height: number, alt: string): Photo => ({ src: `/photos/${file}`, width, height, alt });
 
 export const PHOTOS = {
-  hero: p(
+  gardenRoom: p(
     "meetup-garden-room.webp",
     1600,
     1067,
@@ -41,16 +41,15 @@ export const REAL_ESTATE_ROOM = {
   speakers: re("speakers-at-screen", 1600, 1067, "Speakers and hosts in front of the Real Estate Room title screen."),
   groupSeven: re("group-seven", 1600, 1067, "Seven guests together against the green shelving at the Real Estate Room."),
   conversation: re("conversation", 1600, 1067, "Three guests in conversation at the Real Estate Room."),
-  guestsFour: re("guests-four", 1067, 1600, "Four guests together at the Real Estate Room."),
   guestsFourB: re("guests-four-b", 1600, 1067, "Four guests and hosts together at the Real Estate Room."),
 } as const;
-/** The five frames of the home page's Real Estate Room story, in layout order (big, tall, then three across). */
+/** The five frames of the home page's Real Estate Room story, in layout order (big, two stacked, two across). */
 export const REAL_ESTATE_HOME: Photo[] = [
   REAL_ESTATE_ROOM.roomSeated,
-  REAL_ESTATE_ROOM.guestsFour,
   REAL_ESTATE_ROOM.speakers,
   REAL_ESTATE_ROOM.groupSeven,
   REAL_ESTATE_ROOM.conversation,
+  REAL_ESTATE_ROOM.guestsFourB,
 ];
 /** Full albums for event pages, keyed by the event's Luma URL. */
 export const EVENT_ALBUMS: Record<string, Photo[]> = {
@@ -63,18 +62,19 @@ export const EVENT_ALBUMS: Record<string, Photo[]> = {
  * and the home photo wall, which gets everything not placed elsewhere. Event photos only — no personal portraits.
  */
 export const PLACED = {
-  homeHero: PHOTOS.hero,
-  homeHeroSide: PHOTOS.gardenTalk,
+  // Hero: the two most polished, professional frames — the Real Estate Room boardroom and a Career Connect auditorium.
+  homeHero: PHOTOS.realEstateMumbai,
+  homeHeroSide: PHOTOS.careerConnect,
   homeCaseSide: PHOTOS.roomE,
   homeWhy: PHOTOS.roomG,
-  about: PHOTOS.careerConnect,
+  about: PHOTOS.gardenTalk,
   story: PHOTOS.roomA,
-  inside: PHOTOS.roomB,
-  homeEcosystem: REAL_ESTATE_ROOM.guestsFourB,
+  inside: PHOTOS.roomH,
+  homeEcosystem: PHOTOS.roomB,
 } as const;
 
 /** Mumbai chapter gallery (the local photo set is from Mumbai events). */
-export const GALLERY: Photo[] = [PHOTOS.realEstateMumbai, PHOTOS.bougainvillea, PHOTOS.roomC];
+export const GALLERY: Photo[] = [PHOTOS.gardenRoom, PHOTOS.bougainvillea, PHOTOS.roomC];
 
 /** Event videos (public/videos, encoded from BNC's clips: H.264, no sound, with a poster frame). One per venue. */
 export type Video = { src: string; poster: string; width: number; height: number; label: string };

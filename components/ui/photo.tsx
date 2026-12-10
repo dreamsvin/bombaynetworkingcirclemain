@@ -25,7 +25,7 @@ export function Photo({
   className?: string;
   imgClassName?: string;
   ratio?: keyof typeof RATIOS;
-  quality?: 60 | 75;
+  quality?: 85;
   motion?: "reveal" | "load" | "parallax";
   delay?: number;
 }) {
@@ -45,7 +45,7 @@ export function Photo({
         sizes={sizes}
         preload={priority}
         quality={quality}
-        className={cn("h-full w-full object-cover grayscale", imgClassName)}
+        className={cn("h-full w-full object-cover", imgClassName)}
       />
     </div>
   );

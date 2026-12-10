@@ -25,7 +25,7 @@ const RAW = (file) => `https://raw.githubusercontent.com/AkshatRathod7/ishawebsi
 const force = process.argv.includes("--force");
 
 /** One grade for every photo, so a mixed set reads as one body of work. */
-const grade = (img) => img.modulate({ saturation: 0.84, brightness: 1.02 }).linear(0.96, 6).sharpen({ sigma: 0.6 });
+const grade = (img) => img.modulate({ saturation: 0.96 }).sharpen({ sigma: 0.5 });
 
 /**
  * The 3×3 BNC collage (bnc.jpeg) used to be cut into ~300px tiles. At that size every tile looked blurred once a page
@@ -41,26 +41,22 @@ const JOBS = [
 // dark), event2, event3 and the Drive Delhi set (the office shown in the office-group video), event4/event5 (same hall as career-connect),
 // event6 (same garden as garden-talk), event7 (same bougainvillea as garden-bougainvillea).
 const LEGACY = [
-  ["event-stage-night.webp", "gallery/main-photo.jpg", 800, "Members on a stage at an evening event."],
-  ["room-a.webp", "mumbai.jpg", 1200, "A large group of members photographed together at a BNC evening."],
-  ["room-b.webp", "bangalore.jpg", 1200, "Members standing together in an office event space."],
-  ["room-c.webp", "delhi.jpg", 1200, "A large crowd at an evening event under string lights."],
-  ["room-e.webp", "hyderabad.jpg", 1200, "Members standing together in a café with a slatted wooden ceiling."],
-  ["room-g.webp", "nashik.jpg", 1200, "A full café room of members standing behind round tables."],
-  ["room-h.webp", "surat.jpg", 1200, "An outdoor group photo of members, some seated in front."],
-  // Event photos supplied by BNC (3 Dec 2026).
-  ["real-estate-room-mumbai.webp", "events/real-estate-room-mumbai.jpg", 1800, "Real Estate Room, Mumbai."],
-  ["garden-bougainvillea.webp", "events/garden-bougainvillea.jpg", 1320, "Garden café."],
-  ["garden-talk.webp", "events/garden-talk.jpg", 1125, "Garden session."],
-  ["career-connect.webp", "events/career-connect.jpg", 1800, "Career Connect."],
-  // Real Estate Room, Mumbai Edition (6 Oct 2026): the event photographer's set from BNC's Drive: group moments only:
-  // no solo portraits and no two-person photos anywhere on the site (owner's request, 4 Dec 2026).
-  ["re-speakers-at-screen.webp", "events/real-estate-room/speakers-at-screen.jpg", 1600, "Real Estate Room."],
-  ["re-room-seated.webp", "events/real-estate-room/room-seated.jpg", 1600, "Real Estate Room."],
-  ["re-conversation.webp", "events/real-estate-room/conversation.jpg", 1600, "Real Estate Room."],
-  ["re-group-seven.webp", "events/real-estate-room/group-seven.jpg", 1600, "Real Estate Room."],
-  ["re-guests-four-b.webp", "events/real-estate-room/guests-four-b.jpg", 1600, "Real Estate Room."],
-].map(([out, file, width]) => ({ out, src: `local:${file}`, crop: null, width, quality: 84 }));
+  // High-resolution sources only (owner's request, 10 Dec 2026): camera originals (Real Estate Room) and full-size phone
+  // originals from BNC's Drive (Masters' Union, BNC × Re-Defined Delhi), exported to assets/ at 2400px. The old site's
+  // 1024px photos (mumbai.jpg, delhi.jpg, …) and WhatsApp-compressed copies are no longer used.
+  ["real-estate-room-mumbai.webp", "events/real-estate-room-mumbai.jpg", 2400],
+  ["re-speakers-at-screen.webp", "events/real-estate-room/speakers-at-screen.jpg", 2400],
+  ["re-room-seated.webp", "events/real-estate-room/room-seated.jpg", 2400],
+  ["re-conversation.webp", "events/real-estate-room/conversation.jpg", 2400],
+  ["re-group-seven.webp", "events/real-estate-room/group-seven.jpg", 2400],
+  ["re-guests-four-b.webp", "events/real-estate-room/guests-four-b.jpg", 2400],
+  ["mu-group.webp", "events/masters-union/group.jpg", 2400],
+  ["mu-panel.webp", "events/masters-union/panel.jpg", 2400],
+  ["mu-circle.webp", "events/masters-union/circle.jpg", 2400],
+  ["mu-overhead.webp", "events/masters-union/overhead.jpg", 2400],
+  ["delhi-session.webp", "events/delhi/session.jpg", 2400],
+  ["garden-talk.webp", "events/garden-talk.jpg", 1125],
+].map(([out, file, width]) => ({ out, src: `local:${file}`, crop: null, width, quality: 88 }));
 
 const BRANDS = ["brand1.jpg", "brand2.png", "brand3.png", "brand4.png", "brand5.png", "brand6.jpg", "brand7.png", "brand8.jpg", "brand9.jpg", "brand10.jpg"];
 
@@ -108,9 +104,9 @@ console.log(made ? `fetch-photos: wrote ${made} file(s) to public/photos` : "fet
 // content/drive-photos.json lists exactly what was written so the site never points at a missing file.
 // Drive: one photo per backdrop. The Surat café set is all one venue (kept: the group photo); the Delhi office set is
 // the office shown in the office-group video; the Masters' Union panel is the same hall as career-connect.
-const DRIVE = [
-  { key: "surat", label: "BNC Surat Edition", ids: ["14zbT4tsxHDEs1KIq-kx_tdd5i2Kix5EU"] },
-];
+// Empty: Drive thumbnails arrive at 1200px, below the site's quality bar. High-resolution Drive photos are exported into
+// assets/ instead (see LEGACY).
+const DRIVE = [];
 /** Drive files never shown: selfies, personal portraits, unusable shots and repeated frames (reviewed 3 Dec 2026). */
 const DRIVE_EXCLUDE = new Set([
   "1mfovfVVyxuEOjZWqnFffm7JfW6GOF2gY", // two-person selfie

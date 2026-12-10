@@ -11,37 +11,27 @@ export type Photo = { src: string; width: number; height: number; alt: string };
 const p = (file: string, width: number, height: number, alt: string): Photo => ({ src: `/photos/${file}`, width, height, alt });
 
 export const PHOTOS = {
-  gardenRoom: p(
-    "meetup-garden-room.webp",
-    1600,
-    1067,
-    "A BNC meetup in a garden café: members seated on sofas listen as the host speaks under hanging greenery.",
-  ),
-  // From the previous site (assets/). It labelled the room-* photos by city; those labels are unconfirmed, so they are used
-  // as general BNC photos. One photo per venue: photos sharing a backdrop were removed (3 Dec 2026).
-  stageNight: p("event-stage-night.webp", 768, 1024, "Members on a stage at an evening event."),
-  roomA: p("room-a.webp", 1024, 768, "A large group of members photographed together at a BNC evening."),
-  roomB: p("room-b.webp", 1024, 576, "Members standing together in an office event space."),
-  roomC: p("room-c.webp", 1024, 768, "A large crowd at an evening event under string lights."),
-  roomE: p("room-e.webp", 1024, 768, "Members standing together in a café with a slatted wooden ceiling."),
-  roomG: p("room-g.webp", 1024, 768, "A full café room of members standing behind round tables."),
-  roomH: p("room-h.webp", 1024, 768, "An outdoor group photo of members, some seated in front."),
-  // Supplied by BNC (3 Dec 2026).
-  realEstateMumbai: p("real-estate-room-mumbai.webp", 1800, 1201, "The Real Estate Room, Mumbai Edition: members and speakers around the boardroom table."),
-  bougainvillea: p("garden-bougainvillea.webp", 1320, 707, "Members gathered outdoors in front of bougainvillea at a garden café."),
+  // High-resolution sources only (owner's request, 10 Dec 2026): camera originals and full-size phone originals from
+  // BNC's Drive, exported at 2400px. The old site's 1024px photos and WhatsApp-compressed copies are no longer used.
+  realEstateMumbai: p("real-estate-room-mumbai.webp", 2400, 1600, "The Real Estate Room, Mumbai Edition: members and speakers together around the boardroom table."),
+  mastersGroup: p("mu-group.webp", 2400, 1800, "Members and speakers together in the auditorium after a BNC session at Masters' Union."),
+  mastersPanel: p("mu-panel.webp", 2400, 1800, "A BNC panel on stage at Masters' Union, with the audience in the foreground."),
+  mastersCircle: p("mu-circle.webp", 2400, 1800, "Members in a networking circle in the library at Masters' Union."),
+  mastersOverhead: p("mu-overhead.webp", 2400, 1800, "Members gathered in a conversation circle, seen from above."),
+  delhiSession: p("delhi-session.webp", 2400, 1800, "A full room of members around long tables at BNC × Re-Defined, Delhi."),
+  gardenRoom: p("meetup-garden-room.webp", 1600, 1067, "A BNC meetup in a garden café: members seated on sofas listen as the host speaks under hanging greenery."),
   gardenTalk: p("garden-talk.webp", 1125, 2000, "The host speaking to a seated room under the trees at a garden café."),
-  careerConnect: p("career-connect.webp", 1800, 1350, "Members and speakers together after a BNC Career Connect session."),
 } as const;
 
 /** Real Estate Room, Mumbai Edition (6 Oct 2026, Dextrus, Lower Parel): the event photographer's set. Its own album,
  *  kept apart from PHOTOS so the home photo wall does not repeat it. */
 const re = (name: string, w: number, h: number, alt: string) => p(`re-${name}.webp`, w, h, alt);
 export const REAL_ESTATE_ROOM = {
-  roomSeated: re("room-seated", 1600, 1067, "The Real Estate Room in session: members seated around the boardroom table, the screen at the far end."),
-  speakers: re("speakers-at-screen", 1600, 1067, "Speakers and hosts in front of the Real Estate Room title screen."),
-  groupSeven: re("group-seven", 1600, 1067, "Seven guests together against the green shelving at the Real Estate Room."),
-  conversation: re("conversation", 1600, 1067, "Three guests in conversation at the Real Estate Room."),
-  guestsFourB: re("guests-four-b", 1600, 1067, "Four guests and hosts together at the Real Estate Room."),
+  roomSeated: re("room-seated", 2400, 1600, "The Real Estate Room in session: members seated around the boardroom table, the screen at the far end."),
+  speakers: re("speakers-at-screen", 2400, 1600, "Speakers and hosts in front of the Real Estate Room title screen."),
+  groupSeven: re("group-seven", 2400, 1600, "Seven guests together against the green shelving at the Real Estate Room."),
+  conversation: re("conversation", 2400, 1600, "Three guests in conversation at the Real Estate Room."),
+  guestsFourB: re("guests-four-b", 2400, 1600, "Four guests and hosts together at the Real Estate Room."),
 } as const;
 /** The five frames of the home page's Real Estate Room story, in layout order (big, two stacked, two across). */
 export const REAL_ESTATE_HOME: Photo[] = [
@@ -62,19 +52,18 @@ export const EVENT_ALBUMS: Record<string, Photo[]> = {
  * and the home photo wall, which gets everything not placed elsewhere. Event photos only — no personal portraits.
  */
 export const PLACED = {
-  // Hero: the two most polished, professional frames — the Real Estate Room boardroom and a Career Connect auditorium.
   homeHero: PHOTOS.realEstateMumbai,
-  homeHeroSide: PHOTOS.careerConnect,
-  homeCaseSide: PHOTOS.roomE,
-  homeWhy: PHOTOS.roomG,
-  about: PHOTOS.gardenTalk,
-  story: PHOTOS.roomA,
-  inside: PHOTOS.roomH,
-  homeEcosystem: PHOTOS.roomB,
+  homeHeroSide: PHOTOS.mastersGroup,
+  homeCaseSide: PHOTOS.mastersCircle,
+  homeWhy: PHOTOS.mastersPanel,
+  homeEcosystem: PHOTOS.delhiSession,
+  about: PHOTOS.mastersOverhead,
+  story: PHOTOS.gardenRoom,
+  inside: PHOTOS.gardenTalk,
 } as const;
 
-/** Mumbai chapter gallery (the local photo set is from Mumbai events). */
-export const GALLERY: Photo[] = [PHOTOS.gardenRoom, PHOTOS.bougainvillea, PHOTOS.roomC];
+/** Mumbai chapter gallery. Empty for now: every high-resolution Mumbai photo is already placed on the home page. */
+export const GALLERY: Photo[] = [];
 
 /** Event videos (public/videos, encoded from BNC's clips: H.264, no sound, with a poster frame). One per venue. */
 export type Video = { src: string; poster: string; width: number; height: number; label: string };

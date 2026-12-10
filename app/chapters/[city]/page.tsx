@@ -55,7 +55,7 @@ export default async function ChapterPage({ params }: PageProps<"/chapters/[city
   const requestHref = `${PRIMARY_CTA.href}?city=${encodeURIComponent(chapter.city)}`;
   const local = stories.filter((s) => s.chapter_id === chapter.id);
   const later = upcoming.filter((e) => e.id !== next?.event.id);
-  const hasPhotos = chapter.slug === "mumbai"; // The only real photo set so far is from Mumbai events.
+  const hasPhotos = chapter.slug === "mumbai" && GALLERY.length > 0; // Mumbai is the only chapter with its own photo set.
 
   return (
     <>

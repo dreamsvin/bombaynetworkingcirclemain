@@ -1,0 +1,60 @@
+@import url("https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Great+Vibes&display=swap");
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 500; src: url("fonts/CormorantGaramond-500.ttf") format("truetype"); }
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 600; src: url("fonts/CormorantGaramond-600.ttf") format("truetype"); }
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 700; src: url("fonts/CormorantGaramond-700.ttf") format("truetype"); }
+@font-face { font-family: "Cormorant Garamond"; font-style: italic; font-weight: 500; src: url("fonts/CormorantGaramond-500-italic.ttf") format("truetype"); }
+@font-face { font-family: "Cormorant Garamond"; font-style: italic; font-weight: 600; src: url("fonts/CormorantGaramond-600-italic.ttf") format("truetype"); }
+
+@page { size: 297mm 210mm; margin: 0; }
+
+:root {
+  --teal: #056579;
+  --ink: #111111;
+  --orange: #F5742D;
+  --white: #FFFFFF;
+  --cream: #FFFCE8;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { width: 297mm; height: 210mm; }
+
+.page {
+  position: relative;
+  width: 297mm;
+  height: 210mm;
+  overflow: hidden;
+  font-family: "Lato", sans-serif;
+  color: var(--ink);
+}
+
+.serif { font-family: "Cormorant Garamond", serif; }
+.script { font-family: "Great Vibes", cursive; }
+
+.caps {
+  font-family: "Lato", sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.28em;
+}
+
+.placeholder {
+  border: 1.5px dashed var(--teal);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--teal);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+
+.sig { text-align: left; }
+.sig .line { height: 1.5px; background: var(--teal); margin-bottom: 10px; }
+.sig .name { font-weight: 700; font-size: 15px; color: var(--ink); }
+.sig .role { font-size: 13px; color: var(--ink); opacity: .75; margin-top: 3px; }
+
+svg.deco { position: absolute; display: block; }

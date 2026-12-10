@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Certificate of Appreciation – Template 1 (Side Panel)</title>
+<link rel="stylesheet" href="base.css">
+<style>
+  .page { background: var(--white); }
+
+  .panel {
+    position: absolute; left: 0; top: 0; bottom: 0; width: 330px;
+    background: rgba(5, 101, 121, 0.07);
+    display: flex; flex-direction: column; align-items: center;
+    padding: 64px 34px 56px; text-align: center;
+  }
+  .panel .estd { color: var(--teal); font-size: 13px; letter-spacing: .34em; }
+  .panel .logo { width: 150px; height: 150px; margin-top: 64px; }
+  .panel .college-short { color: var(--teal); font-size: 44px; font-weight: 700; margin-top: 22px; letter-spacing: .04em; }
+  .panel .college { color: var(--teal); font-size: 17px; font-weight: 600; line-height: 1.3; margin-top: 6px; }
+  .panel .addr { font-size: 11.5px; line-height: 1.6; margin-top: 14px; }
+  .panel .cert-no { margin-top: auto; }
+  .panel .cert-no .lbl { font-size: 11px; letter-spacing: .3em; color: var(--ink); opacity: .7; font-weight: 400; }
+  .panel .cert-no .val { color: var(--teal); font-weight: 700; font-size: 15px; margin-top: 6px; }
+
+  .rule { position: absolute; left: 330px; top: 0; bottom: 0; width: 6px; background: var(--orange); }
+
+  .main { position: absolute; left: 400px; right: 70px; top: 66px; }
+  .eyebrow { color: var(--orange); font-size: 14px; }
+  h1 { color: var(--teal); font-size: 108px; font-weight: 600; line-height: .95; margin-top: 18px; }
+  h2 { color: var(--teal); font-size: 50px; font-weight: 500; font-style: italic; line-height: 1; margin-top: 6px; }
+  .lead { font-size: 17px; margin-top: 38px; }
+  .recipient { display: flex; align-items: baseline; gap: 12px; margin-top: 6px; padding-bottom: 8px; border-bottom: 2px solid var(--teal); width: 610px; }
+  .recipient .salut { font-size: 17px; }
+  .recipient .name { color: var(--ink); font-size: 50px; font-style: italic; font-weight: 600; }
+  .body { font-size: 17px; line-height: 1.75; margin-top: 20px; max-width: 620px; }
+  .body b { color: var(--teal); }
+
+  .sigs { position: absolute; left: 400px; top: 596px; display: flex; gap: 46px; }
+  .sigs .sig { width: 190px; }
+</style>
+</head>
+<body>
+<div class="page">
+  <aside class="panel">
+    <div class="caps estd">Estd · 1928</div>
+    <div class="placeholder logo">College<br>Logo</div>
+    <div class="serif college-short">SNJB</div>
+    <div class="serif college">Late Sau Kantabai Bhavarlalji Jain College of Engineering</div>
+    <div class="addr">Naminagar, Chandwad, Dist: Nashik (423101)<br>NAAC Accredited with “A+” Grade<br>NBA Accredited</div>
+    <div class="cert-no">
+      <div class="caps lbl">Certificate No.</div>
+      <div class="val">[SNJB/ACG/2025/0001]</div>
+    </div>
+  </aside>
+  <div class="rule"></div>
+
+  <main class="main">
+    <div class="caps eyebrow">Annual Cultural Gathering · 2025</div>
+    <h1 class="serif">Certificate</h1>
+    <h2 class="serif">of Appreciation</h2>
+    <p class="lead">This is to certify that</p>
+    <div class="recipient"><span class="salut">Mr./Ms.</span><span class="serif name">[Recipient Name]</span></div>
+    <p class="body">from <b>[Department / Class]</b> has actively participated in <b>[Event Name]</b> as a <b>Winner / Runner-up / Volunteer / Coordinator</b> at the Annual Cultural Gathering <span style="white-space:nowrap">(A.Y. 2024-25).</span></p>
+  </main>
+
+  <div class="sigs">
+    <div class="sig"><div class="line"></div><div class="name">Prof. Y. S. Kulkarni</div><div class="role">Program Coordinator</div></div>
+    <div class="sig"><div class="line"></div><div class="name">Dr. M. R. Sanghavi</div><div class="role">Joint-Director</div></div>
+    <div class="sig"><div class="line"></div><div class="name">Dr. R. G. Tated</div><div class="role">Director</div></div>
+  </div>
+
+  <!-- bottom-right wave -->
+  <svg class="deco" style="left:336px; bottom:0" width="787" height="120" viewBox="0 0 787 120" preserveAspectRatio="none">
+    <path d="M0 120 L0 108 C 180 70, 360 60, 520 66 C 640 70, 720 62, 787 48 L787 120 Z" fill="#056579"/>
+    <path d="M300 72 C 450 34, 620 22, 787 26" fill="none" stroke="#F5742D" stroke-width="5" stroke-linecap="round"/>
+  </svg>
+</div>
+</body>
+</html>

@@ -13,8 +13,8 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   images: {
     formats: ["image/avif", "image/webp"],
-    qualities: [60, 75],
-    deviceSizes: [360, 480, 640, 768, 1024, 1280, 1600, 1920],
+    qualities: [85],
+    deviceSizes: [360, 480, 640, 768, 1024, 1280, 1600, 1920, 2400],
   },
   // OG images read the Archivo .woff files at render time; make sure they ship with the functions.
   outputFileTracingIncludes: {

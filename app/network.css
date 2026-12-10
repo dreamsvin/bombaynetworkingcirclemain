@@ -32,9 +32,11 @@
 .hr-stats small { flex-basis: 100%; font-size: var(--hr-tiny); color: var(--hr-ink-3); }
 
 .hr-hero2-visual { grid-column: 7 / span 6; position: relative; padding: 0 0 12% 12%; }
-.hr-hp-main { aspect-ratio: 5 / 4; }
-.hr-hp-side { position: absolute; left: 0; bottom: 0; width: 42%; aspect-ratio: 3 / 4; border: 10px solid var(--hr-wall); }
-.hr-hp-note { position: absolute; right: -4px; top: 8%; transform: translateX(10%); background: var(--hr-green); color: var(--hr-cream); padding: 16px 20px; max-width: 15rem; font: italic 400 1rem/1.35 var(--hr-serif); }
+.hr-hp-main { aspect-ratio: 16 / 10; }
+.hr-hp-side { position: absolute; left: 0; bottom: 0; width: 44%; aspect-ratio: 4 / 3; border: 8px solid var(--hr-wall); }
+.hr-hp-main img { object-position: 50% 100%; }
+.hr-hp-side img { object-position: 50% 70%; }
+.hr-hp-note { position: absolute; right: -4px; bottom: -2%; transform: translateX(10%); background: var(--hr-green); color: var(--hr-cream); padding: 16px 20px; max-width: 15rem; font: italic 400 1rem/1.35 var(--hr-serif); }
 .hr-hp-note b { display: block; font: 600 var(--hr-tiny)/1.4 var(--hr-sans); font-style: normal; letter-spacing: 0.14em; text-transform: uppercase; color: var(--hr-green-tint); margin-bottom: 6px; }
 .js .hr-hp-main { animation: hr-curtain 1.3s var(--hr-settle) both 0.1s; }
 .js .hr-hp-side { animation: hr-rise 1.1s var(--hr-settle) both 0.55s; }
@@ -47,7 +49,7 @@
   .hr-hero2-grid { grid-template-columns: 1fr; }
   .hr-hero2-copy, .hr-hero2-visual { grid-column: 1; }
   .hr-hero2-visual { order: -1; padding: 0 0 14% 10%; margin-bottom: var(--hr-s4); }
-  .hr-hp-note { right: 0; transform: none; max-width: 12rem; padding: 12px 14px; font-size: 0.9rem; }
+  .hr-hp-note { display: none; }
   .js .hr-hp-note { animation-name: hr-rise; }
 }
 

@@ -11,7 +11,7 @@ export type Photo = { src: string; width: number; height: number; alt: string };
 const p = (file: string, width: number, height: number, alt: string): Photo => ({ src: `/photos/${file}`, width, height, alt });
 
 export const PHOTOS = {
-  hero: p(
+  gardenRoom: p(
     "meetup-garden-room.webp",
     1600,
     1067,
@@ -62,18 +62,19 @@ export const EVENT_ALBUMS: Record<string, Photo[]> = {
  * and the home photo wall, which gets everything not placed elsewhere. Event photos only — no personal portraits.
  */
 export const PLACED = {
-  homeHero: PHOTOS.hero,
-  homeHeroSide: PHOTOS.gardenTalk,
+  // Hero: the two most polished, professional frames — the Real Estate Room boardroom and a Career Connect auditorium.
+  homeHero: PHOTOS.realEstateMumbai,
+  homeHeroSide: PHOTOS.careerConnect,
   homeCaseSide: PHOTOS.roomE,
   homeWhy: PHOTOS.roomG,
-  about: PHOTOS.careerConnect,
+  about: PHOTOS.gardenTalk,
   story: PHOTOS.roomA,
-  inside: PHOTOS.roomB,
-  homeEcosystem: PHOTOS.roomH,
+  inside: PHOTOS.roomH,
+  homeEcosystem: PHOTOS.roomB,
 } as const;
 
 /** Mumbai chapter gallery (the local photo set is from Mumbai events). */
-export const GALLERY: Photo[] = [PHOTOS.realEstateMumbai, PHOTOS.bougainvillea, PHOTOS.roomC];
+export const GALLERY: Photo[] = [PHOTOS.gardenRoom, PHOTOS.bougainvillea, PHOTOS.roomC];
 
 /** Event videos (public/videos, encoded from BNC's clips: H.264, no sound, with a poster frame). One per venue. */
 export type Video = { src: string; poster: string; width: number; height: number; label: string };

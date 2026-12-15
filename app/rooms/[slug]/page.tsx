@@ -14,6 +14,7 @@ import { ButtonLink, buttonClass } from "@/components/ui/button";
 import { isLumaEvent } from "@/lib/luma";
 import Image from "next/image";
 import { EVENT_ALBUMS } from "@/content/photos";
+import { PAST_ROOM_BY_URL } from "@/content/luma-past";
 import { PrimaryCta } from "@/components/site/primary-cta";
 import { TrackedLink } from "@/components/site/tracked-link";
 import { JsonLd } from "@/components/site/json-ld";
@@ -54,7 +55,20 @@ export default async function RoomPage({ params }: PageProps<"/rooms/[slug]">) {
   const fromLuma = isLumaEvent(room);
   const album = room.luma_url ? EVENT_ALBUMS[room.luma_url] : undefined;
   const rsvpHref = room.luma_url ?? LINKS.lumaCalendar;
-  const facts: [string, string][] = fromLuma
+  /** A room already held, with its speakers and guest count copied from Luma. */
+  const held = room.luma_url ? PAST_ROOM_BY_URL[room.luma_url] : undefined;
+  const when = `${fmtDate(room.starts_at)} · ${fmtTime(room.starts_at)} IST`;
+  const facts: [string, string][] = held
+    ? [
+        ["Format", FORMATS[room.format].label],
+        ...(room.theme ? [["Theme", clean(room.theme)] as [string, string]] : []),
+        ["When", when],
+        ["Where", held.online ? "Online" : `${room.venue}, ${room.chapter.city}`],
+        ...(room.who_attends ? [["For", room.who_attends] as [string, string]] : []),
+        ...(held.partner ? [["With", held.partner] as [string, string]] : []),
+        ...(held.guests && held.guests >= 20 ? [["Guests", `${held.guests} registered`] as [string, string]] : []),
+      ]
+    : fromLuma
     ? // Events read from the Luma calendar: Luma holds the theme, price and tickets.
       [
         ["Format", FORMATS[room.format].label],
@@ -118,6 +132,7 @@ export default async function RoomPage({ params }: PageProps<"/rooms/[slug]">) {
           <div className="mt-8 grid gap-10 lg:grid-cols-12">
             <div className="lg:col-span-7">
               {isPlaceholder(room) && <PlaceholderBadge className="mb-3" />}
+              {held?.feature && <p className="mb-4 font-mono text-label uppercase text-brand-text">Featuring {held.feature}</p>}
               <h1 className="font-display text-display-lg text-fg">{title}</h1>
               {room.summary && <p className="mt-5 max-w-measure text-body-lg text-fg-muted">{clean(room.summary)}</p>}
               <dl className="mt-8 border-t-2 border-line-strong">
@@ -138,6 +153,13 @@ export default async function RoomPage({ params }: PageProps<"/rooms/[slug]">) {
                     <ButtonLink href={requestHref} size="lg" className="mt-6 w-full">
                       {PRIMARY_CTA.label}
                     </ButtonLink>
+                    {room.luma_url && (
+                      <p className="mt-4 text-center text-body-sm text-fg-muted">
+                        <TrackedLink href={room.luma_url} event="rsvp_click" props={{ source: `room-past-${room.slug}` }} newTab className="font-bold text-accent-text underline underline-offset-4">
+                          See this room on Luma<span className="sr-only"> (opens in a new tab)</span>
+                        </TrackedLink>
+                      </p>
+                    )}
                   </>
                 ) : fromLuma ? (
                   <>
@@ -173,6 +195,29 @@ export default async function RoomPage({ params }: PageProps<"/rooms/[slug]">) {
           </div>
         </Container>
       </header>
+
+      {held?.speakers?.length ? (
+        <Section labelledBy="speakers-title">
+          <Container>
+            <h2 id="speakers-title" className="font-display text-display-md text-fg">
+              {held.feature ? "In conversation" : held.speakers.length > 1 ? "Speakers" : "Speaker"}
+            </h2>
+            <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {held.speakers.map((sp) => (
+                <li
+                  key={sp.name}
+                  className={sp.featured ? "p-6 sm:col-span-2 lg:col-span-2" : "border-2 border-line-strong p-6"}
+                  data-tone={sp.featured ? "brown" : undefined}
+                >
+                  {sp.featured && <p className="font-mono text-label uppercase">Featured</p>}
+                  <p className={sp.featured ? "mt-2 font-display text-display-md" : "text-heading-sm font-bold text-fg"}>{sp.name}</p>
+                  <p className={sp.featured ? "mt-1 text-body-lg" : "mt-1 text-body-sm text-fg-muted"}>{sp.role}</p>
+                </li>
+              ))}
+            </ul>
+          </Container>
+        </Section>
+      ) : null}
 
       {album && (
         <Section labelledBy="album-title">

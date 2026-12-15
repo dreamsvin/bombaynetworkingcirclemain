@@ -4,7 +4,8 @@ import type { Tables } from "@/lib/supabase/database.types";
 import { readClient } from "@/lib/supabase/server";
 import { HAS_SUPABASE, SHOW_PLACEHOLDERS } from "@/lib/env";
 import { CHAPTERS, EVENTS, MEMBERS, SPONSORS, STORIES, TESTIMONIALS } from "@/content/seed";
-import { getLumaEvents } from "@/lib/luma";
+import { getLumaEvents, LUMA_ID_PREFIX, slugify } from "@/lib/luma";
+import { PAST_ROOMS } from "@/content/luma-past";
 
 export type Chapter = Tables<"chapters">;
 export type Event = Tables<"events">;
@@ -51,11 +52,56 @@ const siteEvents = async (): Promise<Event[]> => {
   return data;
 };
 
-/** Site events (Supabase or seed) plus the public Luma calendar; a Luma event already in the site's data is not repeated. */
+/** Rooms already held, copied from Luma with their theme, agenda and speakers (content/luma-past.ts). */
+function pastRooms(chapters: Chapter[]): Event[] {
+  return PAST_ROOMS.flatMap((r) => {
+    const chapter = chapters.find((c) => c.city === r.city);
+    if (!chapter) return [];
+    return [
+      {
+        id: `${LUMA_ID_PREFIX}${r.lumaId}`,
+        slug: `${slugify(r.title)}-${r.url.split("/").pop()!.toLowerCase()}`,
+        chapter_id: chapter.id,
+        title: r.title,
+        starts_at: r.starts,
+        ends_at: r.ends ?? null,
+        format: r.format,
+        venue: r.area ? `${r.venue}, ${r.area}` : r.venue,
+        venue_address: null,
+        luma_url: r.url,
+        summary: r.summary,
+        theme: r.theme ?? null,
+        who_attends: r.who ?? null,
+        agenda: r.agenda ?? null,
+        capacity: null,
+        price_inr: r.priceInr ?? null,
+        cover_image: null,
+        is_published: true,
+        created_at: r.starts,
+        updated_at: r.starts,
+      },
+    ];
+  });
+}
+
+/**
+ * Site events (Supabase or seed), the rooms already held (content/luma-past.ts) and the public Luma calendar.
+ * The same Luma event is listed once: the site's own row first, then the held-room copy, then the bare feed row.
+ */
 const allEvents = cached("events", async (): Promise<Event[]> => {
-  const [own, luma] = await Promise.all([siteEvents(), getChapters().then(getLumaEvents)]);
-  const known = new Set(own.map((e) => e.luma_url).filter(Boolean));
-  return [...own, ...luma.filter((e) => !known.has(e.luma_url))].sort((a, b) => a.starts_at.localeCompare(b.starts_at));
+  const chapters = await getChapters();
+  const [own, luma] = await Promise.all([siteEvents(), getLumaEvents(chapters)]);
+  // lu.ma/x and luma.com/x are the same event: compare the last path segment.
+  const key = (e: Event) => e.luma_url?.split("/").pop()?.toLowerCase();
+  const out = [...own];
+  const known = new Set(own.map(key).filter(Boolean));
+  for (const e of [...pastRooms(chapters), ...luma]) {
+    const k = key(e);
+    if (k && known.has(k)) continue;
+    if (k) known.add(k);
+    out.push(e);
+  }
+  return out.sort((a, b) => a.starts_at.localeCompare(b.starts_at));
 });
 
 async function withChapters(events: Event[]): Promise<EventWithChapter[]> {

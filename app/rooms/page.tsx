@@ -19,7 +19,7 @@ export const metadata: Metadata = pageMeta({
 });
 
 export default async function RoomsPage() {
-  const [chapters, upcoming, past] = await Promise.all([getChapters(), getUpcomingEvents(), getPastEvents({ limit: 24 })]);
+  const [chapters, upcoming, past] = await Promise.all([getChapters(), getUpcomingEvents(), getPastEvents({ limit: 48 })]);
 
   return (
     <>

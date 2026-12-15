@@ -7,7 +7,8 @@ import { TrackedLink } from "@/components/site/tracked-link";
 import { ALL_EVENT_PHOTOS, CASE_VIDEO, EVENT_ALBUMS, PLACED, REAL_ESTATE_HOME, WALL_VIDEOS, type Photo, type Video } from "@/content/photos";
 import { EventVideo } from "@/components/ui/event-video";
 import { getChapters, getPastEvents, getStories, getUpcomingEvents, isPlaceholder } from "@/lib/data";
-import { fmtTime } from "@/lib/format";
+import { fmtDate, fmtTime } from "@/lib/format";
+import { PAST_ROOM_BY_URL } from "@/content/luma-past";
 import { pageMeta, orgJsonLd } from "@/lib/seo";
 import { PrimaryCta } from "@/components/site/primary-cta";
 import { JsonLd } from "@/components/site/json-ld";
@@ -118,6 +119,8 @@ export default async function HomePage() {
   /** The Real Estate Room's page on this site (from Luma), or its Luma page if the feed is unavailable. */
   const reRoom = past.find((e) => e.luma_url && EVENT_ALBUMS[e.luma_url]);
   const reHref = reRoom ? `/rooms/${reRoom.slug}` : "https://luma.com/2ltwf46h";
+  /** The three most recent rooms already held, with their speakers from content/luma-past.ts. */
+  const recent = past.flatMap((e) => (e.luma_url && PAST_ROOM_BY_URL[e.luma_url] ? [{ e, held: PAST_ROOM_BY_URL[e.luma_url] }] : [])).slice(0, 3);
   const pins: CityPin[] = chapters.map((c) => ({
     slug: c.slug,
     city: c.city,
@@ -270,6 +273,50 @@ export default async function HomePage() {
               </div>
             )}
           </div>
+          {recent.length > 0 && (
+            <>
+              <h3 className="hr-plate" style={{ color: "var(--hr-chai)", margin: "48px 0 20px" }}>
+                Recently held
+              </h3>
+              <div className="hr-xp-grid">
+                {recent.map(({ e, held }) => {
+                  const people = held.speakers?.filter((sp) => sp.name !== "Isha Ostwal") ?? [];
+                  return (
+                    <Link key={e.id} href={`/rooms/${e.slug}`} className="hr-xp">
+                      <div className="hr-xp-top">
+                        <span className="hr-xp-theme">{held.feature ?? e.theme ?? e.chapter.city}</span>
+                        <h4 style={{ font: "450 var(--hr-d4)/1.2 var(--hr-serif)" }}>{e.title}</h4>
+                      </div>
+                      <dl>
+                        <div>
+                          <dt>Held</dt>
+                          <dd>
+                            {fmtDate(e.starts_at)} · {held.online ? "Online" : e.chapter.city}
+                          </dd>
+                        </div>
+                        {people.length > 0 && (
+                          <div>
+                            <dt>{held.feature ? "Featuring" : "Speakers"}</dt>
+                            <dd>{people.map((sp) => `${sp.name}, ${sp.role}`).join(" · ")}</dd>
+                          </div>
+                        )}
+                        {held.partner && (
+                          <div>
+                            <dt>With</dt>
+                            <dd>{held.partner}</dd>
+                          </div>
+                        )}
+                      </dl>
+                      <div className="hr-xp-foot">
+                        <span className="hr-caption">{held.guests ? `${held.guests} guests` : "Held"}</span>
+                        <b>See the room</b>
+                      </div>
+                    </Link>
+                  );
+                })}
+              </div>
+            </>
+          )}
         </div>
       </section>
 

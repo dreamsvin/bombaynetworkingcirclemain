@@ -11,7 +11,7 @@ import { cn } from "@/lib/cn";
 
 /** Rooms list with Upcoming/Past and City filters. City options come from the chapters table. */
 export function RoomsFilter({ upcoming, past, cities }: { upcoming: EventWithChapter[]; past: EventWithChapter[]; cities: { slug: string; city: string }[] }) {
-  const [when, setWhen] = useState<"upcoming" | "past">("upcoming");
+  const [when, setWhen] = useState<"upcoming" | "past">(upcoming.length ? "upcoming" : "past");
   const [city, setCity] = useState("all");
   const list = (when === "upcoming" ? upcoming : past).filter((r) => city === "all" || r.chapter.slug === city);
   const cityName = cities.find((c) => c.slug === city)?.city;

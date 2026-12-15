@@ -52,7 +52,7 @@ function formatOf(title: string): Event["format"] {
   return "founder_networking";
 }
 
-const slugify = (s: string) =>
+export const slugify = (s: string) =>
   s
     .toLowerCase()
     .normalize("NFKD")

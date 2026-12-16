@@ -6,21 +6,21 @@
    ───────────────────────────────────────────────────────────────────────── */
 
 :root {
-  --hr-wall: var(--c-paper);
-  --hr-marble: var(--c-marble);
-  --hr-sand: var(--c-sand);
-  --hr-chai: var(--c-brown);
-  --hr-chai-deep: var(--c-brown-dark);
-  --hr-enamel: var(--c-brown);
-  --hr-enamel-press: var(--c-brown-dark);
-  --hr-ink: var(--c-ink);
-  --hr-ink-2: var(--c-ink-muted);
-  --hr-ink-3: var(--c-ink-subtle);
-  --hr-rule: var(--c-line);
-  --hr-sky: var(--c-blush);
-  --hr-cream: var(--c-paper);
-  --hr-muted-dark: var(--c-on-brown-muted);
-  --hr-danger: #a12a1e;
+  --hr-wall: var(--c-night);
+  --hr-marble: var(--c-night-3);
+  --hr-sand: var(--c-night-2);
+  --hr-chai: var(--c-gold);
+  --hr-chai-deep: var(--c-gold-hover);
+  --hr-enamel: var(--c-gold);
+  --hr-enamel-press: var(--c-gold-hover);
+  --hr-ink: var(--c-cream);
+  --hr-ink-2: var(--c-cream-muted);
+  --hr-ink-3: var(--c-cream-subtle);
+  --hr-rule: rgb(201 162 122 / 0.2);
+  --hr-sky: rgb(201 162 122 / 0.14);
+  --hr-cream: var(--c-cream);
+  --hr-muted-dark: var(--c-cream-muted);
+  --hr-danger: #ff9c8f;
 
   --hr-serif: var(--font-display);
   --hr-sans: var(--font-sans);
@@ -63,30 +63,31 @@ body {
   margin: 0 auto;
   padding: 0 var(--hr-gutter);
 }
-.hr-d1 { font: 380 var(--hr-d1)/0.94 var(--hr-serif); letter-spacing: -0.035em; font-variation-settings: "opsz" 144, "SOFT" 70; }
-.hr-d2 { font: 400 var(--hr-d2)/1 var(--hr-serif); letter-spacing: -0.025em; font-variation-settings: "opsz" 120, "SOFT" 60; }
-.hr-d3 { font: 420 var(--hr-d3)/1.08 var(--hr-serif); letter-spacing: -0.015em; font-variation-settings: "opsz" 72, "SOFT" 50; }
-.hr-d4 { font: 450 var(--hr-d4)/1.2 var(--hr-serif); letter-spacing: -0.01em; font-variation-settings: "opsz" 36, "SOFT" 50; }
+.hr-d1 { font: 300 var(--hr-d1)/1 var(--hr-serif); letter-spacing: -0.02em; font-variation-settings: "opsz" 144, "SOFT" 0, "WONK" 0; }
+.hr-d2 { font: 300 var(--hr-d2)/1.05 var(--hr-serif); letter-spacing: -0.015em; font-variation-settings: "opsz" 144, "SOFT" 0, "WONK" 0; }
+.hr-d3 { font: 300 var(--hr-d3)/1.1 var(--hr-serif); letter-spacing: -0.01em; font-variation-settings: "opsz" 144, "SOFT" 0, "WONK" 0; }
+.hr-d4 { font: 350 var(--hr-d4)/1.2 var(--hr-serif); letter-spacing: -0.005em; font-variation-settings: "opsz" 72, "SOFT" 0, "WONK" 0; }
 .hr-lede { font-size: var(--hr-body-l); line-height: 1.55; color: var(--hr-ink-2); max-width: 34rem; }
 .hr-caption { font-size: var(--hr-small); color: var(--hr-ink-3); }
-.hr-plate { font: 600 var(--hr-tiny)/1 var(--hr-sans); letter-spacing: 0.16em; text-transform: uppercase; }
+.hr-plate { font: 500 var(--hr-tiny)/1.3 var(--hr-sans); letter-spacing: 0.22em; text-transform: uppercase; color: var(--hr-chai); }
 
 /* Buttons — the enamel plate */
 .hr-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 26px;
-  font: 600 1rem/1 var(--hr-sans); text-decoration: none; border: 1px solid transparent; border-radius: 999px; cursor: pointer;
+  font: 500 0.78rem/1 var(--hr-sans); letter-spacing: 0.18em; text-transform: uppercase;
+  text-decoration: none; border: 1px solid transparent; border-radius: 1px; cursor: pointer;
   white-space: nowrap;
   transition: background var(--hr-t-fast) var(--hr-settle), transform var(--hr-t-fast) var(--hr-settle), color var(--hr-t-fast);
 }
 .hr-btn:active { transform: translateY(1px); }
-.hr-btn-primary { background: var(--hr-enamel); color: #fff; }
+.hr-btn-primary { background: var(--hr-enamel); color: var(--c-night); }
 .hr-btn-primary:hover { background: var(--hr-enamel-press); }
-.hr-btn-quiet { background: transparent; color: var(--hr-ink); border-color: var(--hr-ink); }
-.hr-btn-quiet:hover { background: var(--hr-ink); color: var(--hr-wall); }
-.hr-dark .hr-btn-primary { background: var(--c-white); color: var(--hr-chai); }
-.hr-dark .hr-btn-primary:hover { background: var(--hr-sand); }
-.hr-dark .hr-btn-quiet { color: var(--hr-cream); border-color: var(--hr-cream); }
-.hr-dark .hr-btn-quiet:hover { background: var(--hr-cream); color: var(--hr-ink); }
+.hr-btn-quiet { background: transparent; color: var(--hr-chai); border-color: var(--hr-chai); }
+.hr-btn-quiet:hover { background: var(--hr-chai); color: var(--c-night); }
+.hr-dark .hr-btn-primary { background: var(--hr-enamel); color: var(--c-night); }
+.hr-dark .hr-btn-primary:hover { background: var(--hr-enamel-press); }
+.hr-dark .hr-btn-quiet { color: var(--hr-chai); border-color: var(--hr-chai); }
+.hr-dark .hr-btn-quiet:hover { background: var(--hr-chai); color: var(--c-night); }
 .hr-btn[disabled] { opacity: 0.65; cursor: progress; }
 .hr-btn-sm { min-height: 44px; padding: 0 18px; font-size: 0.9375rem; }
 .hr-link { color: var(--hr-enamel); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
@@ -287,13 +288,13 @@ body {
 .hr-cities-list h2 { margin-bottom: var(--hr-s6); }
 .hr-city-row { display: flex; align-items: baseline; justify-content: space-between; gap: var(--hr-s4); padding: 14px 0; border-top: 1px solid var(--hr-rule); text-decoration: none; color: inherit; }
 .hr-city-row:last-child { border-bottom: 1px solid var(--hr-rule); }
-.hr-city-name { font: 420 clamp(1.6rem, 1.2rem + 1.6vw, 2.4rem)/1.05 var(--hr-serif); transition: color var(--hr-t-fast), transform var(--hr-t-mid) var(--hr-settle); }
+.hr-city-name { font: 300 clamp(1.6rem, 1.2rem + 1.6vw, 2.4rem)/1.05 var(--hr-serif); font-variation-settings: "opsz" 96, "SOFT" 0, "WONK" 0; transition: color var(--hr-t-fast), transform var(--hr-t-mid) var(--hr-settle); }
 .hr-city-tag { font-size: var(--hr-small); color: var(--hr-ink-3); }
 .hr-city-row:hover .hr-city-name, .hr-city-row:focus-visible .hr-city-name { color: var(--hr-chai); transform: translateX(6px); }
 .hr-cities-map { grid-column: 8 / span 5; width: min(100%, 460px); justify-self: center; }
 .hr-cities-map svg { width: 100%; height: auto; }
 .hr-map-ring { fill: var(--hr-marble); stroke: var(--hr-rule); }
-.hr-map-dot { fill: var(--hr-ink); transition: fill var(--hr-t-mid); }
+.hr-map-dot { fill: var(--hr-chai); transition: fill var(--hr-t-mid); }
 .hr-map-glow { fill: var(--hr-chai); opacity: 0; }
 .hr-cities-map text { font: 600 11px var(--hr-sans); fill: var(--hr-ink-2); letter-spacing: 0.04em; }
 /* M4 — "a city lights up": each chapter switches on in turn when the map comes into view. */

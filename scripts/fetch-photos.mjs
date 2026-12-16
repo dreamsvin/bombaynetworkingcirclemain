@@ -54,6 +54,7 @@ const LEGACY = [
   ["mu-panel.webp", "events/masters-union/panel.jpg", 2400],
   ["mu-circle.webp", "events/masters-union/circle.jpg", 2400],
   ["mu-overhead.webp", "events/masters-union/overhead.jpg", 2400],
+  ["mu-library-crowd.webp", "events/masters-union/library-crowd.jpg", 2400],
   ["delhi-session.webp", "events/delhi/session.jpg", 2400],
   ["garden-talk.webp", "events/garden-talk.jpg", 1125],
 ].map(([out, file, width]) => ({ out, src: `local:${file}`, crop: null, width, quality: 88 }));

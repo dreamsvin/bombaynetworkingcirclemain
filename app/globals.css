@@ -30,42 +30,53 @@
   --c-danger: #b3261e;
   --c-danger-light: #ffe2dd;
   --c-success: #2f6b45;
+  /* Club direction (16 Dec 2026): a dark, members'-club site. Espresso grounds from the BNC brown family, and
+     "latte gold" #C9A27A, a light tint of the logo brown #835A33 (same hue), as the accent that reads on them. */
+  --c-night-0: #140c08;
+  --c-night: #1c120c;
+  --c-night-2: #251810;
+  --c-night-3: #2e1f15;
+  --c-gold: #c9a27a;
+  --c-gold-hover: #dbb991;
+  --c-cream: #f3e7da;
+  --c-cream-muted: #d2c3b2;
+  --c-cream-subtle: #ab9a88;
 
-  /* ───────── 2. Semantic — white tone (default) ───────── */
-  --bg: var(--c-paper);
-  --bg-raised: var(--c-sand);
-  --bg-card: var(--c-marble);
-  --bg-overlay: var(--c-sand);
-  --fg: var(--c-ink);
-  --fg-muted: var(--c-ink-muted);
-  --fg-subtle: var(--c-ink-subtle);
-  --accent: var(--c-brown);
-  --accent-hover: var(--c-brown-dark);
-  --accent-press: var(--c-brown-dark);
-  --on-accent: var(--c-white);
-  --accent-text: var(--c-brown);
-  --brand: var(--c-brown);
-  --brand-text: var(--c-brown);
+  /* ───────── 2. Semantic — night tone (default) ───────── */
+  --bg: var(--c-night);
+  --bg-raised: var(--c-night-2);
+  --bg-card: var(--c-night-3);
+  --bg-overlay: var(--c-night-2);
+  --fg: var(--c-cream);
+  --fg-muted: var(--c-cream-muted);
+  --fg-subtle: var(--c-cream-subtle);
+  --accent: var(--c-gold);
+  --accent-hover: var(--c-gold-hover);
+  --accent-press: var(--c-gold-hover);
+  --on-accent: var(--c-night);
+  --accent-text: var(--c-gold);
+  --brand: var(--c-gold);
+  --brand-text: var(--c-gold);
   --support: var(--c-brown);
-  --support-tint: var(--c-blush);
-  --on-support-tint: var(--c-brown);
-  --line: var(--c-line);
-  --line-strong: var(--c-ink);
-  --line-control: var(--c-ink);
-  --focus: var(--c-brown);
-  --danger: var(--c-danger);
-  --success: var(--c-success);
-  --scrim: rgb(31 31 31 / 0.55);
+  --support-tint: rgb(201 162 122 / 0.12);
+  --on-support-tint: var(--c-gold);
+  --line: rgb(201 162 122 / 0.2);
+  --line-strong: rgb(201 162 122 / 0.42);
+  --line-control: #8f7863;
+  --focus: var(--c-gold);
+  --danger: #ff9c8f;
+  --success: #8fcaa4;
+  --scrim: rgb(10 6 4 / 0.7);
   --shadow-e1: none;
-  --shadow-e2: 0 -8px 24px rgb(0 0 0 / 0.18);
-  color-scheme: light;
+  --shadow-e2: 0 -8px 24px rgb(0 0 0 / 0.4);
+  color-scheme: dark;
 }
 
 /* Sand tone. <Section tone="sand">. */
 [data-tone="sand"],
 [data-tone="raised"] {
-  --bg: var(--c-sand);
-  --bg-card: var(--c-paper);
+  --bg: var(--c-night-2);
+  --bg-card: var(--c-night-3);
   background-color: var(--bg);
   color: var(--fg);
 }
@@ -78,6 +89,7 @@
   --on-accent: var(--c-brown);
   --support-tint: rgb(255 255 255 / 0.14);
   --on-support-tint: var(--c-white);
+  --brand: var(--c-white);
   --bg: var(--c-brown);
   --bg-raised: var(--c-brown-dark);
   --fg: var(--c-white);
@@ -96,25 +108,26 @@
 /* Ink tone: footer and the join band. With the finalised palette it is a deep shade of the Primary brown, not
    near-black, so it still separates from the brown bands that sit above the footer. */
 [data-tone="ink"] {
-  --accent: var(--c-white);
-  --accent-hover: var(--c-sand);
-  --accent-press: var(--c-sand);
-  --on-accent: var(--c-brown);
-  --support-tint: rgb(255 255 255 / 0.14);
-  --on-support-tint: var(--c-white);
-  --bg: var(--c-brown-dark);
-  --bg-raised: var(--c-brown-deeper);
-  --bg-card: var(--c-brown-deeper);
-  --fg: var(--c-white);
-  --fg-muted: var(--c-on-brown-muted);
-  --fg-subtle: var(--c-sand);
-  --accent-text: var(--c-white);
-  --brand-text: var(--c-sand);
-  --line: rgb(255 255 255 / 0.3);
-  --line-strong: var(--c-white);
-  --line-control: var(--c-sand);
-  --focus: var(--c-white);
-  --danger: var(--c-danger-light);
+  --bg: var(--c-night-0);
+  --bg-raised: var(--c-night-2);
+  --bg-card: var(--c-night-2);
+  --accent: var(--c-gold);
+  --accent-hover: var(--c-gold-hover);
+  --accent-press: var(--c-gold-hover);
+  --on-accent: var(--c-night);
+  --support-tint: rgb(201 162 122 / 0.12);
+  --on-support-tint: var(--c-gold);
+  --fg: var(--c-cream);
+  --fg-muted: var(--c-cream-muted);
+  --fg-subtle: var(--c-cream-subtle);
+  --accent-text: var(--c-gold);
+  --brand: var(--c-gold);
+  --brand-text: var(--c-gold);
+  --line: rgb(201 162 122 / 0.2);
+  --line-strong: rgb(201 162 122 / 0.42);
+  --line-control: #8f7863;
+  --focus: var(--c-gold);
+  --danger: #ff9c8f;
   color-scheme: dark;
   background-color: var(--bg);
   color: var(--fg);
@@ -124,7 +137,8 @@
 /* ───────── 3. Type — fluid 360 → 1440 ───────── */
   --font-display: var(--font-serif), Georgia, "Times New Roman", serif;
   --font-sans: var(--font-archivo), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  /* Labels are spaced small caps in the sans, not a code face. */
+  --font-mono: var(--font-sans);
   --text-display-2xl: clamp(3.5rem, 1.5rem + 8.9vw, 9.5rem);
   --text-display-xl: clamp(3rem, 1.667rem + 5.926vw, 7rem);
   --text-display-lg: clamp(2.5rem, 1.667rem + 3.704vw, 5rem);
@@ -163,7 +177,10 @@
     scroll-padding-top: calc(var(--nav-height) + 16px);
   }
   body {
-    background: var(--bg);
+    background:
+      radial-gradient(1100px 620px at 85% -8%, rgb(201 162 122 / 0.09), transparent 62%),
+      radial-gradient(900px 700px at -10% 35%, rgb(131 90 51 / 0.14), transparent 60%),
+      var(--bg);
     color: var(--fg);
     font-family: var(--font-sans);
     font-size: var(--text-body);
@@ -176,6 +193,14 @@
   /* The serif ships in one weight; never let the browser fake a bold. */
   .font-display {
     font-synthesis: none;
+    font-weight: 300;
+    font-variation-settings: "opsz" 144, "SOFT" 0, "WONK" 0;
+    letter-spacing: -0.012em;
+  }
+  /* Spaced small caps for every label (was a mono face). */
+  .font-mono {
+    letter-spacing: 0.18em;
+    font-weight: 500;
   }
   em {
     font-style: italic;
@@ -184,8 +209,8 @@
     text-wrap: pretty;
   }
   ::selection {
-    background: var(--c-blush);
-    color: var(--c-ink);
+    background: var(--c-gold);
+    color: var(--c-night);
   }
   /* Visible focus everywhere. 2px ring, offset, high contrast against both tones. */
   :focus-visible {
@@ -251,20 +276,22 @@
 }
 
 /* Photo reveal: a curtain lifts while the image settles. */
+/* The curtain clips the image, not the frame: a clipped frame has no visible area, so the observer would never see it. */
 .js [data-reveal="img"] {
   opacity: 1;
   transform: none;
+}
+.js [data-reveal="img"] img,
+.js [data-reveal="img"] video {
   clip-path: inset(100% 0 0 0);
-  transition: clip-path 1200ms var(--ease-expo) var(--d, 0ms);
-}
-.js [data-reveal="img"] img {
   transform: scale(1.18);
-  transition: transform 1600ms var(--ease-expo) var(--d, 0ms);
+  transition:
+    clip-path 1200ms var(--ease-expo) var(--d, 0ms),
+    transform 1600ms var(--ease-expo) var(--d, 0ms);
 }
-.js [data-reveal="img"].is-in {
+.js [data-reveal="img"].is-in img,
+.js [data-reveal="img"].is-in video {
   clip-path: inset(0 0 0 0);
-}
-.js [data-reveal="img"].is-in img {
   transform: scale(1);
 }
 
@@ -401,7 +428,13 @@ button:hover .nudge,
 
 /* Header hides when scrolling down, returns when scrolling up. */
 .site-header {
-  transition: transform 500ms var(--ease-expo), background-color 300ms var(--ease-out);
+  transition: transform 500ms var(--ease-expo), background-color 400ms var(--ease-out), border-color 400ms var(--ease-out), backdrop-filter 400ms;
+}
+/* At the very top the header is clear, so the full-bleed hero shows through. */
+.site-header[data-top="true"] {
+  background-color: transparent !important;
+  border-color: transparent;
+  backdrop-filter: none;
 }
 .site-header[data-hidden="true"] {
   transform: translateY(-100%);
@@ -418,6 +451,7 @@ button:hover .nudge,
   .js [data-reveal],
   .js [data-reveal="img"],
   .js [data-reveal="img"] img,
+  .js [data-reveal="img"] video,
   .js .split-words .w > span {
     opacity: 1;
     transform: none;

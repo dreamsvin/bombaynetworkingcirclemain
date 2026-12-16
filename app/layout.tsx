@@ -4,6 +4,7 @@ import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import "./house.css";
 import "./network.css";
+import "./club.css";
 import { SITE } from "@/content/site";
 import { Header } from "@/components/site/header";
 import { Footer } from "@/components/site/footer";

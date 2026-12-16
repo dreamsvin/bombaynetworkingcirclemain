@@ -3,7 +3,7 @@ import { cn } from "@/lib/cn";
 
 /**
  * Headline whose words rise from behind a mask, one after another.
- * Wrap a word or phrase in *asterisks* to set it in italic brand brown — the editorial accent.
+ * Wrap a word or phrase in *asterisks* to set it as the accent (italic brand colour by default; `accentClassName` changes it).
  * `onLoad` plays immediately (above the fold); otherwise it plays when scrolled into view.
  * Screen readers get the plain sentence via aria-label; the animated spans are hidden from them.
  */
@@ -14,6 +14,8 @@ export function SplitWords({
   id,
   onLoad = false,
   delay = 0,
+  accentClassName = "italic text-brand-text",
+  style,
 }: {
   text: string;
   as?: ElementType;
@@ -21,6 +23,8 @@ export function SplitWords({
   id?: string;
   onLoad?: boolean;
   delay?: number;
+  accentClassName?: string;
+  style?: React.CSSProperties;
 }) {
   const plain = text.replace(/\*/g, "");
   const parts = text.split(/(\*[^*]+\*)/).filter(Boolean);
@@ -32,7 +36,7 @@ export function SplitWords({
       className={cn("split-words", className)}
       data-reveal={onLoad ? undefined : "words"}
       data-on={onLoad ? "load" : undefined}
-      style={{ "--d": `${delay}ms` } as React.CSSProperties}
+      style={{ ...style, "--d": `${delay}ms` } as React.CSSProperties}
     >
       {parts.map((part, pi) => {
         const em = part.startsWith("*") && part.endsWith("*");
@@ -44,7 +48,7 @@ export function SplitWords({
                 " "
               ) : w ? (
                 <span key={wi} className="w" aria-hidden="true">
-                  <span style={{ "--i": i++ } as React.CSSProperties} className={em ? "italic text-brand-text" : undefined}>
+                  <span style={{ "--i": i++ } as React.CSSProperties} className={em ? accentClassName : undefined}>
                     {w}
                   </span>
                 </span>

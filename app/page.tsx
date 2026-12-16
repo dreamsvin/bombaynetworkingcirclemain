@@ -4,7 +4,8 @@ import type { Metadata } from "next";
 import { CURATION, EXPERIENCES_CTA, HERO, LINKS, ROOM_STEPS, SECONDARY_CTA, SITE, STATS } from "@/content/site";
 import { isLumaEvent } from "@/lib/luma";
 import { TrackedLink } from "@/components/site/tracked-link";
-import { ALL_EVENT_PHOTOS, CASE_VIDEO, EVENT_ALBUMS, PLACED, REAL_ESTATE_HOME, WALL_VIDEOS, type Photo, type Video } from "@/content/photos";
+import { ALL_EVENT_PHOTOS, CASE_VIDEO, EVENT_ALBUMS, PHOTOS, PLACED, REAL_ESTATE_ROOM, WALL_VIDEOS, type Photo, type Video } from "@/content/photos";
+import { Seal } from "@/components/site/logo";
 import { EventVideo } from "@/components/ui/event-video";
 import { getChapters, getPastEvents, getStories, getUpcomingEvents, isPlaceholder } from "@/lib/data";
 import { fmtDate, fmtTime } from "@/lib/format";
@@ -130,109 +131,130 @@ export default async function HomePage() {
     flagship: c.is_flagship,
   }));
   const [membersStat, citiesStat, eventsStat] = STATS.items;
+  /** Ecosystem tiles: one photo each, none repeated elsewhere on this page. */
+  const tilePhotos: Photo[] = [REAL_ESTATE_ROOM.roomSeated, PHOTOS.mastersCircle, PHOTOS.mastersOverhead, PHOTOS.delhiSession, PHOTOS.gardenTalk];
+  const gallery: Photo[] = [REAL_ESTATE_ROOM.speakers, REAL_ESTATE_ROOM.groupSeven, REAL_ESTATE_ROOM.conversation, REAL_ESTATE_ROOM.guestsFourB];
 
   return (
     <>
       <JsonLd data={orgJsonLd()} />
 
-      {/* ───── 1. Hero ───── */}
-      <section className="hr-hero2" aria-labelledby="hero-title">
-        <div className="hr-wrap hr-hero2-grid">
-          <div className="hr-hero2-copy">
-            <p className="hr-name">Bombay Networking Circle</p>
+      {/* ───── 1. Hero: full-bleed photo ───── */}
+      <section className="fc-hero" aria-labelledby="hero-title">
+        <div className="fc-hero-media">
+          <Image src={PLACED.homeHero.src} alt={PLACED.homeHero.alt} fill priority sizes="(max-width: 640px) 300vw, (max-width: 1020px) 170vw, 100vw" />
+        </div>
+        <div className="hr-wrap fc-hero-inner">
+          <div>
+            <span className="fc-label" style={{ marginBottom: 22 }}>
+              Bombay Networking Circle
+            </span>
             <h1 id="hero-title">
-              The right rooms change everything.<span className="hr-second">The right people make it happen.</span>
+              The right rooms change everything.<span className="fc-gold">The right people make it happen.</span>
             </h1>
-            <p className="hr-lede">{HERO.sub}</p>
-            <div className="hr-ctas">
-              <PrimaryCta size="lg" placement="home-hero" className="hr-btn hr-btn-primary" />
-              <Link href={SECONDARY_CTA.href} className="hr-btn hr-btn-quiet">
-                {SECONDARY_CTA.label}
-              </Link>
-            </div>
-            <div className="hr-stats">
+            <div className="fc-hero-stats">
               {[membersStat, citiesStat, eventsStat].map((s) => (
                 <div key={s.label}>
                   <b>{s.value}</b>
                   <span>{s.label === "events held" ? "experiences hosted" : s.label}</span>
                 </div>
               ))}
-              <small>As of {STATS.asOf}. Joining is free; experiences are paid.</small>
             </div>
           </div>
-          <div className="hr-hero2-visual">
-            <div className="hr-photo hr-hp-main">
-              <Image src={PLACED.homeHero.src} alt={PLACED.homeHero.alt} fill priority sizes="(max-width: 900px) 90vw, 46vw" />
+          <div className="fc-hero-aside">
+            <p>{HERO.sub}</p>
+            <div className="fc-ctas">
+              <PrimaryCta size="lg" placement="home-hero" className="hr-btn hr-btn-primary" />
+              <Link href={SECONDARY_CTA.href} className="hr-btn hr-btn-quiet">
+                {SECONDARY_CTA.label}
+              </Link>
             </div>
-            <div className="hr-photo hr-hp-side">
-              <Image src={PLACED.homeHeroSide.src} alt={PLACED.homeHeroSide.alt} fill sizes="(max-width: 900px) 40vw, 20vw" />
-            </div>
-            <p className="hr-hp-note">
-              <b>Inside a BNC room</b>
-              One theme. The right people. A conversation that keeps going after.
-            </p>
+            <small className="fc-small">As of {STATS.asOf}. Joining is free; experiences are paid.</small>
           </div>
         </div>
       </section>
 
-      {/* ───── 2. What is BNC? ───── */}
-      <section className="hr-section-tight" aria-labelledby="what-title">
-        <div className="hr-wrap hr-what-grid">
-          <h2 id="what-title" className="hr-d2">
-            More than being in the room.
-          </h2>
-          <div className="hr-what-body">
-            <p>{HERO.lede.replace("meaningful relationships", "the right relationships")}</p>
-            <p className="hr-pull">
-              Your network should not be limited to who you already know. It should introduce you to perspectives, people and possibilities you haven&rsquo;t encountered yet.
+      {/* ───── 2. What is BNC ───── */}
+      <section className="fc-what fc-section" aria-labelledby="what-title">
+        <div className="fc-what-media">
+          <Image src={PHOTOS.mastersGroup.src} alt="" fill sizes="100vw" />
+        </div>
+        <div className="hr-wrap">
+          <div className="fc-what-body">
+            <span className="fc-label">What is BNC</span>
+            <h2 id="what-title" className="fc-h3">
+              More than being <span className="fc-gold">in the room.</span>
+            </h2>
+            <p className="fc-what-text">
+              Bombay Networking Circle is a growing network of people who believe <span className="fc-gold">the right relationships</span> can change what you build next.
             </p>
           </div>
+        </div>
+      </section>
+      <section className="fc-section-tight" aria-label="What we believe">
+        <div className="hr-wrap">
+          <p className="fc-statement fc-center">
+            <span className="fc-gold">Your network should not be limited to who you already know.</span> It should introduce you to perspectives, people and possibilities you haven&rsquo;t encountered yet.
+          </p>
         </div>
       </section>
 
       {/* ───── 3. Who is BNC for? ───── */}
-      <section className="hr-section hr-for hr-dark" aria-labelledby="for-title">
-        <div className="hr-wrap hr-for-grid">
-          <div className="hr-for-head">
-            <h2 id="for-title" className="hr-d2">
-              For people building what&rsquo;s next.
+      <section className="fc-section" aria-labelledby="for-title">
+        <div className="hr-wrap">
+          <div className="fc-center" style={{ maxWidth: "52rem" }}>
+            <span className="fc-label">Who it&rsquo;s for</span>
+            <h2 id="for-title" className="fc-h2" style={{ marginTop: 18 }}>
+              For people building <span className="fc-gold">what&rsquo;s next.</span>
             </h2>
-            <p className="hr-lede" style={{ color: "inherit" }}>
+            <p className="fc-lede fc-center" style={{ marginTop: 22 }}>
               You&rsquo;re welcome here because you have something meaningful to contribute, and you&rsquo;re interested in building relationships that last.
             </p>
           </div>
-          <ul className="hr-for-list">
+          <div className="fc-figures">
+            {STATS.items.map((s) => (
+              <div key={s.label}>
+                <b>{s.value}</b>
+                <span>{s.label === "events held" ? "experiences hosted" : s.label}</span>
+              </div>
+            ))}
+          </div>
+          <ul className="fc-audiences">
             {AUDIENCES.map((a) => (
               <li key={a.title}>
                 <h3>{a.title}</h3>
+                <p>{a.body}</p>
               </li>
             ))}
           </ul>
         </div>
       </section>
 
-      {/* ───── 4. Experiences: the next events, straight from Luma ───── */}
-      <section className="hr-section hr-people" aria-labelledby="xp-title">
+      {/* ───── 4. Experiences, straight from Luma ───── */}
+      <section className="fc-section" aria-labelledby="xp-title">
         <div className="hr-wrap">
-          <div className="hr-head-row">
-            <h2 id="xp-title" className="hr-d2">
-              Find your next BNC experience.
-            </h2>
-            <span style={{ display: "flex", flexWrap: "wrap", gap: 24 }}>
-              <Link href="/rooms" className="hr-link">
+          <div className="fc-head">
+            <div>
+              <span className="fc-label">Experiences</span>
+              <h2 id="xp-title" className="fc-h2">
+                Find your next <span className="fc-gold">BNC experience.</span>
+              </h2>
+            </div>
+            <span style={{ display: "flex", flexWrap: "wrap", gap: 28 }}>
+              <Link href="/rooms" className="fc-link">
                 All experiences
               </Link>
-              <TrackedLink href={LINKS.lumaCalendar} event="rsvp_click" props={{ source: "home-luma-calendar" }} newTab className="hr-link">
+              <TrackedLink href={LINKS.lumaCalendar} event="rsvp_click" props={{ source: "home-luma-calendar" }} newTab className="fc-link">
                 Our Luma calendar<span className="sr-only"> (opens in a new tab)</span>
               </TrackedLink>
             </span>
           </div>
-          <div className="hr-xp-grid">
+          <div className="fc-cards">
             {upcoming.length ? (
               upcoming.map((r) => (
-                <Link key={r.id} href={`/rooms/${r.slug}`} className="hr-xp">
-                  <div className="hr-xp-top">
-                    <span className="hr-xp-theme">{r.theme ?? r.chapter.city}</span>
+                <Link key={r.id} href={`/rooms/${r.slug}`} className="fc-card">
+                  <div className="fc-card-top">
+                    <span className="fc-label">{r.theme ?? r.chapter.city}</span>
                     <h3>{r.title}</h3>
                   </div>
                   <dl>
@@ -246,12 +268,6 @@ export default async function HomePage() {
                         <dd>{r.who_attends}</dd>
                       </div>
                     )}
-                    {r.summary && (
-                      <div>
-                        <dt>Expect</dt>
-                        <dd>{r.summary}</dd>
-                      </div>
-                    )}
                     <div>
                       <dt>When</dt>
                       <dd>
@@ -260,32 +276,30 @@ export default async function HomePage() {
                       </dd>
                     </div>
                   </dl>
-                  <div className="hr-xp-foot">
-                    <span className="hr-caption">{r.capacity ? `${r.capacity} seats` : "Limited seats"}</span>
+                  <div className="fc-card-foot">
+                    <span className="fc-small">{r.capacity ? `${r.capacity} seats` : "Limited seats"}</span>
                     <b>{isLumaEvent(r) ? "RSVP on Luma" : r.price_inr != null ? `₹${r.price_inr.toLocaleString("en-IN")}` : "Price on invite"}</b>
                   </div>
                 </Link>
               ))
             ) : (
-              <div className="hr-xp-empty">
+              <div className="fc-empty">
                 <b>The next experiences are being planned.</b>
-                <p className="hr-caption">New experiences go to members first. Request access, or leave your email below, and you&rsquo;ll hear when your city has one.</p>
+                <p className="fc-small">New experiences go to members first. Request access, or leave your email below, and you&rsquo;ll hear when your city has one.</p>
               </div>
             )}
           </div>
           {recent.length > 0 && (
             <>
-              <h3 className="hr-plate" style={{ color: "var(--hr-chai)", margin: "48px 0 20px" }}>
-                Recently held
-              </h3>
-              <div className="hr-xp-grid">
+              <h3 className="fc-label fc-subhead">Recently held</h3>
+              <div className="fc-cards">
                 {recent.map(({ e, held }) => {
                   const people = held.speakers?.filter((sp) => sp.name !== "Isha Ostwal") ?? [];
                   return (
-                    <Link key={e.id} href={`/rooms/${e.slug}`} className="hr-xp">
-                      <div className="hr-xp-top">
-                        <span className="hr-xp-theme">{held.feature ?? e.theme ?? e.chapter.city}</span>
-                        <h4 style={{ font: "450 var(--hr-d4)/1.2 var(--hr-serif)" }}>{e.title}</h4>
+                    <Link key={e.id} href={`/rooms/${e.slug}`} className="fc-card">
+                      <div className="fc-card-top">
+                        <span className="fc-label">{held.feature ?? e.theme ?? e.chapter.city}</span>
+                        <h4>{e.title}</h4>
                       </div>
                       <dl>
                         <div>
@@ -307,8 +321,8 @@ export default async function HomePage() {
                           </div>
                         )}
                       </dl>
-                      <div className="hr-xp-foot">
-                        <span className="hr-caption">{held.guests ? `${held.guests} guests` : "Held"}</span>
+                      <div className="fc-card-foot">
+                        <span className="fc-small">{held.guests ? `${held.guests} guests` : "Held"}</span>
                         <b>See the room</b>
                       </div>
                     </Link>
@@ -321,44 +335,44 @@ export default async function HomePage() {
       </section>
 
       {/* ───── Real Estate Room, Mumbai Edition: a photo story ───── */}
-      <section className="hr-section-tight" aria-labelledby="re-title">
+      <section className="fc-section-tight" aria-labelledby="re-title">
         <div className="hr-wrap">
-          <div className="hr-head-row" style={{ marginBottom: 32 }}>
+          <div className="fc-head">
             <div>
-              <span className="hr-plate" style={{ color: "var(--hr-chai)", display: "block", marginBottom: 12 }}>
-                Real Estate Room · Mumbai Edition
-              </span>
-              <h2 id="re-title" className="hr-d2">
-                Inside the room.
+              <span className="fc-label">Real Estate Room · Mumbai Edition</span>
+              <h2 id="re-title" className="fc-h2">
+                Inside <span className="fc-gold">the room.</span>
               </h2>
+              <p className="fc-small" style={{ marginTop: 14 }}>
+                6 Oct 2026 · Lower Parel, Mumbai · 40 developers, investors and founders around one table.
+              </p>
             </div>
-            <Link href={reHref} className="hr-link">
+            <Link href={reHref} className="fc-link">
               See the full album
             </Link>
           </div>
-          <div className="hr-re-mosaic">
-            {REAL_ESTATE_HOME.map((p, i) => (
-              <figure key={p.src} className="hr-photo">
-                <Image src={p.src} alt={p.alt} fill sizes={i === 0 ? "(max-width: 900px) 100vw, 60vw" : "(max-width: 900px) 50vw, 25vw"} />
+          <div className="fc-gallery">
+            {gallery.map((p, i) => (
+              <figure key={p.src} className="fc-photo">
+                <Image src={p.src} alt={p.alt} fill sizes={i === 0 ? "(max-width: 640px) 100vw, 45vw" : "(max-width: 640px) 50vw, 25vw"} />
               </figure>
             ))}
           </div>
-          <p className="hr-caption" style={{ marginTop: 16 }}>
-            6 Oct 2026 · Lower Parel, Mumbai · 40 developers, investors and founders around one table.
-          </p>
         </div>
       </section>
 
-      {/* ───── 5. Photo wall: from past rooms ───── */}
-      <section className="hr-section" aria-labelledby="wall-title">
+      {/* ───── 5. From past rooms: video wall ───── */}
+      <section className="fc-section" aria-labelledby="wall-title">
         <div className="hr-wrap">
-          <div className="hr-head-row" style={{ marginBottom: 32 }}>
-            <h2 id="wall-title" className="hr-d3">From past rooms.</h2>
-            <p className="hr-caption">
+          <div className="fc-head">
+            <h2 id="wall-title" className="fc-h2">
+              From <span className="fc-gold">past rooms.</span>
+            </h2>
+            <p className="fc-small">
               {eventsStat.value} experiences hosted as of {STATS.asOf}.
             </p>
           </div>
-          <div className="hr-wall-grid">
+          <div className="fc-wall">
             {/* Videos and photos alternate (clip, photo, clip, …) until both run out. */}
             {Array.from({ length: Math.max(WALL_VIDEOS.length, ALL_EVENT_PHOTOS.length) }, (_, i): WallItem[] => [
               ...(WALL_VIDEOS[i] ? [{ video: WALL_VIDEOS[i] }] : []),
@@ -366,61 +380,67 @@ export default async function HomePage() {
             ])
               .flat()
               .map((item) =>
-              "video" in item ? (
-                <figure key={item.video.src} className="hr-photo">
-                  <EventVideo video={item.video} />
-                </figure>
-              ) : (
-                <figure key={item.photo.src} className="hr-photo">
-                  <Image src={item.photo.src} alt={item.photo.alt} width={item.photo.width} height={item.photo.height} sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 25vw" />
-                </figure>
-              ),
-            )}
+                "video" in item ? (
+                  <figure key={item.video.src} className="fc-photo">
+                    <EventVideo video={item.video} />
+                  </figure>
+                ) : (
+                  <figure key={item.photo.src} className="fc-photo">
+                    <Image src={item.photo.src} alt={item.photo.alt} fill sizes="(max-width: 1020px) 50vw, 25vw" />
+                  </figure>
+                ),
+              )}
           </div>
         </div>
       </section>
 
-      {/* ───── 6. The BNC ecosystem ───── */}
-      <section className="hr-section" aria-labelledby="eco-title">
-        <div className="hr-wrap hr-eco-grid">
-          <div className="hr-eco-head">
-            <span className="hr-plate">The BNC ecosystem</span>
-            <h2 id="eco-title" className="hr-d2">
-              One network. Many ways to experience it.
-            </h2>
-            <div className="hr-photo hr-eco-photo">
-              <Image src={PLACED.homeEcosystem.src} alt={PLACED.homeEcosystem.alt} fill sizes="(max-width: 900px) 70vw, 30vw" />
+      {/* ───── 6. The BNC ecosystem: photo tiles ───── */}
+      <section className="fc-section" aria-labelledby="eco-title">
+        <div className="hr-wrap">
+          <div className="fc-head">
+            <div>
+              <span className="fc-label">The BNC ecosystem</span>
+              <h2 id="eco-title" className="fc-h2">
+                One network. <span className="fc-gold">Many ways to experience it.</span>
+              </h2>
             </div>
           </div>
-          <ol className="hr-eco-list">
-            {ECOSYSTEM.map((e) => (
-              <li key={e.title}>
-                <div>
-                  <h3>{e.title}</h3>
-                </div>
+          <ul className="fc-tiles">
+            {ECOSYSTEM.map((e, i) => (
+              <li key={e.title} className="fc-tile">
+                <figure style={{ margin: 0 }}>
+                  <Image src={tilePhotos[i].src} alt={tilePhotos[i].alt} fill sizes={i < 3 ? "(max-width: 640px) 100vw, (max-width: 1020px) 50vw, 33vw" : "(max-width: 640px) 100vw, 50vw"} />
+                  <figcaption>
+                    <h3>{e.title}</h3>
+                    <p>{e.body}</p>
+                  </figcaption>
+                </figure>
               </li>
             ))}
-          </ol>
+          </ul>
         </div>
       </section>
 
       {/* ───── 7. What happens when people connect? ───── */}
-      <section className="hr-section" aria-labelledby="stories-title">
+      <section className="fc-section" aria-labelledby="stories-title">
         <div className="hr-wrap">
-          <div className="hr-head-row">
-            <h2 id="stories-title" className="hr-d2" style={{ maxWidth: "18ch" }}>
-              The value of a connection is what happens next.
-            </h2>
-            <Link href="/stories" className="hr-link">
+          <div className="fc-head">
+            <div>
+              <span className="fc-label">Member stories</span>
+              <h2 id="stories-title" className="fc-h2" style={{ maxWidth: "20ch" }}>
+                The value of a connection is <span className="fc-gold">what happens next.</span>
+              </h2>
+            </div>
+            <Link href="/stories" className="fc-link">
               All stories
             </Link>
           </div>
-          <div className="hr-stories">
+          <div className="fc-quotes">
             {realStories.length
               ? realStories.map((s) => (
-                  <article key={s.id} className="hr-story-card">
-                    <span className="hr-plate">Member story</span>
-                    <h3 className="hr-d4">
+                  <article key={s.id} className="fc-quote">
+                    <span className="fc-label">Member story</span>
+                    <h3 className="fc-h3">
                       <Link href={`/stories/${s.slug}`}>{s.headline}</Link>
                     </h3>
                     <dl>
@@ -440,16 +460,20 @@ export default async function HomePage() {
                   </article>
                 ))
               : STORY_FORMATS.map((s) => (
-                  <article key={s.kind} className="hr-story-card">
-                    <span className="hr-plate">Story format</span>
-                    <h3 className="hr-d4">{s.kind}</h3>
-                    <p className="hr-caption" style={{ marginTop: 12 }}>{s.next}</p>
+                  <article key={s.kind} className="fc-quote">
+                    <span className="fc-label">Story format</span>
+                    <h3 className="fc-h3">{s.kind}</h3>
+                    <p className="fc-small">{s.next}</p>
                   </article>
                 ))}
           </div>
           {!realStories.length && (
-            <p className="hr-caption" style={{ marginTop: 32 }}>
-              We&rsquo;re collecting verified member stories in these three shapes. Have one? <Link href="/contact" className="hr-link">Tell us</Link>.
+            <p className="fc-small" style={{ marginTop: 28 }}>
+              We&rsquo;re collecting verified member stories in these three shapes. Have one?{" "}
+              <Link href="/contact" className="fc-gold" style={{ textDecoration: "underline", textUnderlineOffset: 4 }}>
+                Tell us
+              </Link>
+              .
             </p>
           )}
         </div>
@@ -463,76 +487,79 @@ export default async function HomePage() {
       </section>
 
       {/* ───── 9. What are curated rooms? ───── */}
-      <section id="curated-rooms" className="hr-section hr-curated" aria-labelledby="curated-title">
+      <section id="curated-rooms" className="fc-section" aria-labelledby="curated-title">
         <div className="hr-wrap">
-          <div className="hr-curated-head">
-            <h2 id="curated-title" className="hr-d2">
-              Not every room is the right room.
-            </h2>
+          <div className="fc-culture">
             <div>
-              <p className="hr-lede">Every BNC room begins with an intention. A theme. A conversation. A group of people who can bring different perspectives to the same table.</p>
+              <span className="fc-label">Curated rooms</span>
+              <h2 id="curated-title" className="fc-h2" style={{ marginTop: 18 }}>
+                Not every room is <span className="fc-gold">the right room.</span>
+              </h2>
+              <p className="fc-lede" style={{ marginTop: 22 }}>
+                Every BNC room begins with an intention. A theme. A conversation. A group of people who can bring different perspectives to the same table.
+              </p>
+              <ol className="fc-steps">
+                {CURATION.map((c, i) => (
+                  <li key={c.title}>
+                    <span className="n" aria-hidden="true">
+                      {i + 1}
+                    </span>
+                    <h3>{c.title}</h3>
+                    <p>{c.body}</p>
+                  </li>
+                ))}
+              </ol>
             </div>
-          </div>
-          <ol className="hr-steps">
-            {CURATION.map((c, i) => (
-              <li key={c.title}>
-                <span className="hr-num" aria-hidden="true">
-                  {i + 1}
-                </span>
-                <h3>{c.title}</h3>
-                <p>{c.body}</p>
-              </li>
-            ))}
-          </ol>
-          <article className="hr-case" aria-labelledby="case-title">
-            <div className="hr-case-photos">
-              <div className="hr-photo">
+            <div className="fc-film">
+              <div className="fc-photo">
                 <EventVideo video={CASE_VIDEO} />
               </div>
-              <div className="hr-photo">
-                <Image src={PLACED.homeCaseSide.src} alt={PLACED.homeCaseSide.alt} fill sizes="(max-width: 900px) 40vw, 18vw" />
-              </div>
             </div>
-            <div className="hr-case-info">
-              <span className="hr-plate">{room ? `A real BNC room · ${room.chapter.city}` : "Anatomy of a BNC room"}</span>
-              <h3 id="case-title" className="hr-d3">
+          </div>
+          <article className="fc-case" aria-labelledby="case-title">
+            <div>
+              <span className="fc-label">{room ? `A real BNC room · ${room.chapter.city}` : "Anatomy of a BNC room"}</span>
+              <h3 id="case-title" className="fc-h3">
                 {room ? room.title : "How a room comes together"}
               </h3>
-              <dl>
-                <div>
-                  <dt>The theme</dt>
-                  <dd>{room ? (room.theme ?? room.title) : "One theme per room, set before anyone is invited, so everyone arrives for the same conversation."}</dd>
-                </div>
-                <div>
-                  <dt>How it was structured</dt>
-                  <dd>{ROOM_STEPS.map((s) => s.title).join(" → ")}.</dd>
-                </div>
-                <div>
-                  <dt>What happened after</dt>
-                  <dd>{CURATION[3].detail}</dd>
-                </div>
-              </dl>
             </div>
+            <dl>
+              <div>
+                <dt>The theme</dt>
+                <dd>{room ? (room.theme ?? room.title) : "One theme per room, set before anyone is invited, so everyone arrives for the same conversation."}</dd>
+              </div>
+              <div>
+                <dt>How it was structured</dt>
+                <dd>{ROOM_STEPS.map((s) => s.title).join(" → ")}.</dd>
+              </div>
+              <div>
+                <dt>What happened after</dt>
+                <dd>{CURATION[3].detail}</dd>
+              </div>
+            </dl>
           </article>
         </div>
       </section>
 
       {/* ───── 10. How to become part of BNC ───── */}
-      <section className="hr-section hr-join hr-dark" data-tone="ink" aria-labelledby="join-title">
-        <div className="hr-wrap hr-join-grid">
-          <div className="hr-join-copy">
-            <h2 id="join-title" className="hr-d2">
-              Find your place in the circle.
+      <section className="fc-section" data-tone="ink" aria-labelledby="join-title">
+        <div className="hr-wrap fc-join">
+          <div>
+            <span className="fc-label">Request access</span>
+            <h2 id="join-title" className="fc-h2" style={{ marginTop: 18 }}>
+              Find your place <span className="fc-gold">in the circle.</span>
             </h2>
-            <p>Tell us what you&rsquo;re building. We&rsquo;ll match you to the rooms that fit.</p>
-            <div className="hr-ctas">
+            <p className="fc-lede" style={{ marginTop: 22 }}>
+              Tell us what you&rsquo;re building. We&rsquo;ll match you to the rooms that fit.
+            </p>
+            <div className="fc-ctas" style={{ marginTop: 32 }}>
               <PrimaryCta size="lg" placement="home-join" className="hr-btn hr-btn-primary" />
               <Link href={EXPERIENCES_CTA.href} className="hr-btn hr-btn-quiet">
                 {EXPERIENCES_CTA.label}
               </Link>
             </div>
           </div>
-          <ol className="hr-join-steps">
+          <ol className="fc-join-steps">
             <li>
               <div>
                 <b>Tell us about yourself</b>
@@ -552,49 +579,52 @@ export default async function HomePage() {
               </div>
             </li>
           </ol>
-          <div className="hr-join-stay">
+          <div className="fc-join-stay">
             <SubscribeForm variant="city" source="home" id="home-stay" label="Not ready yet? Stay connected: get new experiences in your city by email." />
           </div>
         </div>
       </section>
 
       {/* ───── 11. Why BNC exists ───── */}
-      <section className="hr-founder" aria-labelledby="why-title">
-        <div className="hr-wrap hr-founder-grid">
-          <div className="hr-photo">
-            <Image src={PLACED.homeWhy.src} alt={PLACED.homeWhy.alt} fill sizes="(max-width: 900px) 70vw, 30vw" />
-          </div>
-          <div className="hr-founder-text">
-            <h2 id="why-title" className="hr-d2">
-              Because growth doesn&rsquo;t happen in isolation.
+      <section className="fc-section" aria-labelledby="why-title">
+        <div className="hr-wrap fc-why">
+          <div className="fc-why-text">
+            <span className="fc-label">Why BNC exists</span>
+            <h2 id="why-title" className="fc-h2" style={{ margin: "18px 0 26px" }}>
+              Because growth doesn&rsquo;t happen <span className="fc-gold">in isolation.</span>
             </h2>
-            <div className="hr-why-body">
-              <p>We started BNC with a simple belief. The people you meet can influence the things you build, the opportunities you discover and the way you see the world.</p>
-              <p>But meaningful relationships don&rsquo;t happen by accident. They happen when the right people come together with the right intention.</p>
-              <p>BNC exists to create more of those moments, across cities, industries and experiences.</p>
-            </div>
-            <p className="hr-founder-cite">
+            <p className="fc-lede">We started BNC with a simple belief. The people you meet can influence the things you build, the opportunities you discover and the way you see the world.</p>
+            <p className="fc-lede">But meaningful relationships don&rsquo;t happen by accident. They happen when the right people come together with the right intention.</p>
+            <p className="fc-lede">BNC exists to create more of those moments, across cities, industries and experiences.</p>
+            <p className="fc-cite">
               <b>Isha Vijay Ostwal</b>
               <span>Founder, {SITE.name} · National Convenor, JIIF (JITO Apex) · Global Shaper, World Economic Forum</span>
             </p>
+          </div>
+          <div className="fc-photo fc-torn">
+            <Image src={PLACED.homeWhy.src} alt={PLACED.homeWhy.alt} fill sizes="(max-width: 1020px) 100vw, 45vw" />
           </div>
         </div>
       </section>
 
       {/* ───── 12. FAQ ───── */}
-      <section className="hr-faq" aria-labelledby="faq-title">
-        <div className="hr-wrap hr-faq-grid">
+      <section className="fc-section" aria-labelledby="faq-title">
+        <div className="hr-wrap fc-faq">
           <div>
-            <h2 id="faq-title" className="hr-d2">
-              Questions people ask.
+            <span className="fc-label">FAQ</span>
+            <h2 id="faq-title" className="fc-h2" style={{ marginTop: 18 }}>
+              Questions <span className="fc-gold">people ask.</span>
             </h2>
-            <p style={{ marginTop: 24 }}>
-              <Link href="/faq" className="hr-link">
+            <p className="fc-small" style={{ marginTop: 18 }}>
+              Quick answers on who BNC is for, how to join and what experiences cost.
+            </p>
+            <p style={{ marginTop: 28 }}>
+              <Link href="/faq" className="fc-link">
                 All questions
               </Link>
             </p>
           </div>
-          <div className="hr-faq-list">
+          <div className="fc-faq-list">
             {FAQS.map((f) => (
               <details key={f.q}>
                 <summary>{f.q}</summary>
@@ -612,15 +642,18 @@ export default async function HomePage() {
         }}
       />
 
-      {/* ───── 13. Final CTA ───── */}
-      <section className="hr-final" aria-labelledby="final-title">
+      {/* ───── 13. Final CTA: the application card ───── */}
+      <section className="fc-section-tight" aria-labelledby="final-title" style={{ paddingTop: 0 }}>
         <div className="hr-wrap">
-          <h2 id="final-title" className="hr-d1">
-            A network worth being part of.
-          </h2>
-          <p className="hr-lede">The right rooms change everything. The right people make it happen.</p>
-          <div className="hr-ctas">
-            <PrimaryCta size="lg" placement="home-closing" className="hr-btn hr-btn-primary" />
+          <div className="fc-apply">
+            <Seal />
+            <h2 id="final-title" className="fc-h2">
+              A network <span className="fc-gold">worth being part of.</span>
+            </h2>
+            <p className="fc-lede">The right rooms change everything. The right people make it happen.</p>
+            <div className="fc-ctas">
+              <PrimaryCta size="lg" placement="home-closing" className="hr-btn hr-btn-primary" />
+            </div>
           </div>
         </div>
       </section>

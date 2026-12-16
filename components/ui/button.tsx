@@ -3,24 +3,24 @@ import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
 /**
- * One primary style across the site: the Primary brown pill (white on brown bands) ("Request access").
- * Secondary is a 1px ink outline pill ("Explore BNC"); ghost is a text link. Never put two primaries side by side.
+ * Club style: square buttons in spaced capitals. Primary is latte gold with espresso text (white on brown bands)
+ * ("Request access"). Secondary is a 1px gold outline ("Explore BNC"); ghost is a text link. Never put two primaries side by side.
  */
 export type ButtonVariant = "primary" | "secondary" | "ghost";
 export type ButtonSize = "md" | "lg";
 
 const base =
-  "inline-flex min-h-12 items-center justify-center gap-3 rounded-full font-semibold whitespace-nowrap transition-colors duration-base ease-out disabled:cursor-not-allowed disabled:opacity-60";
+  "inline-flex min-h-12 items-center justify-center gap-3 rounded-none font-medium uppercase tracking-[0.18em] whitespace-nowrap transition-colors duration-base ease-out disabled:cursor-not-allowed disabled:opacity-60";
 
 const variants: Record<ButtonVariant, string> = {
   primary: "border-2 border-accent bg-accent text-on-accent hover:border-accent-hover hover:bg-accent-hover active:bg-accent-press",
-  secondary: "border-2 border-line-strong text-fg hover:bg-fg hover:text-bg",
+  secondary: "border-2 border-accent text-accent-text hover:bg-accent hover:text-on-accent",
   ghost: "text-fg underline decoration-line-strong underline-offset-4 hover:decoration-fg px-1",
 };
 
 const sizes: Record<ButtonSize, string> = {
-  md: "px-6 text-body-sm",
-  lg: "px-8 text-body",
+  md: "px-5 text-[0.72rem]",
+  lg: "px-8 text-[0.78rem]",
 };
 
 export function buttonClass(variant: ButtonVariant = "primary", size: ButtonSize = "md", className?: string) {

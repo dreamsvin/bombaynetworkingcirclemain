@@ -27,7 +27,7 @@
 /* ───── 1. Hero ───── */
 .fc-hero { position: relative; margin-top: calc(-1 * var(--nav-height)); min-height: min(100svh, 1000px); display: flex; align-items: flex-end; overflow: hidden; isolation: isolate; }
 .fc-hero-media { position: absolute; inset: 0; z-index: -1; }
-.fc-hero-media img { object-fit: cover; object-position: 50% 60%; }
+.fc-hero-media img { object-fit: cover; object-position: 50% 60%; filter: saturate(0.72) sepia(0.16); }
 .fc-hero-media::after { content: ""; position: absolute; inset: 0;
   background:
     linear-gradient(180deg, rgb(20 12 8 / 0.7) 0%, rgb(20 12 8 / 0.15) 30%, rgb(20 12 8 / 0.35) 55%, rgb(20 12 8 / 0.94) 100%),
@@ -39,6 +39,7 @@
 .fc-hero-stats .fc-label { width: 100%; color: var(--c-cream-muted); }
 .fc-hero-stats b { display: block; font: 300 clamp(1.8rem, 1.4rem + 1.2vw, 2.6rem)/1 var(--font-display); color: var(--c-gold); font-variation-settings: "opsz" 144, "SOFT" 0; }
 .fc-hero-stats span { font-size: 0.8rem; color: var(--c-cream-muted); }
+.fc-hero-stats b span, .fc-figures b span { font: inherit; color: inherit; margin: 0; display: inline; }
 .fc-hero-aside { justify-self: end; max-width: 24rem; display: grid; gap: 22px; }
 .fc-hero-aside p { color: var(--c-cream); font-size: 0.98rem; line-height: 1.6; }
 .fc-ctas { display: flex; flex-wrap: wrap; gap: 12px; }
@@ -195,6 +196,83 @@ a.fc-card:hover { border-color: rgb(201 162 122 / 0.6); background: rgb(201 162 
   .fc-case dl div { grid-template-columns: 1fr; gap: 4px; }
   .fc-faq-list details p { padding-right: 0; }
 }
+
+
+/* ═════════════════════════════════ Effects ═════════════════════════════════
+   All progressive: content is visible without JS, and prefers-reduced-motion turns every one of them off. */
+
+/* Hero: the photo settles from a slow zoom, then keeps breathing. */
+.js .fc-hero-media img { animation: fc-kenburns 2600ms var(--ease-expo) both, fc-breathe 26s ease-in-out 2600ms infinite alternate; }
+@keyframes fc-kenburns { from { transform: scale(1.14); filter: brightness(0.4) saturate(0.72) sepia(0.16); } to { transform: scale(1.02); filter: saturate(0.72) sepia(0.16); } }
+@keyframes fc-breathe { from { transform: scale(1.02) translate3d(0, 0, 0); } to { transform: scale(1.08) translate3d(-1.2%, -1%, 0); } }
+
+/* Headline lines rise out of a mask, one after the other. */
+.fc-line { display: block; overflow: hidden; padding-bottom: 0.06em; margin-bottom: -0.06em; }
+.fc-line > span { display: block; }
+.js .fc-line > span { animation: fc-rise 1300ms var(--ease-expo) both; animation-delay: var(--d, 200ms); }
+@keyframes fc-rise { from { transform: translateY(105%); } to { transform: none; } }
+
+/* Light beams drifting across the hero and the "what is" band, like sun through blinds. */
+.fc-beams { position: absolute; inset: -20% -10%; pointer-events: none; z-index: 0; opacity: 0.55; mix-blend-mode: soft-light;
+  background: repeating-linear-gradient(115deg, transparent 0 140px, rgb(255 226 190 / 0.18) 140px 190px, transparent 190px 330px);
+  -webkit-mask-image: radial-gradient(70% 60% at 70% 30%, #000, transparent 75%); mask-image: radial-gradient(70% 60% at 70% 30%, #000, transparent 75%);
+  animation: fc-beams 18s ease-in-out infinite alternate; }
+@keyframes fc-beams { from { transform: translateX(-4%) rotate(0.001deg); } to { transform: translateX(4%) rotate(0.001deg); } }
+
+/* Scroll cue at the foot of the hero. */
+.fc-cue { position: absolute; left: 50%; bottom: 18px; width: 1px; height: 46px; background: rgb(201 162 122 / 0.25); overflow: hidden; transform: translateX(-50%); }
+.fc-cue::after { content: ""; position: absolute; left: 0; top: -50%; width: 1px; height: 50%; background: var(--c-gold); animation: fc-cue 2200ms var(--ease-in-out) infinite; }
+@keyframes fc-cue { to { top: 100%; } }
+
+/* City marquee under the hero. */
+.fc-marquee { border-block: 1px solid var(--line); padding: 22px 0; background: rgb(255 255 255 / 0.015); }
+.fc-marquee .marquee__track { gap: 0; }
+.fc-marquee span { display: inline-flex; align-items: center; gap: 40px; padding-right: 40px; white-space: nowrap; font: 300 clamp(1.5rem, 1.1rem + 1.4vw, 2.4rem)/1 var(--font-display); font-variation-settings: "opsz" 144, "SOFT" 0; color: var(--c-cream); }
+.fc-marquee span:nth-child(even) { color: var(--c-gold); font-style: italic; }
+.fc-marquee span::after { content: ""; width: 7px; height: 7px; transform: rotate(45deg); border: 1px solid var(--c-gold); }
+
+/* Gold sheen across primary buttons on hover. */
+.hr-btn-primary { position: relative; overflow: hidden; isolation: isolate; }
+.hr-btn-primary::after { content: ""; position: absolute; inset: 0 auto 0 -60%; width: 45%; z-index: -1; pointer-events: none;
+  background: linear-gradient(100deg, transparent, rgb(255 246 232 / 0.55), transparent); transform: skewX(-20deg); transition: left 750ms var(--ease-expo); }
+.hr-btn-primary:hover::after { left: 120%; }
+.hr-btn-primary:hover { box-shadow: 0 10px 34px -12px rgb(201 162 122 / 0.6); }
+
+/* Cards: a warm glow rises from the base on hover. */
+a.fc-card, .fc-quote { position: relative; isolation: isolate; }
+a.fc-card::before, .fc-quote::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity 500ms var(--ease-out);
+  background: radial-gradient(90% 70% at 50% 110%, rgb(201 162 122 / 0.16), transparent 70%); }
+a.fc-card:hover::before, .fc-quote:hover::before { opacity: 1; }
+
+/* Tiles: caption lifts and the gold rule grows on hover. */
+.fc-tile figcaption { transition: transform 700ms var(--ease-expo); }
+.fc-tile:hover figcaption { transform: translateY(-6px); }
+.fc-tile h3::before { transform-origin: bottom; transition: transform 700ms var(--ease-expo); }
+.fc-tile:hover h3::before { transform: scaleY(1.6); }
+
+/* Tile captions follow their photo in. */
+.js .fc-tile[data-reveal] figcaption { opacity: 0; transform: translateY(16px); transition: opacity 900ms var(--ease-out) calc(var(--d, 0ms) + 500ms), transform 900ms var(--ease-expo) calc(var(--d, 0ms) + 500ms); }
+.js .fc-tile[data-reveal].is-in figcaption { opacity: 1; transform: none; }
+.js .fc-tile[data-reveal].is-in:hover figcaption { transform: translateY(-6px); transition-delay: 0ms; }
+
+/* FAQ answers fade in when opened. */
+.fc-faq-list details[open] p { animation: fc-fade 500ms var(--ease-out) both; }
+@keyframes fc-fade { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+
+/* The apply card's seal turns slowly. */
+.fc-apply svg { animation: fc-spin 40s linear infinite; }
+@keyframes fc-spin { to { transform: rotate(360deg); } }
+
+/* Torn photo: a slight float. */
+.js .fc-torn { animation: fc-float 9s ease-in-out infinite alternate; }
+@keyframes fc-float { from { transform: translateY(-6px) rotate(-0.4deg); } to { transform: translateY(6px) rotate(0.4deg); } }
+
+/* Parallax frames keep their images filling the frame. */
+.fc-what-media.parallax, .fc-torn.parallax { overflow: hidden; }
+
 @media (prefers-reduced-motion: reduce) {
-  .fc-photo img, .fc-tile img, .fc-card { transition: none; }
+  .fc-photo img, .fc-tile img, .fc-card, .fc-tile figcaption { transition: none; }
+  .js .fc-hero-media img, .js .fc-line > span, .fc-beams, .fc-cue::after, .fc-apply svg, .js .fc-torn { animation: none; }
+  .js .fc-hero-media img { transform: none; }
+  .js .fc-tile[data-reveal] figcaption { opacity: 1; transform: none; }
 }

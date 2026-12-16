@@ -15,6 +15,10 @@ import { PrimaryCta } from "@/components/site/primary-cta";
 import { JsonLd } from "@/components/site/json-ld";
 import { SubscribeForm } from "@/components/forms/subscribe-form";
 import { CityLights, type CityPin } from "@/components/house/city-lights";
+import { CountUp } from "@/components/motion/count-up";
+import { Marquee } from "@/components/motion/marquee";
+import { ScrollProgress } from "@/components/motion/scroll-progress";
+import { SplitWords } from "@/components/motion/split-words";
 
 /** One tile of the home photo wall. */
 type WallItem = { video: Video } | { photo: Photo };
@@ -28,24 +32,53 @@ export const metadata: Metadata = {
     description: "Discover Bombay Networking Circle, a growing network connecting people across cities, industries and experiences.",
     path: "/",
   }),
-  title: { absolute: "Bombay Networking Circle | The Right Rooms, The Right People" },
+  title: {
+    absolute: "Bombay Networking Circle | The Right Rooms, The Right People",
+  },
 };
 
 /** §4 — who BNC is for. Aspirational, not exclusive for its own sake. */
 const AUDIENCES = [
-  { title: "Founders & business owners", body: "Expand your network, discover perspectives and build meaningful business relationships." },
-  { title: "Creators & experts", body: "Meet people who value your expertise and understand the work you're building." },
-  { title: "Operators & professionals", body: "Build relationships beyond your immediate workplace or industry." },
-  { title: "Investors & ecosystem builders", body: "Explore new ideas, people and opportunities across the ecosystem." },
+  {
+    title: "Founders & business owners",
+    body: "Expand your network, discover perspectives and build meaningful business relationships.",
+  },
+  {
+    title: "Creators & experts",
+    body: "Meet people who value your expertise and understand the work you're building.",
+  },
+  {
+    title: "Operators & professionals",
+    body: "Build relationships beyond your immediate workplace or industry.",
+  },
+  {
+    title: "Investors & ecosystem builders",
+    body: "Explore new ideas, people and opportunities across the ecosystem.",
+  },
 ];
 
 /** §5 — the ecosystem. Introductions are listed because hosts already make them after each room (see CURATION). */
 const ECOSYSTEM = [
-  { title: "Curated Rooms", body: "Purposeful gatherings built around people, ideas and conversations." },
-  { title: "Introductions", body: "Connecting people who may have a reason to know each other." },
-  { title: "Collaborations", body: "Creating space for partnerships, shared projects and new possibilities." },
-  { title: "City Chapters", body: "A network that connects people across cities and local ecosystems." },
-  { title: "Experiences & IPs", body: "Distinct BNC experiences built around specific interests, industries and themes." },
+  {
+    title: "Curated Rooms",
+    body: "Purposeful gatherings built around people, ideas and conversations.",
+  },
+  {
+    title: "Introductions",
+    body: "Connecting people who may have a reason to know each other.",
+  },
+  {
+    title: "Collaborations",
+    body: "Creating space for partnerships, shared projects and new possibilities.",
+  },
+  {
+    title: "City Chapters",
+    body: "A network that connects people across cities and local ecosystems.",
+  },
+  {
+    title: "Experiences & IPs",
+    body: "Distinct BNC experiences built around specific interests, industries and themes.",
+  },
 ];
 
 /** §7 fallback: the three kinds of story BNC is collecting, shown as the format, never as invented outcomes. */
@@ -106,15 +139,19 @@ const FAQS = [
   },
 ];
 
-const day = (iso: string) => new Intl.DateTimeFormat("en-IN", { timeZone: "Asia/Kolkata", weekday: "short", day: "numeric", month: "short" }).format(new Date(iso));
+/** Stagger delay for [data-reveal] / [data-load] (read by the motion CSS as --d). */
+const d = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;
+
+const day = (iso: string) =>
+  new Intl.DateTimeFormat("en-IN", {
+    timeZone: "Asia/Kolkata",
+    weekday: "short",
+    day: "numeric",
+    month: "short",
+  }).format(new Date(iso));
 
 export default async function HomePage() {
-  const [chapters, upcoming, past, stories] = await Promise.all([
-    getChapters(),
-    getUpcomingEvents({ limit: 3 }),
-    getPastEvents(),
-    getStories(),
-  ]);
+  const [chapters, upcoming, past, stories] = await Promise.all([getChapters(), getUpcomingEvents({ limit: 3 }), getPastEvents(), getStories()]);
   const realStories = stories.filter((s) => s.is_published && !isPlaceholder(s)).slice(0, 3);
   const room = past.find((e) => e.is_published && !isPlaceholder(e));
   /** The Real Estate Room's page on this site (from Luma), or its Luma page if the feed is unavailable. */
@@ -132,36 +169,54 @@ export default async function HomePage() {
   }));
   const [membersStat, citiesStat, eventsStat] = STATS.items;
   /** Ecosystem tiles: one photo each, none repeated elsewhere on this page. */
-  const tilePhotos: Photo[] = [REAL_ESTATE_ROOM.roomSeated, PHOTOS.mastersCircle, PHOTOS.mastersOverhead, PHOTOS.delhiSession, PHOTOS.gardenTalk];
+  const tilePhotos: Photo[] = [REAL_ESTATE_ROOM.roomSeated, PHOTOS.mastersLibrary, PHOTOS.mastersOverhead, PHOTOS.delhiSession, PHOTOS.gardenTalk];
   const gallery: Photo[] = [REAL_ESTATE_ROOM.speakers, REAL_ESTATE_ROOM.groupSeven, REAL_ESTATE_ROOM.conversation, REAL_ESTATE_ROOM.guestsFourB];
+  /** Photo wall: clips and photos alternate. Nothing already shown on this page, no stage shots with speaker slides,
+   *  and only full rows of four so the grid never ends with empty cells. */
+  const usedHere = new Set([PLACED.homeHero, PHOTOS.mastersCircle, PLACED.homeWhy, PHOTOS.mastersPanel, ...tilePhotos, ...gallery].map((x) => x.src));
+  const wallPhotos = ALL_EVENT_PHOTOS.filter((x) => !usedHere.has(x.src));
+  const wallAll = Array.from({ length: Math.max(WALL_VIDEOS.length, wallPhotos.length) }, (_, i): WallItem[] => [
+    ...(WALL_VIDEOS[i] ? [{ video: WALL_VIDEOS[i] }] : []),
+    ...(wallPhotos[i] ? [{ photo: wallPhotos[i] }] : []),
+  ]).flat();
+  const wall = wallAll.slice(0, Math.max(4, wallAll.length - (wallAll.length % 4)));
 
   return (
     <>
       <JsonLd data={orgJsonLd()} />
+      <ScrollProgress />
 
       {/* ───── 1. Hero: full-bleed photo ───── */}
       <section className="fc-hero" aria-labelledby="hero-title">
         <div className="fc-hero-media">
+          <div className="fc-beams" aria-hidden="true" />
           <Image src={PLACED.homeHero.src} alt={PLACED.homeHero.alt} fill priority sizes="(max-width: 640px) 300vw, (max-width: 1020px) 170vw, 100vw" />
         </div>
         <div className="hr-wrap fc-hero-inner">
           <div>
-            <span className="fc-label" style={{ marginBottom: 22 }}>
+            <span className="fc-label" data-load style={{ marginBottom: 22, ...d(300) }}>
               Bombay Networking Circle
             </span>
             <h1 id="hero-title">
-              The right rooms change everything.<span className="fc-gold">The right people make it happen.</span>
+              <span className="fc-line" style={d(450)}>
+                <span>The right rooms change everything.</span>
+              </span>
+              <span className="fc-line fc-gold" style={d(650)}>
+                <span>The right people make it happen.</span>
+              </span>
             </h1>
-            <div className="fc-hero-stats">
+            <div className="fc-hero-stats" data-load style={d(1000)}>
               {[membersStat, citiesStat, eventsStat].map((s) => (
                 <div key={s.label}>
-                  <b>{s.value}</b>
+                  <b>
+                    <CountUp value={s.value} />
+                  </b>
                   <span>{s.label === "events held" ? "experiences hosted" : s.label}</span>
                 </div>
               ))}
             </div>
           </div>
-          <div className="fc-hero-aside">
+          <div className="fc-hero-aside" data-load style={d(1150)}>
             <p>{HERO.sub}</p>
             <div className="fc-ctas">
               <PrimaryCta size="lg" placement="home-hero" className="hr-btn hr-btn-primary" />
@@ -172,15 +227,26 @@ export default async function HomePage() {
             <small className="fc-small">As of {STATS.asOf}. Joining is free; experiences are paid.</small>
           </div>
         </div>
+        <span className="fc-cue" aria-hidden="true" />
       </section>
+
+      {/* ───── City marquee ───── */}
+      <div className="fc-marquee" aria-hidden="true">
+        <Marquee duration={50}>
+          {[...pins.map((c) => c.city), "Curated rooms", "The right people"].map((t) => (
+            <span key={t}>{t}</span>
+          ))}
+        </Marquee>
+      </div>
 
       {/* ───── 2. What is BNC ───── */}
       <section className="fc-what fc-section" aria-labelledby="what-title">
-        <div className="fc-what-media">
-          <Image src={PHOTOS.mastersGroup.src} alt="" fill sizes="100vw" />
+        <div className="fc-what-media parallax">
+          <div className="fc-beams" aria-hidden="true" />
+          <Image src={PHOTOS.mastersCircle.src} alt="" fill sizes="100vw" />
         </div>
         <div className="hr-wrap">
-          <div className="fc-what-body">
+          <div className="fc-what-body" data-reveal>
             <span className="fc-label">What is BNC</span>
             <h2 id="what-title" className="fc-h3">
               More than being <span className="fc-gold">in the room.</span>
@@ -193,8 +259,9 @@ export default async function HomePage() {
       </section>
       <section className="fc-section-tight" aria-label="What we believe">
         <div className="hr-wrap">
-          <p className="fc-statement fc-center">
-            <span className="fc-gold">Your network should not be limited to who you already know.</span> It should introduce you to perspectives, people and possibilities you haven&rsquo;t encountered yet.
+          <p className="fc-statement fc-center" data-reveal>
+            <span className="fc-gold">Your network should not be limited to who you already know.</span> It should introduce you to perspectives, people and possibilities you haven&rsquo;t encountered
+            yet.
           </p>
         </div>
       </section>
@@ -204,24 +271,24 @@ export default async function HomePage() {
         <div className="hr-wrap">
           <div className="fc-center" style={{ maxWidth: "52rem" }}>
             <span className="fc-label">Who it&rsquo;s for</span>
-            <h2 id="for-title" className="fc-h2" style={{ marginTop: 18 }}>
-              For people building <span className="fc-gold">what&rsquo;s next.</span>
-            </h2>
+            <SplitWords id="for-title" className="fc-h2" style={{ marginTop: 18 }} accentClassName="fc-gold" text="For people building *what’s next.*" />
             <p className="fc-lede fc-center" style={{ marginTop: 22 }}>
               You&rsquo;re welcome here because you have something meaningful to contribute, and you&rsquo;re interested in building relationships that last.
             </p>
           </div>
           <div className="fc-figures">
-            {STATS.items.map((s) => (
-              <div key={s.label}>
-                <b>{s.value}</b>
+            {STATS.items.map((s, i) => (
+              <div key={s.label} data-reveal style={d(i * 90)}>
+                <b>
+                  <CountUp value={s.value} />
+                </b>
                 <span>{s.label === "events held" ? "experiences hosted" : s.label}</span>
               </div>
             ))}
           </div>
           <ul className="fc-audiences">
-            {AUDIENCES.map((a) => (
-              <li key={a.title}>
+            {AUDIENCES.map((a, i) => (
+              <li key={a.title} data-reveal style={d(i * 90)}>
                 <h3>{a.title}</h3>
                 <p>{a.body}</p>
               </li>
@@ -236,23 +303,22 @@ export default async function HomePage() {
           <div className="fc-head">
             <div>
               <span className="fc-label">Experiences</span>
-              <h2 id="xp-title" className="fc-h2">
-                Find your next <span className="fc-gold">BNC experience.</span>
-              </h2>
+              <SplitWords id="xp-title" className="fc-h2" accentClassName="fc-gold" text="Find your next *BNC experience.*" />
             </div>
             <span style={{ display: "flex", flexWrap: "wrap", gap: 28 }}>
               <Link href="/rooms" className="fc-link">
                 All experiences
               </Link>
               <TrackedLink href={LINKS.lumaCalendar} event="rsvp_click" props={{ source: "home-luma-calendar" }} newTab className="fc-link">
-                Our Luma calendar<span className="sr-only"> (opens in a new tab)</span>
+                Our Luma calendar
+                <span className="sr-only"> (opens in a new tab)</span>
               </TrackedLink>
             </span>
           </div>
           <div className="fc-cards">
             {upcoming.length ? (
-              upcoming.map((r) => (
-                <Link key={r.id} href={`/rooms/${r.slug}`} className="fc-card">
+              upcoming.map((r, i) => (
+                <Link key={r.id} href={`/rooms/${r.slug}`} className="fc-card" data-reveal style={d(i * 110)}>
                   <div className="fc-card-top">
                     <span className="fc-label">{r.theme ?? r.chapter.city}</span>
                     <h3>{r.title}</h3>
@@ -293,10 +359,10 @@ export default async function HomePage() {
             <>
               <h3 className="fc-label fc-subhead">Recently held</h3>
               <div className="fc-cards">
-                {recent.map(({ e, held }) => {
+                {recent.map(({ e, held }, i) => {
                   const people = held.speakers?.filter((sp) => sp.name !== "Isha Ostwal") ?? [];
                   return (
-                    <Link key={e.id} href={`/rooms/${e.slug}`} className="fc-card">
+                    <Link key={e.id} href={`/rooms/${e.slug}`} className="fc-card" data-reveal style={d(i * 110)}>
                       <div className="fc-card-top">
                         <span className="fc-label">{held.feature ?? e.theme ?? e.chapter.city}</span>
                         <h4>{e.title}</h4>
@@ -340,9 +406,7 @@ export default async function HomePage() {
           <div className="fc-head">
             <div>
               <span className="fc-label">Real Estate Room · Mumbai Edition</span>
-              <h2 id="re-title" className="fc-h2">
-                Inside <span className="fc-gold">the room.</span>
-              </h2>
+              <SplitWords id="re-title" className="fc-h2" accentClassName="fc-gold" text="Inside *the room.*" />
               <p className="fc-small" style={{ marginTop: 14 }}>
                 6 Oct 2026 · Lower Parel, Mumbai · 40 developers, investors and founders around one table.
               </p>
@@ -353,8 +417,8 @@ export default async function HomePage() {
           </div>
           <div className="fc-gallery">
             {gallery.map((p, i) => (
-              <figure key={p.src} className="fc-photo">
-                <Image src={p.src} alt={p.alt} fill sizes={i === 0 ? "(max-width: 640px) 100vw, 45vw" : "(max-width: 640px) 50vw, 25vw"} />
+              <figure key={p.src} className="fc-photo" data-reveal="img" style={d(i * 120)}>
+                <Image src={p.src} alt={p.alt} fill sizes={i === 0 ? "(max-width: 640px) 100vw, 45vw" : i === 3 ? "(max-width: 640px) 100vw, 50vw" : "(max-width: 640px) 50vw, 25vw"} />
               </figure>
             ))}
           </div>
@@ -365,31 +429,23 @@ export default async function HomePage() {
       <section className="fc-section" aria-labelledby="wall-title">
         <div className="hr-wrap">
           <div className="fc-head">
-            <h2 id="wall-title" className="fc-h2">
-              From <span className="fc-gold">past rooms.</span>
-            </h2>
+            <SplitWords id="wall-title" className="fc-h2" accentClassName="fc-gold" text="From *past rooms.*" />
             <p className="fc-small">
               {eventsStat.value} experiences hosted as of {STATS.asOf}.
             </p>
           </div>
           <div className="fc-wall">
-            {/* Videos and photos alternate (clip, photo, clip, …) until both run out. */}
-            {Array.from({ length: Math.max(WALL_VIDEOS.length, ALL_EVENT_PHOTOS.length) }, (_, i): WallItem[] => [
-              ...(WALL_VIDEOS[i] ? [{ video: WALL_VIDEOS[i] }] : []),
-              ...(ALL_EVENT_PHOTOS[i] ? [{ photo: ALL_EVENT_PHOTOS[i] }] : []),
-            ])
-              .flat()
-              .map((item) =>
-                "video" in item ? (
-                  <figure key={item.video.src} className="fc-photo">
-                    <EventVideo video={item.video} />
-                  </figure>
-                ) : (
-                  <figure key={item.photo.src} className="fc-photo">
-                    <Image src={item.photo.src} alt={item.photo.alt} fill sizes="(max-width: 1020px) 50vw, 25vw" />
-                  </figure>
-                ),
-              )}
+            {wall.map((item, i) =>
+              "video" in item ? (
+                <figure key={item.video.src} className="fc-photo" data-reveal="img" style={d((i % 4) * 110)}>
+                  <EventVideo video={item.video} />
+                </figure>
+              ) : (
+                <figure key={item.photo.src} className="fc-photo" data-reveal="img" style={d((i % 4) * 110)}>
+                  <Image src={item.photo.src} alt={item.photo.alt} fill sizes="(max-width: 1020px) 50vw, 25vw" />
+                </figure>
+              ),
+            )}
           </div>
         </div>
       </section>
@@ -400,14 +456,12 @@ export default async function HomePage() {
           <div className="fc-head">
             <div>
               <span className="fc-label">The BNC ecosystem</span>
-              <h2 id="eco-title" className="fc-h2">
-                One network. <span className="fc-gold">Many ways to experience it.</span>
-              </h2>
+              <SplitWords id="eco-title" className="fc-h2" accentClassName="fc-gold" text="One network. *Many ways to experience it.*" />
             </div>
           </div>
           <ul className="fc-tiles">
             {ECOSYSTEM.map((e, i) => (
-              <li key={e.title} className="fc-tile">
+              <li key={e.title} className="fc-tile" data-reveal="img" style={d((i % 3) * 120)}>
                 <figure style={{ margin: 0 }}>
                   <Image src={tilePhotos[i].src} alt={tilePhotos[i].alt} fill sizes={i < 3 ? "(max-width: 640px) 100vw, (max-width: 1020px) 50vw, 33vw" : "(max-width: 640px) 100vw, 50vw"} />
                   <figcaption>
@@ -427,9 +481,7 @@ export default async function HomePage() {
           <div className="fc-head">
             <div>
               <span className="fc-label">Member stories</span>
-              <h2 id="stories-title" className="fc-h2" style={{ maxWidth: "20ch" }}>
-                The value of a connection is <span className="fc-gold">what happens next.</span>
-              </h2>
+              <SplitWords id="stories-title" className="fc-h2" style={{ maxWidth: "20ch" }} accentClassName="fc-gold" text="The value of a connection is *what happens next.*" />
             </div>
             <Link href="/stories" className="fc-link">
               All stories
@@ -437,8 +489,8 @@ export default async function HomePage() {
           </div>
           <div className="fc-quotes">
             {realStories.length
-              ? realStories.map((s) => (
-                  <article key={s.id} className="fc-quote">
+              ? realStories.map((s, i) => (
+                  <article key={s.id} className="fc-quote" data-reveal style={d(i * 110)}>
                     <span className="fc-label">Member story</span>
                     <h3 className="fc-h3">
                       <Link href={`/stories/${s.slug}`}>{s.headline}</Link>
@@ -459,8 +511,8 @@ export default async function HomePage() {
                     </dl>
                   </article>
                 ))
-              : STORY_FORMATS.map((s) => (
-                  <article key={s.kind} className="fc-quote">
+              : STORY_FORMATS.map((s, i) => (
+                  <article key={s.kind} className="fc-quote" data-reveal style={d(i * 110)}>
                     <span className="fc-label">Story format</span>
                     <h3 className="fc-h3">{s.kind}</h3>
                     <p className="fc-small">{s.next}</p>
@@ -492,15 +544,13 @@ export default async function HomePage() {
           <div className="fc-culture">
             <div>
               <span className="fc-label">Curated rooms</span>
-              <h2 id="curated-title" className="fc-h2" style={{ marginTop: 18 }}>
-                Not every room is <span className="fc-gold">the right room.</span>
-              </h2>
+              <SplitWords id="curated-title" className="fc-h2" style={{ marginTop: 18 }} accentClassName="fc-gold" text="Not every room is *the right room.*" />
               <p className="fc-lede" style={{ marginTop: 22 }}>
                 Every BNC room begins with an intention. A theme. A conversation. A group of people who can bring different perspectives to the same table.
               </p>
               <ol className="fc-steps">
                 {CURATION.map((c, i) => (
-                  <li key={c.title}>
+                  <li key={c.title} data-reveal style={d(i * 90)}>
                     <span className="n" aria-hidden="true">
                       {i + 1}
                     </span>
@@ -510,13 +560,13 @@ export default async function HomePage() {
                 ))}
               </ol>
             </div>
-            <div className="fc-film">
+            <div className="fc-film" data-reveal="img">
               <div className="fc-photo">
                 <EventVideo video={CASE_VIDEO} />
               </div>
             </div>
           </div>
-          <article className="fc-case" aria-labelledby="case-title">
+          <article className="fc-case" aria-labelledby="case-title" data-reveal>
             <div>
               <span className="fc-label">{room ? `A real BNC room · ${room.chapter.city}` : "Anatomy of a BNC room"}</span>
               <h3 id="case-title" className="fc-h3">
@@ -546,9 +596,7 @@ export default async function HomePage() {
         <div className="hr-wrap fc-join">
           <div>
             <span className="fc-label">Request access</span>
-            <h2 id="join-title" className="fc-h2" style={{ marginTop: 18 }}>
-              Find your place <span className="fc-gold">in the circle.</span>
-            </h2>
+            <SplitWords id="join-title" className="fc-h2" style={{ marginTop: 18 }} accentClassName="fc-gold" text="Find your place *in the circle.*" />
             <p className="fc-lede" style={{ marginTop: 22 }}>
               Tell us what you&rsquo;re building. We&rsquo;ll match you to the rooms that fit.
             </p>
@@ -559,7 +607,7 @@ export default async function HomePage() {
               </Link>
             </div>
           </div>
-          <ol className="fc-join-steps">
+          <ol className="fc-join-steps" data-reveal style={d(150)}>
             <li>
               <div>
                 <b>Tell us about yourself</b>
@@ -590,9 +638,7 @@ export default async function HomePage() {
         <div className="hr-wrap fc-why">
           <div className="fc-why-text">
             <span className="fc-label">Why BNC exists</span>
-            <h2 id="why-title" className="fc-h2" style={{ margin: "18px 0 26px" }}>
-              Because growth doesn&rsquo;t happen <span className="fc-gold">in isolation.</span>
-            </h2>
+            <SplitWords id="why-title" className="fc-h2" style={{ margin: "18px 0 26px" }} accentClassName="fc-gold" text="Because growth doesn’t happen *in isolation.*" />
             <p className="fc-lede">We started BNC with a simple belief. The people you meet can influence the things you build, the opportunities you discover and the way you see the world.</p>
             <p className="fc-lede">But meaningful relationships don&rsquo;t happen by accident. They happen when the right people come together with the right intention.</p>
             <p className="fc-lede">BNC exists to create more of those moments, across cities, industries and experiences.</p>
@@ -601,7 +647,7 @@ export default async function HomePage() {
               <span>Founder, {SITE.name} · National Convenor, JIIF (JITO Apex) · Global Shaper, World Economic Forum</span>
             </p>
           </div>
-          <div className="fc-photo fc-torn">
+          <div className="fc-photo fc-torn parallax">
             <Image src={PLACED.homeWhy.src} alt={PLACED.homeWhy.alt} fill sizes="(max-width: 1020px) 100vw, 45vw" />
           </div>
         </div>
@@ -612,9 +658,7 @@ export default async function HomePage() {
         <div className="hr-wrap fc-faq">
           <div>
             <span className="fc-label">FAQ</span>
-            <h2 id="faq-title" className="fc-h2" style={{ marginTop: 18 }}>
-              Questions <span className="fc-gold">people ask.</span>
-            </h2>
+            <SplitWords id="faq-title" className="fc-h2" style={{ marginTop: 18 }} accentClassName="fc-gold" text="Questions *people ask.*" />
             <p className="fc-small" style={{ marginTop: 18 }}>
               Quick answers on who BNC is for, how to join and what experiences cost.
             </p>
@@ -625,8 +669,8 @@ export default async function HomePage() {
             </p>
           </div>
           <div className="fc-faq-list">
-            {FAQS.map((f) => (
-              <details key={f.q}>
+            {FAQS.map((f, i) => (
+              <details key={f.q} data-reveal style={d(i * 60)}>
                 <summary>{f.q}</summary>
                 <p>{f.a}</p>
               </details>
@@ -638,18 +682,20 @@ export default async function HomePage() {
         data={{
           "@context": "https://schema.org",
           "@type": "FAQPage",
-          mainEntity: FAQS.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+          mainEntity: FAQS.map((f) => ({
+            "@type": "Question",
+            name: f.q,
+            acceptedAnswer: { "@type": "Answer", text: f.a },
+          })),
         }}
       />
 
       {/* ───── 13. Final CTA: the application card ───── */}
       <section className="fc-section-tight" aria-labelledby="final-title" style={{ paddingTop: 0 }}>
         <div className="hr-wrap">
-          <div className="fc-apply">
+          <div className="fc-apply" data-reveal>
             <Seal />
-            <h2 id="final-title" className="fc-h2">
-              A network <span className="fc-gold">worth being part of.</span>
-            </h2>
+            <SplitWords id="final-title" className="fc-h2" accentClassName="fc-gold" text="A network *worth being part of.*" />
             <p className="fc-lede">The right rooms change everything. The right people make it happen.</p>
             <div className="fc-ctas">
               <PrimaryCta size="lg" placement="home-closing" className="hr-btn hr-btn-primary" />

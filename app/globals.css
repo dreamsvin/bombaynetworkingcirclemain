@@ -276,20 +276,22 @@
 }
 
 /* Photo reveal: a curtain lifts while the image settles. */
+/* The curtain clips the image, not the frame: a clipped frame has no visible area, so the observer would never see it. */
 .js [data-reveal="img"] {
   opacity: 1;
   transform: none;
+}
+.js [data-reveal="img"] img,
+.js [data-reveal="img"] video {
   clip-path: inset(100% 0 0 0);
-  transition: clip-path 1200ms var(--ease-expo) var(--d, 0ms);
-}
-.js [data-reveal="img"] img {
   transform: scale(1.18);
-  transition: transform 1600ms var(--ease-expo) var(--d, 0ms);
+  transition:
+    clip-path 1200ms var(--ease-expo) var(--d, 0ms),
+    transform 1600ms var(--ease-expo) var(--d, 0ms);
 }
-.js [data-reveal="img"].is-in {
+.js [data-reveal="img"].is-in img,
+.js [data-reveal="img"].is-in video {
   clip-path: inset(0 0 0 0);
-}
-.js [data-reveal="img"].is-in img {
   transform: scale(1);
 }
 
@@ -426,7 +428,13 @@ button:hover .nudge,
 
 /* Header hides when scrolling down, returns when scrolling up. */
 .site-header {
-  transition: transform 500ms var(--ease-expo), background-color 300ms var(--ease-out);
+  transition: transform 500ms var(--ease-expo), background-color 400ms var(--ease-out), border-color 400ms var(--ease-out), backdrop-filter 400ms;
+}
+/* At the very top the header is clear, so the full-bleed hero shows through. */
+.site-header[data-top="true"] {
+  background-color: transparent !important;
+  border-color: transparent;
+  backdrop-filter: none;
 }
 .site-header[data-hidden="true"] {
   transform: translateY(-100%);
@@ -443,6 +451,7 @@ button:hover .nudge,
   .js [data-reveal],
   .js [data-reveal="img"],
   .js [data-reveal="img"] img,
+  .js [data-reveal="img"] video,
   .js .split-words .w > span {
     opacity: 1;
     transform: none;

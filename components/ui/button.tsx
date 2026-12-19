@@ -19,8 +19,8 @@ const variants: Record<ButtonVariant, string> = {
 };
 
 const sizes: Record<ButtonSize, string> = {
-  md: "px-5 text-[0.72rem]",
-  lg: "px-8 text-[0.78rem]",
+  md: "px-5 text-[0.8rem]",
+  lg: "px-8 text-[0.84rem]",
 };
 
 export function buttonClass(variant: ButtonVariant = "primary", size: ButtonSize = "md", className?: string) {

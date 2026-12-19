@@ -14,7 +14,7 @@ export function NavLink({ href, children }: { href: string; children: ReactNode 
       href={href}
       aria-current={active ? "page" : undefined}
       className={cn(
-        "inline-flex min-h-11 items-center border-b-2 px-3 text-[0.72rem] font-medium uppercase tracking-[0.18em] text-fg hover:border-accent hover:text-accent-text",
+        "inline-flex min-h-11 items-center border-b-2 px-3 text-[0.8rem] font-semibold uppercase tracking-[0.14em] text-fg hover:border-accent hover:text-accent-text",
         active ? "border-accent text-accent-text" : "border-transparent",
       )}
     >

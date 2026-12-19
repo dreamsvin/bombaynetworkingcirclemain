@@ -208,13 +208,16 @@ a.fc-card:hover { border-color: rgb(201 162 122 / 0.6); background: rgb(201 162 
 .fc-names-list li > a, .fc-names-list li > div { display: flex; flex-direction: column; height: 100%; padding: 30px 28px 28px; border: 1px solid var(--line); background: rgb(20 12 8 / 0.55); color: inherit; text-decoration: none; transition: border-color 400ms var(--ease-out), transform 600ms var(--ease-expo), background-color 400ms; }
 .fc-names-list li > a:hover { border-color: var(--c-gold); transform: translateY(-4px); background: rgb(201 162 122 / 0.07); }
 .fc-names-list li > a:focus-visible { outline: 2px solid var(--c-gold); outline-offset: 3px; }
-.fc-names-mark { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 999px; border: 1px solid var(--c-gold); color: var(--c-gold); font: 400 1.35rem/1 var(--font-display); letter-spacing: 0.04em; margin-bottom: 26px; }
+.fc-names-photo { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; margin: -30px -28px 26px; border-bottom: 1px solid var(--line); background: var(--c-night-2); }
+.fc-names-photo img { object-fit: cover; object-position: 50% 30%; transition: transform 1200ms var(--ease-expo), filter 600ms var(--ease-out); filter: saturate(0.9); }
+.fc-names-list li > a:hover .fc-names-photo img { transform: scale(1.04); filter: saturate(1); }
+@media (max-width: 1020px) { .fc-names-photo { aspect-ratio: 1 / 1; } }
 .fc-names-list h3 { font: 400 clamp(1.7rem, 1.3rem + 1vw, 2.2rem)/1.1 var(--font-display); color: var(--c-cream); letter-spacing: -0.01em; }
 .fc-names-list b { display: block; margin-top: 10px; font: 600 0.82rem/1.4 var(--font-sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--c-gold); }
 .fc-names-list p { margin-top: 14px; font-size: 1rem; line-height: 1.6; color: var(--c-cream-muted); }
 .fc-names-more { margin-top: auto; padding-top: 22px; font: 600 0.8rem/1 var(--font-sans); letter-spacing: 0.18em; text-transform: uppercase; color: var(--c-gold); }
 .fc-names-more::after { content: " →"; }
-@media (max-width: 1020px) { .fc-names-list { grid-template-columns: 1fr; } }
+@media (max-width: 1020px) { .fc-names-list { grid-template-columns: 1fr; max-width: 30rem; } }
 
 /* ═════════════════════════════════ Effects ═════════════════════════════════
    All progressive: content is visible without JS, and prefers-reduced-motion turns every one of them off. */

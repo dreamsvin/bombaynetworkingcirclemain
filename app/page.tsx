@@ -57,19 +57,13 @@ const AUDIENCES = [
   },
 ];
 
-/** Well-known names who have been part of BNC rooms. Names and public roles only — no portraits (site photo rule).
+/** Well-known names who have been part of BNC rooms, with portraits supplied by BNC (the only portraits on the site).
  *  `luma` links each name to the room they were part of, when there is one. */
-const NETWORK_NAMES: { name: string; role: string; note: string; luma?: string }[] = [
-  { name: "Dhyey Shah", role: "Shivalik Group", note: "Ahmedabad real estate developer. Featured at Real Estate Room 2.0, Mumbai.", luma: "https://luma.com/90w9xz7d" },
-  { name: "Chintan Vasani", role: "Founder Partner, WibesRealty", note: "Speaker at the Real Estate Room, Mumbai Edition.", luma: "https://luma.com/2ltwf46h" },
-  { name: "Sahil Jindal", role: "Part of the BNC network", note: "One of the builders and founders who make the circle what it is." },
+const NETWORK_NAMES: { name: string; role: string; note: string; photo: string; luma?: string }[] = [
+  { name: "Dhyey Shah", role: "Shivalik Group", note: "Ahmedabad real estate developer. Featured at Real Estate Room 2.0, Mumbai.", photo: "/photos/person-dhyey-shah.webp", luma: "https://luma.com/90w9xz7d" },
+  { name: "Chintan Vasani", role: "Founder Partner, WibesRealty", note: "Speaker at the Real Estate Room, Mumbai Edition.", photo: "/photos/person-chintan-vasani.webp", luma: "https://luma.com/2ltwf46h" },
+  { name: "Sahil Jindal", role: "Part of the BNC network", note: "One of the builders and founders who make the circle what it is.", photo: "/photos/person-sahil-jindal.webp" },
 ];
-const initials = (n: string) =>
-  n
-    .split(" ")
-    .map((w) => w[0])
-    .join("");
-
 /** §5 — the ecosystem. Introductions are listed because hosts already make them after each room (see CURATION). */
 const ECOSYSTEM = [
   {
@@ -324,8 +318,8 @@ export default async function HomePage() {
                 const ev = n.luma ? past.find((e) => e.luma_url === n.luma) : undefined;
                 const body = (
                   <>
-                    <span className="fc-names-mark" aria-hidden="true">
-                      {initials(n.name)}
+                    <span className="fc-names-photo">
+                      <Image src={n.photo} alt={`${n.name}, ${n.role}`} fill sizes="(max-width: 1020px) 90vw, 30vw" />
                     </span>
                     <h3>{n.name}</h3>
                     <b>{n.role}</b>

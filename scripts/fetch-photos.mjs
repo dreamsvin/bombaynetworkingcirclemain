@@ -59,6 +59,13 @@ const LEGACY = [
   ["garden-talk.webp", "events/garden-talk.jpg", 1125],
 ].map(([out, file, width]) => ({ out, src: `local:${file}`, crop: null, width, quality: 88 }));
 
+// Portraits for the home page's "Top names in our network" slide, supplied by BNC (19 Dec 2026). Cropped to 4:5 around the face.
+const PEOPLE = [
+  ["person-dhyey-shah.webp", "people/dhyey-shah.jpg", { left: 0, top: 40, width: 800, height: 1000 }, 800],
+  ["person-sahil-jindal.webp", "people/sahil-jindal.jpg", { left: 1010, top: 40, width: 600, height: 750 }, 600],
+  ["person-chintan-vasani.webp", "people/chintan-vasani.jpg", { left: 45, top: 0, width: 358, height: 447 }, 358],
+].map(([out, file, crop, width]) => ({ out, src: `local:${file}`, crop, width, quality: 90 }));
+
 const BRANDS = ["brand1.jpg", "brand2.png", "brand3.png", "brand4.png", "brand5.png", "brand6.jpg", "brand7.png", "brand8.jpg", "brand9.jpg", "brand10.jpg"];
 
 const cache = new Map();
@@ -76,7 +83,7 @@ const exists = (p) => access(p).then(() => true, () => false);
 
 await mkdir(OUT, { recursive: true });
 let made = 0;
-for (const job of [...JOBS, ...LEGACY]) {
+for (const job of [...JOBS, ...LEGACY, ...PEOPLE]) {
   const dest = path.join(OUT, job.out);
   if (!force && (await exists(dest))) continue;
   let img = sharp(await source(job.src)).rotate();

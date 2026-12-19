@@ -57,6 +57,19 @@ const AUDIENCES = [
   },
 ];
 
+/** Well-known names who have been part of BNC rooms. Names and public roles only — no portraits (site photo rule).
+ *  `luma` links each name to the room they were part of, when there is one. */
+const NETWORK_NAMES: { name: string; role: string; note: string; luma?: string }[] = [
+  { name: "Dhyey Shah", role: "Shivalik Group", note: "Ahmedabad real estate developer. Featured at Real Estate Room 2.0, Mumbai.", luma: "https://luma.com/90w9xz7d" },
+  { name: "Chintan Vasani", role: "Founder Partner, WibesRealty", note: "Speaker at the Real Estate Room, Mumbai Edition.", luma: "https://luma.com/2ltwf46h" },
+  { name: "Sahil Jindal", role: "Part of the BNC network", note: "One of the builders and founders who make the circle what it is." },
+];
+const initials = (n: string) =>
+  n
+    .split(" ")
+    .map((w) => w[0])
+    .join("");
+
 /** §5 — the ecosystem. Introductions are listed because hosts already make them after each room (see CURATION). */
 const ECOSYSTEM = [
   {
@@ -294,6 +307,40 @@ export default async function HomePage() {
               </li>
             ))}
           </ul>
+        </div>
+      </section>
+
+      {/* ───── In our network: one slide of well-known names ───── */}
+      <section className="fc-section-tight" aria-labelledby="names-title">
+        <div className="hr-wrap">
+          <div className="fc-names">
+            <div className="fc-names-head">
+              <span className="fc-label">Top names in our network</span>
+              <SplitWords id="names-title" className="fc-h2" accentClassName="fc-gold" text="The people *in the room.*" />
+              <p className="fc-lede">Developers, founders and leaders who have been part of BNC rooms.</p>
+            </div>
+            <ul className="fc-names-list">
+              {NETWORK_NAMES.map((n, i) => {
+                const ev = n.luma ? past.find((e) => e.luma_url === n.luma) : undefined;
+                const body = (
+                  <>
+                    <span className="fc-names-mark" aria-hidden="true">
+                      {initials(n.name)}
+                    </span>
+                    <h3>{n.name}</h3>
+                    <b>{n.role}</b>
+                    <p>{n.note}</p>
+                    {ev && <span className="fc-names-more">See the room</span>}
+                  </>
+                );
+                return (
+                  <li key={n.name} data-reveal style={d(i * 120)}>
+                    {ev ? <Link href={`/rooms/${ev.slug}`}>{body}</Link> : <div>{body}</div>}
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
         </div>
       </section>
 

@@ -39,8 +39,8 @@
   --c-gold: #c9a27a;
   --c-gold-hover: #dbb991;
   --c-cream: #f3e7da;
-  --c-cream-muted: #d2c3b2;
-  --c-cream-subtle: #ab9a88;
+  --c-cream-muted: #e8dccd;
+  --c-cream-subtle: #cdbca8;
 
   /* ───────── 2. Semantic — night tone (default) ───────── */
   --bg: var(--c-night);
@@ -148,9 +148,9 @@
   --text-heading-sm: clamp(1.0625rem, 1.021rem + 0.185vw, 1.1875rem);
   --text-body-lg: clamp(1.0625rem, 1rem + 0.278vw, 1.25rem);
   --text-body: clamp(1rem, 0.979rem + 0.093vw, 1.0625rem);
-  --text-body-sm: 0.9375rem;
-  --text-caption: 0.8125rem;
-  --text-label: 0.75rem;
+  --text-body-sm: 1rem;
+  --text-caption: 0.9rem;
+  --text-label: 0.8rem;
 
   /* ───────── 4. Layout ───────── */
   --gutter: clamp(1.25rem, 0.833rem + 1.852vw, 2.5rem);
@@ -190,11 +190,12 @@
   h1, h2, h3, h4 {
     text-wrap: balance;
   }
-  /* The serif ships in one weight; never let the browser fake a bold. */
+  /* Display serif: regular weight, optical size follows the real size (thin hairlines were hard to read on dark). */
   .font-display {
     font-synthesis: none;
-    font-weight: 300;
-    font-variation-settings: "opsz" 144, "SOFT" 0, "WONK" 0;
+    font-weight: 400;
+    font-optical-sizing: auto;
+    font-variation-settings: "SOFT" 0, "WONK" 0;
     letter-spacing: -0.012em;
   }
   /* Spaced small caps for every label (was a mono face). */

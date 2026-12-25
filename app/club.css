@@ -6,17 +6,17 @@
    ───────────────────────────────────────────────────────────────────────── */
 
 .fc-gold { color: var(--c-gold); }
-.fc-label { display: block; font: 500 0.72rem/1.4 var(--font-sans); letter-spacing: 0.24em; text-transform: uppercase; color: var(--c-gold); }
-.fc-h2 { font: 300 clamp(2.2rem, 1.2rem + 3.4vw, 4.4rem)/1.06 var(--font-display); letter-spacing: -0.015em; font-variation-settings: "opsz" 144, "SOFT" 0, "WONK" 0; text-wrap: balance; }
-.fc-h3 { font: 300 clamp(1.4rem, 1.15rem + 0.9vw, 1.9rem)/1.15 var(--font-display); font-variation-settings: "opsz" 96, "SOFT" 0, "WONK" 0; }
-.fc-lede { font-size: clamp(1rem, 0.95rem + 0.25vw, 1.15rem); line-height: 1.65; color: var(--c-cream-muted); max-width: 36rem; }
-.fc-small { font-size: 0.875rem; color: var(--c-cream-subtle); }
+.fc-label { display: block; font: 600 0.8rem/1.4 var(--font-sans); letter-spacing: 0.2em; text-transform: uppercase; color: var(--c-gold); }
+.fc-h2 { font: 400 clamp(2.2rem, 1.2rem + 3.4vw, 4.4rem)/1.06 var(--font-display); letter-spacing: -0.015em; font-variation-settings: "SOFT" 0, "WONK" 0; text-wrap: balance; }
+.fc-h3 { font: 400 clamp(1.4rem, 1.15rem + 0.9vw, 1.9rem)/1.15 var(--font-display); font-variation-settings: "SOFT" 0, "WONK" 0; }
+.fc-lede { font-size: clamp(1.05rem, 1rem + 0.3vw, 1.22rem); line-height: 1.65; color: var(--c-cream-muted); max-width: 36rem; }
+.fc-small { font-size: 0.95rem; line-height: 1.6; color: var(--c-cream-subtle); }
 .fc-section { padding: clamp(80px, 6vw + 40px, 150px) 0; position: relative; }
 .fc-section-tight { padding: clamp(56px, 4vw + 32px, 100px) 0; position: relative; }
 .fc-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 24px 48px; margin-bottom: clamp(32px, 4vw, 56px); }
 .fc-head .fc-label { margin-bottom: 18px; }
 .fc-center { text-align: center; margin-inline: auto; }
-.fc-link { font: 500 0.72rem/1 var(--font-sans); letter-spacing: 0.2em; text-transform: uppercase; color: var(--c-gold); text-decoration: none; padding: 14px 0; border-bottom: 1px solid rgb(201 162 122 / 0.45); transition: border-color 200ms; }
+.fc-link { font: 600 0.8rem/1 var(--font-sans); letter-spacing: 0.2em; text-transform: uppercase; color: var(--c-gold); text-decoration: none; padding: 14px 0; border-bottom: 1px solid rgb(201 162 122 / 0.45); transition: border-color 200ms; }
 .fc-link:hover { border-color: var(--c-gold); }
 .fc-rule { border: 0; border-top: 1px solid var(--line); margin: 0; }
 
@@ -31,17 +31,18 @@
 .fc-hero-media::after { content: ""; position: absolute; inset: 0;
   background:
     linear-gradient(180deg, rgb(20 12 8 / 0.7) 0%, rgb(20 12 8 / 0.15) 30%, rgb(20 12 8 / 0.35) 55%, rgb(20 12 8 / 0.94) 100%),
-    linear-gradient(90deg, rgb(20 12 8 / 0.75) 0%, rgb(20 12 8 / 0) 60%); }
+    linear-gradient(90deg, rgb(20 12 8 / 0.88) 0%, rgb(20 12 8 / 0.55) 45%, rgb(20 12 8 / 0.1) 75%); }
+.fc-hero h1, .fc-hero-aside p, .fc-hero-stats { text-shadow: 0 2px 24px rgb(12 7 4 / 0.65); }
 .fc-hero-inner { width: 100%; padding-top: calc(var(--nav-height) + 80px); padding-bottom: clamp(40px, 5vw, 72px); display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 40px 64px; align-items: end; }
-.fc-hero h1 { font: 300 clamp(2.9rem, 1.4rem + 5vw, 6.4rem)/1.02 var(--font-display); letter-spacing: -0.02em; font-variation-settings: "opsz" 144, "SOFT" 0, "WONK" 0; color: var(--c-cream); text-wrap: balance; }
+.fc-hero h1 { font: 400 clamp(2.9rem, 1.4rem + 5vw, 6.4rem)/1.02 var(--font-display); letter-spacing: -0.02em; font-variation-settings: "SOFT" 0, "WONK" 0; color: var(--c-cream); text-wrap: balance; }
 .fc-hero h1 .fc-gold { display: block; margin-top: 0.12em; }
 .fc-hero-stats { display: flex; flex-wrap: wrap; gap: 14px 40px; margin-top: clamp(28px, 3vw, 44px); align-items: baseline; }
 .fc-hero-stats .fc-label { width: 100%; color: var(--c-cream-muted); }
-.fc-hero-stats b { display: block; font: 300 clamp(1.8rem, 1.4rem + 1.2vw, 2.6rem)/1 var(--font-display); color: var(--c-gold); font-variation-settings: "opsz" 144, "SOFT" 0; }
-.fc-hero-stats span { font-size: 0.8rem; color: var(--c-cream-muted); }
+.fc-hero-stats b { display: block; font: 400 clamp(1.8rem, 1.4rem + 1.2vw, 2.6rem)/1 var(--font-display); color: var(--c-gold); font-variation-settings: "SOFT" 0; }
+.fc-hero-stats span { font-size: 0.92rem; color: var(--c-cream-muted); }
 .fc-hero-stats b span, .fc-figures b span { font: inherit; color: inherit; margin: 0; display: inline; }
 .fc-hero-aside { justify-self: end; max-width: 24rem; display: grid; gap: 22px; }
-.fc-hero-aside p { color: var(--c-cream); font-size: 0.98rem; line-height: 1.6; }
+.fc-hero-aside p { color: var(--c-cream); font-size: 1.08rem; line-height: 1.6; }
 .fc-ctas { display: flex; flex-wrap: wrap; gap: 12px; }
 
 /* ───── 2. What is BNC: a statement over a darkened photo ───── */
@@ -51,34 +52,34 @@
 .fc-what-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, var(--c-night) 0%, rgb(28 18 12 / 0.82) 22%, rgb(28 18 12 / 0.86) 78%, var(--c-night) 100%); }
 .fc-what-body { max-width: 62rem; margin-left: auto; }
 .fc-what-body h2 { margin: 18px 0 28px; }
-.fc-what-text { font: 300 clamp(1.5rem, 1rem + 1.9vw, 2.7rem)/1.28 var(--font-display); font-variation-settings: "opsz" 120, "SOFT" 0, "WONK" 0; color: var(--c-cream); text-wrap: pretty; }
-.fc-statement { max-width: 58rem; font: 300 clamp(1.9rem, 1.1rem + 3vw, 3.9rem)/1.14 var(--font-display); font-variation-settings: "opsz" 144, "SOFT" 0, "WONK" 0; text-wrap: balance; }
+.fc-what-text { font: 400 clamp(1.5rem, 1rem + 1.9vw, 2.7rem)/1.28 var(--font-display); font-variation-settings: "SOFT" 0, "WONK" 0; color: var(--c-cream); text-wrap: pretty; }
+.fc-statement { max-width: 58rem; font: 400 clamp(1.9rem, 1.1rem + 3vw, 3.9rem)/1.14 var(--font-display); font-variation-settings: "SOFT" 0, "WONK" 0; text-wrap: balance; }
 .fc-statement .fc-gold { display: block; }
 
 /* ───── 3. For people building: figures + audiences ───── */
 .fc-figures { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; max-width: 64rem; margin: clamp(40px, 5vw, 64px) auto 0; text-align: center; }
-.fc-figures b { display: block; font: 300 clamp(2.6rem, 1.8rem + 2.6vw, 4.4rem)/1 var(--font-display); color: var(--c-gold); font-variation-settings: "opsz" 144, "SOFT" 0; }
-.fc-figures span { display: block; margin-top: 10px; font-size: 0.85rem; color: var(--c-cream-muted); }
+.fc-figures b { display: block; font: 400 clamp(2.6rem, 1.8rem + 2.6vw, 4.4rem)/1 var(--font-display); color: var(--c-gold); font-variation-settings: "SOFT" 0; }
+.fc-figures span { display: block; margin-top: 10px; font-size: 0.98rem; color: var(--c-cream-muted); }
 .fc-audiences { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin-top: clamp(56px, 6vw, 88px); border-top: 1px solid var(--line); }
 .fc-audiences li { padding: 32px 28px 8px 0; }
 .fc-audiences li + li { padding-left: 28px; border-left: 1px solid var(--line); }
-.fc-audiences h3 { font: 300 1.45rem/1.2 var(--font-display); font-variation-settings: "opsz" 72, "SOFT" 0; color: var(--c-cream); }
-.fc-audiences p { margin-top: 12px; font-size: 0.92rem; line-height: 1.6; color: var(--c-cream-subtle); }
+.fc-audiences h3 { font: 400 1.45rem/1.2 var(--font-display); font-variation-settings: "SOFT" 0; color: var(--c-cream); }
+.fc-audiences p { margin-top: 12px; font-size: 1rem; line-height: 1.6; color: var(--c-cream-subtle); }
 
 /* ───── 4. Experiences: hairline cards ───── */
 .fc-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 .fc-card { display: flex; flex-direction: column; background: rgb(255 255 255 / 0.025); border: 1px solid var(--line); text-decoration: none; color: inherit; transition: border-color 300ms, background 300ms, transform 600ms var(--ease-out); }
 a.fc-card:hover { border-color: rgb(201 162 122 / 0.6); background: rgb(201 162 122 / 0.05); transform: translateY(-3px); }
 .fc-card-top { padding: 28px 28px 20px; display: grid; gap: 14px; }
-.fc-card h3, .fc-card h4 { font: 300 1.6rem/1.18 var(--font-display); font-variation-settings: "opsz" 96, "SOFT" 0; color: var(--c-cream); text-wrap: balance; }
+.fc-card h3, .fc-card h4 { font: 400 1.6rem/1.18 var(--font-display); font-variation-settings: "SOFT" 0; color: var(--c-cream); text-wrap: balance; }
 .fc-card dl { margin: 0; padding: 0 28px; display: grid; }
-.fc-card dl div { display: grid; grid-template-columns: 6.5rem 1fr; gap: 12px; padding: 11px 0; border-top: 1px solid var(--line); font-size: 0.9rem; }
+.fc-card dl div { display: grid; grid-template-columns: 6.5rem 1fr; gap: 12px; padding: 11px 0; border-top: 1px solid var(--line); font-size: 0.98rem; }
 .fc-card dt { color: var(--c-cream-subtle); }
 .fc-card dd { margin: 0; color: var(--c-cream); }
 .fc-card-foot { margin-top: auto; padding: 18px 28px; display: flex; justify-content: space-between; align-items: center; gap: 12px; border-top: 1px solid var(--line); }
 .fc-card-foot b { font: 500 0.7rem/1 var(--font-sans); letter-spacing: 0.2em; text-transform: uppercase; color: var(--c-gold); }
 .fc-empty { grid-column: 1 / -1; border: 1px solid var(--line); padding: clamp(28px, 4vw, 48px); display: grid; gap: 12px; max-width: 46rem; }
-.fc-empty b { font: 300 1.7rem/1.2 var(--font-display); }
+.fc-empty b { font: 400 1.7rem/1.2 var(--font-display); }
 .fc-subhead { margin: clamp(48px, 5vw, 72px) 0 22px; }
 
 /* ───── 5. Inside the room: one large frame and four ───── */
@@ -99,9 +100,9 @@ a.fc-card:hover { border-color: rgb(201 162 122 / 0.6); background: rgb(201 162 
 .fc-tile:hover img { transform: scale(1.05); }
 .fc-tile::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(20 12 8 / 0) 35%, rgb(20 12 8 / 0.9) 100%); pointer-events: none; }
 .fc-tile figcaption { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; padding: 0 24px 22px 24px; }
-.fc-tile h3 { position: relative; padding-left: 14px; font: 300 clamp(1.35rem, 1.1rem + 0.8vw, 1.8rem)/1.15 var(--font-display); font-variation-settings: "opsz" 96, "SOFT" 0; color: var(--c-cream); }
+.fc-tile h3 { position: relative; padding-left: 14px; font: 400 clamp(1.35rem, 1.1rem + 0.8vw, 1.8rem)/1.15 var(--font-display); font-variation-settings: "SOFT" 0; color: var(--c-cream); }
 .fc-tile h3::before { content: ""; position: absolute; left: 0; top: 0.18em; bottom: 0.18em; width: 1px; background: var(--c-gold); }
-.fc-tile p { margin-top: 8px; padding-left: 14px; font-size: 0.88rem; line-height: 1.5; color: var(--c-cream-muted); max-width: 30rem; }
+.fc-tile p { margin-top: 8px; padding-left: 14px; font-size: 0.98rem; line-height: 1.55; color: var(--c-cream); max-width: 30rem; }
 
 /* ───── 8. Stories: quote cards ───── */
 .fc-quotes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
@@ -109,21 +110,21 @@ a.fc-card:hover { border-color: rgb(201 162 122 / 0.6); background: rgb(201 162 
 .fc-quote h3 a { color: inherit; text-decoration: none; }
 .fc-quote dl { display: grid; gap: 14px; margin: 4px 0 0; }
 .fc-quote dt { font: 500 0.68rem/1.3 var(--font-sans); letter-spacing: 0.2em; text-transform: uppercase; color: var(--c-cream-subtle); }
-.fc-quote dd { margin: 4px 0 0; font-size: 0.92rem; line-height: 1.6; color: var(--c-cream-muted); }
+.fc-quote dd { margin: 4px 0 0; font-size: 1rem; line-height: 1.6; color: var(--c-cream-muted); }
 
 /* ───── 9. Curated rooms: steps beside a framed film ───── */
 .fc-culture { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(40px, 6vw, 96px); align-items: center; }
 .fc-steps { margin-top: 36px; border-top: 1px solid var(--line); }
 .fc-steps li { display: grid; grid-template-columns: 3.2rem 1fr; gap: 8px 16px; padding: 20px 0; border-bottom: 1px solid var(--line); }
-.fc-steps .n { grid-row: span 2; font: 300 2.2rem/1 var(--font-display); color: var(--c-gold); font-variation-settings: "opsz" 144, "SOFT" 0; }
-.fc-steps h3 { font: 300 1.3rem/1.2 var(--font-display); color: var(--c-cream); }
-.fc-steps p { font-size: 0.92rem; color: var(--c-cream-subtle); line-height: 1.55; }
+.fc-steps .n { grid-row: span 2; font: 400 2.2rem/1 var(--font-display); color: var(--c-gold); font-variation-settings: "SOFT" 0; }
+.fc-steps h3 { font: 400 1.3rem/1.2 var(--font-display); color: var(--c-cream); }
+.fc-steps p { font-size: 1rem; color: var(--c-cream-subtle); line-height: 1.55; }
 .fc-film { position: relative; aspect-ratio: 4 / 5; border: 1px solid var(--line-strong); padding: 10px; background: rgb(255 255 255 / 0.02); }
 .fc-film .fc-photo { height: 100%; }
 .fc-case { margin-top: clamp(48px, 5vw, 72px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 32px 64px; padding: clamp(28px, 4vw, 48px); border: 1px solid var(--line); background: rgb(255 255 255 / 0.02); }
 .fc-case h3 { margin-top: 14px; }
 .fc-case dl { display: grid; margin: 0; }
-.fc-case dl div { display: grid; grid-template-columns: 11rem 1fr; gap: 16px; padding: 14px 0; border-top: 1px solid var(--line); font-size: 0.95rem; }
+.fc-case dl div { display: grid; grid-template-columns: 11rem 1fr; gap: 16px; padding: 14px 0; border-top: 1px solid var(--line); font-size: 1rem; }
 .fc-case dl div:first-child { border-top: 0; padding-top: 0; }
 .fc-case dt { color: var(--c-cream-subtle); }
 .fc-case dd { margin: 0; color: var(--c-cream); }
@@ -132,9 +133,9 @@ a.fc-card:hover { border-color: rgb(201 162 122 / 0.6); background: rgb(201 162 
 .fc-join { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(40px, 6vw, 96px); align-items: start; }
 .fc-join-steps { counter-reset: s; border-top: 1px solid var(--line); }
 .fc-join-steps li { counter-increment: s; display: grid; grid-template-columns: 3rem 1fr; gap: 16px; padding: 24px 0; border-bottom: 1px solid var(--line); }
-.fc-join-steps li::before { content: "0" counter(s); font: 300 1.5rem/1.2 var(--font-display); color: var(--c-gold); }
-.fc-join-steps b { display: block; font: 300 1.35rem/1.25 var(--font-display); color: var(--c-cream); }
-.fc-join-steps p { margin-top: 6px; font-size: 0.92rem; color: var(--c-cream-subtle); line-height: 1.55; }
+.fc-join-steps li::before { content: "0" counter(s); font: 400 1.5rem/1.2 var(--font-display); color: var(--c-gold); }
+.fc-join-steps b { display: block; font: 400 1.35rem/1.25 var(--font-display); color: var(--c-cream); }
+.fc-join-steps p { margin-top: 6px; font-size: 1rem; color: var(--c-cream-subtle); line-height: 1.55; }
 .fc-join-stay { grid-column: 1 / -1; padding-top: 32px; border-top: 1px solid var(--line); }
 
 /* ───── 11. Why BNC: torn-edge photo ───── */
@@ -145,14 +146,14 @@ a.fc-card:hover { border-color: rgb(201 162 122 / 0.6); background: rgb(201 162 
   clip-path: polygon(0% 6%, 6% 3%, 12% 6%, 19% 2%, 27% 5%, 35% 1%, 43% 4%, 52% 0%, 60% 4%, 68% 1%, 77% 5%, 85% 2%, 93% 5%, 100% 3%,
     100% 95%, 94% 98%, 86% 95%, 78% 99%, 69% 96%, 61% 100%, 52% 96%, 43% 99%, 35% 95%, 26% 98%, 18% 95%, 9% 99%, 0% 96%); }
 .fc-cite { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--line); display: grid; gap: 4px; }
-.fc-cite b { font: 300 1.35rem/1.2 var(--font-display); color: var(--c-gold); }
-.fc-cite span { font-size: 0.85rem; color: var(--c-cream-subtle); }
+.fc-cite b { font: 400 1.35rem/1.2 var(--font-display); color: var(--c-gold); }
+.fc-cite span { font-size: 0.95rem; color: var(--c-cream-subtle); }
 
 /* ───── 12. FAQ ───── */
 .fc-faq { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
 .fc-faq-list details { border-bottom: 1px solid var(--line); }
 .fc-faq-list details:first-child { border-top: 1px solid var(--line); }
-.fc-faq-list summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 24px 0; font: 300 clamp(1.1rem, 1rem + 0.4vw, 1.35rem)/1.35 var(--font-display); color: var(--c-cream); }
+.fc-faq-list summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 24px 0; font: 400 clamp(1.1rem, 1rem + 0.4vw, 1.35rem)/1.35 var(--font-display); color: var(--c-cream); }
 .fc-faq-list summary::-webkit-details-marker { display: none; }
 .fc-faq-list summary::after { content: "+"; flex: none; font: 300 1.6rem/1 var(--font-sans); color: var(--c-gold); transition: transform 300ms var(--ease-out); }
 .fc-faq-list details[open] summary::after { transform: rotate(45deg); }
@@ -186,7 +187,7 @@ a.fc-card:hover { border-color: rgb(201 162 122 / 0.6); background: rgb(201 162 
 @media (max-width: 640px) {
   .fc-hero { min-height: 92svh; }
   .fc-hero-media img { object-position: 30% 50%; }
-  .fc-hero-media::after { background: linear-gradient(180deg, rgb(20 12 8 / 0.78) 0%, rgb(20 12 8 / 0.62) 40%, rgb(20 12 8 / 0.97) 100%); }
+  .fc-hero-media::after { background: linear-gradient(180deg, rgb(20 12 8 / 0.82) 0%, rgb(20 12 8 / 0.72) 40%, rgb(20 12 8 / 0.98) 100%); }
   .fc-cards, .fc-quotes, .fc-audiences { grid-template-columns: 1fr; }
   .fc-audiences li, .fc-audiences li + li { padding: 24px 0 8px; border-left: 0; }
   .fc-audiences li + li { border-top: 1px solid var(--line); }
@@ -197,6 +198,26 @@ a.fc-card:hover { border-color: rgb(201 162 122 / 0.6); background: rgb(201 162 
   .fc-faq-list details p { padding-right: 0; }
 }
 
+
+/* ───── Top names in our network: a single "slide" ───── */
+.fc-names { position: relative; isolation: isolate; overflow: hidden; border: 1px solid var(--line-strong); padding: clamp(32px, 5vw, 72px);
+  background: radial-gradient(120% 90% at 0% 0%, rgb(201 162 122 / 0.14), transparent 55%), linear-gradient(180deg, var(--c-night-2), var(--c-night-0)); }
+.fc-names::before { content: ""; position: absolute; inset: 14px; border: 1px solid rgb(201 162 122 / 0.16); pointer-events: none; z-index: -1; }
+.fc-names-head { display: grid; gap: 18px; max-width: 46rem; }
+.fc-names-list { list-style: none; margin: clamp(36px, 5vw, 60px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.fc-names-list li > a, .fc-names-list li > div { display: flex; flex-direction: column; height: 100%; padding: 30px 28px 28px; border: 1px solid var(--line); background: rgb(20 12 8 / 0.55); color: inherit; text-decoration: none; transition: border-color 400ms var(--ease-out), transform 600ms var(--ease-expo), background-color 400ms; }
+.fc-names-list li > a:hover { border-color: var(--c-gold); transform: translateY(-4px); background: rgb(201 162 122 / 0.07); }
+.fc-names-list li > a:focus-visible { outline: 2px solid var(--c-gold); outline-offset: 3px; }
+.fc-names-photo { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; margin: -30px -28px 26px; border-bottom: 1px solid var(--line); background: var(--c-night-2); }
+.fc-names-photo img { object-fit: cover; object-position: 50% 30%; transition: transform 1200ms var(--ease-expo), filter 600ms var(--ease-out); filter: saturate(0.9); }
+.fc-names-list li > a:hover .fc-names-photo img { transform: scale(1.04); filter: saturate(1); }
+@media (max-width: 1020px) { .fc-names-photo { aspect-ratio: 1 / 1; } }
+.fc-names-list h3 { font: 400 clamp(1.7rem, 1.3rem + 1vw, 2.2rem)/1.1 var(--font-display); color: var(--c-cream); letter-spacing: -0.01em; }
+.fc-names-list b { display: block; margin-top: 10px; font: 600 0.82rem/1.4 var(--font-sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--c-gold); }
+.fc-names-list p { margin-top: 14px; font-size: 1rem; line-height: 1.6; color: var(--c-cream-muted); }
+.fc-names-more { margin-top: auto; padding-top: 22px; font: 600 0.8rem/1 var(--font-sans); letter-spacing: 0.18em; text-transform: uppercase; color: var(--c-gold); }
+.fc-names-more::after { content: " →"; }
+@media (max-width: 1020px) { .fc-names-list { grid-template-columns: 1fr; max-width: 30rem; } }
 
 /* ═════════════════════════════════ Effects ═════════════════════════════════
    All progressive: content is visible without JS, and prefers-reduced-motion turns every one of them off. */
@@ -227,7 +248,7 @@ a.fc-card:hover { border-color: rgb(201 162 122 / 0.6); background: rgb(201 162 
 /* City marquee under the hero. */
 .fc-marquee { border-block: 1px solid var(--line); padding: 22px 0; background: rgb(255 255 255 / 0.015); }
 .fc-marquee .marquee__track { gap: 0; }
-.fc-marquee span { display: inline-flex; align-items: center; gap: 40px; padding-right: 40px; white-space: nowrap; font: 300 clamp(1.5rem, 1.1rem + 1.4vw, 2.4rem)/1 var(--font-display); font-variation-settings: "opsz" 144, "SOFT" 0; color: var(--c-cream); }
+.fc-marquee span { display: inline-flex; align-items: center; gap: 40px; padding-right: 40px; white-space: nowrap; font: 400 clamp(1.5rem, 1.1rem + 1.4vw, 2.4rem)/1 var(--font-display); font-variation-settings: "SOFT" 0; color: var(--c-cream); }
 .fc-marquee span:nth-child(even) { color: var(--c-gold); font-style: italic; }
 .fc-marquee span::after { content: ""; width: 7px; height: 7px; transform: rotate(45deg); border: 1px solid var(--c-gold); }
 

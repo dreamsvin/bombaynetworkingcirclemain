@@ -22,8 +22,8 @@
 .hr-hero2-copy { grid-column: 1 / span 6; }
 .hr-name { font: 600 var(--hr-tiny)/1 var(--hr-sans); letter-spacing: 0.22em; text-transform: uppercase; color: var(--hr-chai); margin-bottom: var(--hr-s6); display: flex; align-items: center; gap: 12px; }
 .hr-name::before { content: ""; width: 28px; height: 1px; background: currentColor; }
-.hr-hero2 h1 { font: 380 clamp(2.9rem, 1.3rem + 5.6vw, 6.5rem)/0.96 var(--hr-serif); letter-spacing: -0.035em; font-variation-settings: "opsz" 144, "SOFT" 70; margin-bottom: var(--hr-s5); }
-.hr-hero2 h1 .hr-second { display: block; font-size: 0.5em; line-height: 1.1; font-style: italic; color: var(--hr-chai); margin-top: 0.3em; letter-spacing: -0.015em; font-variation-settings: "opsz" 72, "SOFT" 100; }
+.hr-hero2 h1 { font: 420 clamp(2.9rem, 1.3rem + 5.6vw, 6.5rem)/0.96 var(--hr-serif); letter-spacing: -0.035em; font-variation-settings: "SOFT" 70; margin-bottom: var(--hr-s5); }
+.hr-hero2 h1 .hr-second { display: block; font-size: 0.5em; line-height: 1.1; font-style: italic; color: var(--hr-chai); margin-top: 0.3em; letter-spacing: -0.015em; font-variation-settings: "SOFT" 100; }
 .hr-hero2 .hr-lede { margin-bottom: var(--hr-s6); }
 .hr-stats { display: flex; flex-wrap: wrap; gap: var(--hr-s5) var(--hr-s7); margin-top: var(--hr-s7); padding-top: var(--hr-s5); border-top: 1px solid var(--hr-rule); }
 .hr-stats div { display: grid; gap: 2px; }
@@ -70,7 +70,7 @@
 .hr-steps li { padding: var(--hr-s5) var(--hr-s5) var(--hr-s5) 0; border-right: 1px solid var(--hr-rule); }
 .hr-steps li + li { padding-left: var(--hr-s5); }
 .hr-steps li:last-child { border-right: 0; }
-.hr-steps .hr-num { font: 300 3.4rem/1 var(--hr-serif); color: var(--hr-chai); font-variation-settings: "opsz" 144, "SOFT" 100; }
+.hr-steps .hr-num { font: 400 3.4rem/1 var(--hr-serif); color: var(--hr-chai); font-variation-settings: "SOFT" 100; }
 .hr-steps h3 { font: 450 var(--hr-d4)/1.2 var(--hr-serif); margin: var(--hr-s4) 0 var(--hr-s2); }
 .hr-steps p { color: var(--hr-ink-2); font-size: 0.975rem; }
 .hr-case { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--hr-s6); background: var(--hr-marble); padding: clamp(20px, 3vw, 40px); }
